@@ -590,6 +590,16 @@ export const games = [
     tone: "pink",
   },
   {
+    id: "game-uno",
+    title: "UNO",
+    category: "Card game",
+    description: "Match colours and numbers, play your action cards and be first to empty your hand.",
+    players: "2–10",
+    duration: "20 min",
+    icon: "layers",
+    tone: "orange",
+  },
+  {
     id: "game-word",
     title: "Word Code",
     category: "Strategy",

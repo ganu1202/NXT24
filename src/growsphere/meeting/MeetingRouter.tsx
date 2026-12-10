@@ -27,7 +27,11 @@ export function MeetingRouter({ path }: { path: string }) {
   // "Copy join link" shares the room, not this player's name.
   useEffect(() => {
     const timer = setTimeout(() => {
-      if (window.location.search) window.history.replaceState({}, "", window.location.pathname);
+      const params = new URLSearchParams(window.location.search);
+      params.delete("play");
+      params.delete("name");
+      const rest = params.toString();
+      window.history.replaceState({}, "", window.location.pathname + (rest ? `?${rest}` : ""));
     }, 1200);
     return () => clearTimeout(timer);
   }, [code]);
