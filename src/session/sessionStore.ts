@@ -30,3 +30,8 @@ export const useSession = create<SessionState>()(
 export function personaEmployeeId(workMode: WorkMode, role: Role) {
   return `emp-${workMode}-${role}`
 }
+
+/** The employee id of the current demo persona. */
+export function usePersonaId() {
+  return useSession((s) => personaEmployeeId(s.workMode, s.role))
+}
