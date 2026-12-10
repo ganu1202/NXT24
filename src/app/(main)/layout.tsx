@@ -1,4 +1,6 @@
-// Purpose: wraps every page except the full-screen /office. AppShell replaces this <main> once approved.
+// Purpose: every page except the full-screen /office gets the AppShell (route group adds no URL segment).
+import { AppShell } from '@/components/layout/AppShell'
+
 export default function MainLayout({ children }: LayoutProps<'/'>) {
-  return <main className="flex min-h-full flex-1 flex-col">{children}</main>
+  return <AppShell>{children}</AppShell>
 }

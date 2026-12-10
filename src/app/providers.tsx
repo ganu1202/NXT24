@@ -1,9 +1,10 @@
 'use client'
 // Purpose: browser-side providers shared by every page (data cache and motion settings).
 
-import type { ReactNode } from 'react'
+import { useEffect, type ReactNode } from 'react'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { MotionConfig } from 'motion/react'
+import { useSession } from '@/session/sessionStore'
 
 let browserQueryClient: QueryClient | undefined
 
@@ -15,6 +16,11 @@ function getQueryClient() {
 }
 
 export function Providers({ children }: { children: ReactNode }) {
+  // Load the saved persona only after hydration, so server and client HTML match.
+  useEffect(() => {
+    void useSession.persist.rehydrate()
+  }, [])
+
   return (
     <QueryClientProvider client={getQueryClient()}>
       {/* "user" respects the OS reduced-motion setting for every motion component. */}

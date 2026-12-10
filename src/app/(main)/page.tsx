@@ -1,9 +1,17 @@
-// Purpose: route entry for "/". Scaffold placeholder until HomePage is approved and built.
+// Purpose: route entry for "/". Placeholder until HomePage is approved and built.
+import { PageHeader } from '@/components/shared/PageHeader'
+import { EmptyState } from '@/components/shared/EmptyState'
+import { routes } from '@/routes'
+
 export default function Page() {
   return (
-    <section className="mx-auto w-full max-w-5xl p-6">
-      <h1 className="text-2xl font-semibold">Guilds</h1>
-      <p className="mt-2 text-muted-foreground">Scaffold ready. Pages are built one at a time after approval.</p>
-    </section>
+    <>
+      <PageHeader title="Guilds" description="Discover, learn, connect, contribute, earn." />
+      <EmptyState
+        title="Home is next"
+        message="The app shell is ready. Home is built after its component table is approved."
+        action={{ label: 'Propose a Guild', href: routes.newRequest }}
+      />
+    </>
   )
 }
