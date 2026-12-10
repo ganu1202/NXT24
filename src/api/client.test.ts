@@ -1,7 +1,7 @@
 // Purpose: membership rules from the spec: duplicate joins are idempotent and leave/rejoin never duplicates.
 import { beforeEach, describe, expect, it } from 'vitest'
-import { joinGuild, leaveGuild, listAllMemberships, toPublic } from './client'
-import { resetDb } from './mockDb'
+import { joinGuild, leaveGuild, listAllMemberships, listCourses, submitQuizAttempt, toPublic } from './client'
+import { readDb, resetDb } from './mockDb'
 import { seedEmployees } from './seed'
 
 const who = 'emp-remote-member'
@@ -36,5 +36,33 @@ describe('public profile', () => {
     expect(shown.location).toBeUndefined()
     expect(shown.interests).toBeUndefined()
     expect(JSON.stringify(shown)).not.toContain(hidden.location)
+  })
+})
+
+describe('learning awards (end to end through the mock API)', () => {
+  const pass = { employeeId: 'emp-remote-member', guildId: 'guild-running', courseId: 'course-run-start', moduleId: 'mod-run-1', answers: [0] }
+
+  it('a replayed quiz pass awards XP and RP exactly once', async () => {
+    const first = await submitQuizAttempt(pass)
+    const replay = await submitQuizAttempt(pass)
+    expect(first.awarded.map((e) => e.amount)).toEqual([30, 5])
+    expect(replay.awarded).toHaveLength(0)
+    expect(readDb().ledger).toHaveLength(2)
+    expect(readDb().attempts).toHaveLength(2)
+  })
+
+  it('a failed attempt awards nothing', async () => {
+    const result = await submitQuizAttempt({ ...pass, answers: [2] })
+    expect(result.attempt.passed).toBe(false)
+    expect(readDb().ledger).toHaveLength(0)
+  })
+
+  it('never sends the answer key to the browser', async () => {
+    const [course] = await listCourses('guild-running')
+    expect(JSON.stringify(course)).not.toContain('answerIndex')
+  })
+
+  it('refuses quiz attempts from non-members', async () => {
+    await expect(submitQuizAttempt({ ...pass, employeeId: 'emp-office-member' })).rejects.toThrow('Join')
   })
 })

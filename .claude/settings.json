@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -I - src/api/client.ts)",
+      "PowerShell($exe = \"C:\\\\Users\\\\ppujar01\\\\.vscode\\\\extensions\\\\anthropic.claude-code-2.1.341-win32-x64\\\\resources\\\\native-binary\\\\claude.exe\"; & $exe mcp get 21st)"
+    ]
+  }
+}

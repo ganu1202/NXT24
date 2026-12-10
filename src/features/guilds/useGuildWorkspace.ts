@@ -7,15 +7,16 @@ import { usePersonaId } from '@/session/sessionStore'
 import { useGuilds } from '@/features/requests/useGuilds'
 import { useProfile } from '@/features/home/useHome'
 import { useMembership } from './useMembership'
+import { useMyAttempts } from '@/features/learning/useLearning'
 
 export type WelcomeStep = { label: string; href: string; done: boolean; optional?: boolean }
 
 /** Every step has an asynchronous route, so nobody needs a live event to finish onboarding (spec GLD-04-FR-004). */
-export function buildWelcomeSteps(guildId: string): WelcomeStep[] {
+export function buildWelcomeSteps(guildId: string, progress: { moduleDone: boolean }): WelcomeStep[] {
   const g = routes.guild(guildId)
   return [
     { label: 'Join the Guild', href: g.tab('overview'), done: true },
-    { label: 'Complete the first learning module (self-paced)', href: g.tab('learning'), done: false },
+    { label: 'Complete the first learning module (self-paced)', href: g.tab('learning'), done: progress.moduleDone },
     { label: 'Ask or answer a question', href: g.tab('community'), done: false },
     { label: 'RSVP to an upcoming event', href: g.tab('activities'), done: false, optional: true },
   ]
@@ -26,6 +27,7 @@ export function useGuildWorkspace(guildId: string) {
   const guild = guilds?.find((g) => g.id === guildId)
   const membership = useMembership(guildId)
   const profile = useProfile(usePersonaId())
+  const { completed } = useMyAttempts(guildId)
 
   const leaderIds = [guild?.captainId, guild?.coCaptainId].filter((id): id is string => Boolean(id))
   const leaders = useQuery({
@@ -56,6 +58,6 @@ export function useGuildWorkspace(guildId: string) {
     eventsLoading: events.isLoading,
     eventsError: events.error,
     viewerTimeZone: profile.data?.timeZone ?? 'UTC',
-    welcomeSteps: buildWelcomeSteps(guildId),
+    welcomeSteps: buildWelcomeSteps(guildId, { moduleDone: completed.size > 0 }),
   }
 }

@@ -52,6 +52,58 @@ export const guildEventSchema = z.object({
   rsvps: z.array(z.string()),
 })
 
+export const quizQuestionSchema = z.object({
+  id: z.string(),
+  prompt: z.string(),
+  options: z.array(z.string()).min(2),
+  /** Stays inside the mock API; the browser only ever receives questions without it. */
+  answerIndex: z.number().int().min(0),
+})
+
+export const moduleSchema = z.object({
+  id: z.string(),
+  title: z.string(),
+  minutes: z.number(),
+  body: z.array(z.string()),
+  quiz: z.array(quizQuestionSchema),
+  /** Percent needed to pass. */
+  passScore: z.number().min(0).max(100),
+})
+
+export const courseSchema = z.object({
+  id: z.string(),
+  guildId: z.string(),
+  title: z.string(),
+  summary: z.string(),
+  modules: z.array(moduleSchema),
+})
+
+export const quizAttemptSchema = z.object({
+  id: z.string(),
+  employeeId: z.string(),
+  guildId: z.string(),
+  courseId: z.string(),
+  moduleId: z.string(),
+  score: z.number(),
+  passed: z.boolean(),
+  at: z.string(),
+})
+
+/** Append-only. Corrections are new entries pointing at the one they correct, never edits. */
+export const ledgerEntrySchema = z.object({
+  id: z.string(),
+  employeeId: z.string(),
+  guildId: z.string(),
+  pointType: z.enum(['XP', 'RP']),
+  amount: z.number(),
+  kind: z.enum(['AWARD', 'CORRECTION', 'RESERVE', 'RELEASE', 'DEBIT']),
+  /** source:sourceId:employee:guild:pointType; one verified event can award at most once. */
+  sourceKey: z.string(),
+  reason: z.string(),
+  correctsId: z.string().optional(),
+  at: z.string(),
+})
+
 export const requestStatusSchema = z.enum(['PROPOSED', 'UNDER_REVIEW', 'APPROVED', 'REJECTED'])
 
 const L = requestLimits

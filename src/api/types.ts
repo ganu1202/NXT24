@@ -2,12 +2,17 @@
 import type { z } from 'zod'
 import type {
   categoryIdSchema,
+  courseSchema,
   employeeSchema,
   guildEventSchema,
   guildRequestInputSchema,
   guildRequestSchema,
   guildSchema,
+  ledgerEntrySchema,
   membershipSchema,
+  moduleSchema,
+  quizAttemptSchema,
+  quizQuestionSchema,
   requestStatusSchema,
 } from './schemas'
 
@@ -19,3 +24,14 @@ export type GuildEvent = z.infer<typeof guildEventSchema>
 export type RequestStatus = z.infer<typeof requestStatusSchema>
 export type GuildRequestInput = z.infer<typeof guildRequestInputSchema>
 export type GuildRequest = z.infer<typeof guildRequestSchema>
+export type QuizQuestion = z.infer<typeof quizQuestionSchema>
+export type Module = z.infer<typeof moduleSchema>
+export type Course = z.infer<typeof courseSchema>
+export type QuizAttempt = z.infer<typeof quizAttemptSchema>
+export type LedgerEntry = z.infer<typeof ledgerEntrySchema>
+export type PointType = LedgerEntry['pointType']
+
+/** What the browser receives: quiz questions without the answer key. */
+export type PublicQuestion = Omit<QuizQuestion, 'answerIndex'>
+export type PublicModule = Omit<Module, 'quiz'> & { quiz: PublicQuestion[] }
+export type PublicCourse = Omit<Course, 'modules'> & { modules: PublicModule[] }

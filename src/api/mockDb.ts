@@ -1,6 +1,6 @@
 // Purpose: SIMULATED backend storage. Keeps demo data in localStorage so it survives reloads;
 // only client.ts may touch it, so swapping in a real API later changes one file.
-import type { Employee, GuildEvent, Membership } from './types'
+import type { Employee, GuildEvent, LedgerEntry, Membership, QuizAttempt } from './types'
 import { buildSeedEvents, seedEmployees, seedMemberships } from './seed'
 
 export type Dismissal = { employeeId: string; guildId: string }
@@ -10,10 +10,13 @@ export type DbState = {
   memberships: Membership[]
   events: GuildEvent[]
   dismissals: Dismissal[]
+  attempts: QuizAttempt[]
+  /** Append-only points ledger (XP and RP), one per employee+Guild pair when filtered. */
+  ledger: LedgerEntry[]
 }
 
 // Bump when the stored shape changes so old browser data is replaced instead of crashing.
-const STORAGE_KEY = 'guilds-db-v1'
+const STORAGE_KEY = 'guilds-db-v2'
 
 function seedState(): DbState {
   return {
@@ -21,6 +24,8 @@ function seedState(): DbState {
     memberships: structuredClone(seedMemberships),
     events: buildSeedEvents(new Date()),
     dismissals: [],
+    attempts: [],
+    ledger: [],
   }
 }
 
