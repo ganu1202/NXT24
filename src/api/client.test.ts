@@ -1,7 +1,8 @@
 // Purpose: membership rules from the spec: duplicate joins are idempotent and leave/rejoin never duplicates.
 import { beforeEach, describe, expect, it } from 'vitest'
-import { joinGuild, leaveGuild, listAllMemberships } from './client'
+import { joinGuild, leaveGuild, listAllMemberships, toPublic } from './client'
 import { resetDb } from './mockDb'
+import { seedEmployees } from './seed'
 
 const who = 'emp-remote-member'
 const mine = async (guildId: string) =>
@@ -24,5 +25,16 @@ describe('membership', () => {
     expect(await mine('guild-ai')).toHaveLength(0)
     await joinGuild(who, 'guild-ai')
     expect(await mine('guild-ai')).toHaveLength(1)
+  })
+})
+
+describe('public profile', () => {
+  it('drops hidden fields entirely, so they cannot leak into search or lists', () => {
+    const hidden = { ...seedEmployees[0], privacy: { ...seedEmployees[0].privacy, showLocation: false, showInterests: false } }
+    const shown = toPublic(hidden)
+    expect(shown).not.toHaveProperty('location', hidden.location)
+    expect(shown.location).toBeUndefined()
+    expect(shown.interests).toBeUndefined()
+    expect(JSON.stringify(shown)).not.toContain(hidden.location)
   })
 })

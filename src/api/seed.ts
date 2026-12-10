@@ -25,16 +25,16 @@ export const seedEmployees: Employee[] = [
 const seedTime = '2026-01-05T09:00:00Z'
 
 // "Global" means anyone can take part from anywhere; extra entries are local chapters.
-function guild(order: number, id: string, name: string, category: Guild['category'], purpose: string, tags: string[], captainId?: string, chapters = ['Global']): Guild {
-  return { id, name, category, purpose, tags, chapters, captainId, createdAt: seedTime, source: 'seed', order }
+function guild(order: number, id: string, name: string, category: Guild['category'], purpose: string, tags: string[], captainId?: string, chapters = ['Global'], coCaptainId?: string): Guild {
+  return { id, name, category, purpose, tags, chapters, captainId, coCaptainId, createdAt: seedTime, source: 'seed', order }
 }
 
 export const seedGuilds: Guild[] = [
-  guild(0, 'guild-ai', 'AI Guild', 'tech', 'Learn, build and share practical AI, from prompt basics to production patterns.', ['ai', 'data', 'ml'], 'emp-remote-captain', ['Global', 'Pune', 'London']),
+  guild(0, 'guild-ai', 'AI Guild', 'tech', 'Learn, build and share practical AI, from prompt basics to production patterns.', ['ai', 'data', 'ml'], 'emp-remote-captain', ['Global', 'Pune', 'London'], 'emp-ext-01'),
   guild(1, 'guild-cyber', 'Cybersecurity Guild', 'tech', 'Secure-by-default habits, safe labs and threat-modelling practice.', ['cybersecurity', 'security']),
   guild(2, 'guild-commerce', 'Commerce Guild', 'professional', 'Share how commerce platforms, analytics and CX fit together.', ['commerce', 'analytics']),
   guild(3, 'guild-leadership', 'Leadership Guild', 'professional', 'Peer circles for new and aspiring leads, with mentoring.', ['leadership', 'mentoring']),
-  guild(4, 'guild-running', 'Running Guild', 'sports', 'Run solo or together, log kilometres and join virtual races.', ['running', 'fitness'], 'emp-office-captain', ['Global', 'Pune', 'New York']),
+  guild(4, 'guild-running', 'Running Guild', 'sports', 'Run solo or together, log kilometres and join virtual races.', ['running', 'fitness'], 'emp-office-captain', ['Global', 'Pune', 'New York'], 'emp-ext-03'),
   guild(5, 'guild-badminton', 'Badminton Guild', 'sports', 'Friendly local games and coaching sessions.', ['badminton', 'fitness'], undefined, ['Mumbai']),
   guild(6, 'guild-photo', 'Photography Guild', 'creative', 'Weekly photo prompts, critique circles and photo walks.', ['photography', 'art'], undefined, ['Global', 'Singapore']),
   guild(7, 'guild-writing', 'Writing Guild', 'creative', 'Short writing challenges and feedback for any skill level.', ['writing', 'storytelling']),

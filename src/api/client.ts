@@ -42,6 +42,23 @@ export async function getProfile(employeeId: string): Promise<Employee> {
   return employee
 }
 
+/** What other people may see about an employee: hidden profile fields are removed here, at the source. */
+export type PublicEmployee = { id: string; displayName: string; location?: string; interests?: string[] }
+
+export function toPublic(e: Employee): PublicEmployee {
+  return {
+    id: e.id,
+    displayName: e.displayName,
+    location: e.privacy.showLocation ? e.location : undefined,
+    interests: e.privacy.showInterests ? e.interests : undefined,
+  }
+}
+
+export async function listEmployeesPublic(ids: string[]): Promise<PublicEmployee[]> {
+  await simulateLatency()
+  return readDb().employees.filter((e) => ids.includes(e.id)).map(toPublic)
+}
+
 export async function listEvents(): Promise<GuildEvent[]> {
   await simulateLatency()
   return readDb().events
