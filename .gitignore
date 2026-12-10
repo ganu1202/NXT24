@@ -12,8 +12,6 @@ next-env.d.ts
 *.pem
 *.key
 
-# runtime data (reset with POST /api/dev/reset-db)
-data/
 
 # Figma exports, large and reproducible
 *.make

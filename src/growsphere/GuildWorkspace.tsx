@@ -112,7 +112,6 @@ function GuildHeader({
   compact: boolean;
   onJoin: () => void;
 }) {
-  const [menuOpen, setMenuOpen] = useState(false);
   const [confirmLeave, setConfirmLeave] = useState(false);
   const context = encodeURIComponent(`${guild.name} Guild`);
   return (
@@ -169,21 +168,6 @@ function GuildHeader({
         ) : (
           <GButton onClick={onJoin}>Join Guild</GButton>
         )}
-        <button
-          className="guild-more"
-          aria-label="More Guild options"
-          onClick={() => setMenuOpen(!menuOpen)}
-        >
-          •••
-        </button>
-        {menuOpen && (
-          <div className="guild-membership-menu">
-            <button onClick={() => navigate(`/guilds/${guild.id}/rewards`)}>
-              View historical progression
-            </button>
-            {joined && <button onClick={() => setConfirmLeave(true)}>Leave Guild</button>}
-          </div>
-        )}
       </div>
       {confirmLeave && (
         <div className="inline-confirmation">
@@ -201,7 +185,6 @@ function GuildHeader({
             onClick={() => {
               actions.leaveGuild(guild.id);
               setConfirmLeave(false);
-              setMenuOpen(false);
             }}
           >
             Leave Guild
