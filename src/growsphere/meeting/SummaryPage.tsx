@@ -5,7 +5,6 @@ import Link from "./nextShim";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "./api";
 import { withBasePath } from "./basePath";
-import { fetchTranscript, transcriptToText } from "./transcript";
 
 const SECTIONS: { key: "summary" | "action_items" | "minutes_of_meeting" | "next_steps"; title: string; accent: string }[] = [
   { key: "summary", title: "Summary", accent: "border-l-indigo-500" },
@@ -14,24 +13,36 @@ const SECTIONS: { key: "summary" | "action_items" | "minutes_of_meeting" | "next
   { key: "next_steps", title: "Next Steps", accent: "border-l-sky-500" },
 ];
 
+function formatTranscript(entries: { speaker_name: string; text: string }[]): string {
+  return entries.map((e) => `${e.speaker_name}: ${e.text}`).join("\n");
+}
+
 export default function AiSummaryPage({ params }: { params: Promise<{ code: string }> }) {
   const { code } = use(params);
   const queryClient = useQueryClient();
   const [transcript, setTranscript] = useState("");
+  const [usedLiveTranscript, setUsedLiveTranscript] = useState(false);
 
   const { data: meeting } = useQuery({ queryKey: ["meeting", code], queryFn: () => api.getMeeting(code) });
+
+  const { data: liveTranscript } = useQuery({
+    queryKey: ["transcript", code],
+    queryFn: () => api.getTranscript(code),
+    refetchInterval: 5000,
+  });
+
+  const loadLiveTranscript = () => {
+    if (liveTranscript && liveTranscript.length > 0) {
+      setTranscript(formatTranscript(liveTranscript));
+      setUsedLiveTranscript(true);
+    }
+  };
 
   const { data: summary, isLoading } = useQuery({
     queryKey: ["summary", code],
     queryFn: () => api.getSummary(code),
     enabled: !!meeting?.has_summary,
     retry: false,
-  });
-
-  // Fill the box with what was captured in the room's live transcript.
-  const loadLive = useMutation({
-    mutationFn: () => fetchTranscript(code),
-    onSuccess: (segments) => setTranscript(transcriptToText(segments)),
   });
 
   const generate = useMutation({
@@ -55,10 +66,18 @@ export default function AiSummaryPage({ params }: { params: Promise<{ code: stri
       </div>
 
       <section className="card">
-        <h2 className="mb-1 font-medium">Meeting transcript / notes</h2>
+        <div className="mb-1 flex items-center justify-between">
+          <h2 className="font-medium">Meeting transcript / notes</h2>
+          {liveTranscript && liveTranscript.length > 0 && (
+            <button onClick={loadLiveTranscript} className="btn-secondary text-xs">
+              Use live transcript ({liveTranscript.length} lines)
+            </button>
+          )}
+        </div>
         <p className="mb-3 text-sm text-neutral-500">
-          Paste the meeting transcript, chat log, or notes. Claude (via Amazon Bedrock) will generate a
-          summary, action items, minutes of meeting, and next steps.
+          {usedLiveTranscript
+            ? "Loaded from this meeting's captured live transcript — edit if needed, then generate."
+            : "Paste the meeting transcript, chat log, or notes, or load the captured live transcript above. Claude (via Amazon Bedrock) will generate a summary, action items, minutes of meeting, and next steps."}
         </p>
         <textarea
           value={transcript}
@@ -75,23 +94,8 @@ export default function AiSummaryPage({ params }: { params: Promise<{ code: stri
           >
             {generate.isPending ? "Generating…" : "Generate AI Summary"}
           </button>
-          <button
-            onClick={() => loadLive.mutate()}
-            disabled={loadLive.isPending}
-            className="btn-secondary"
-          >
-            {loadLive.isPending ? "Loading…" : "Use live transcript"}
-          </button>
           {generate.isPending && <span className="text-sm text-neutral-500">Calling Bedrock…</span>}
         </div>
-        {loadLive.isSuccess && loadLive.data.length === 0 && (
-          <p className="mt-3 text-sm text-neutral-500">The live transcript is empty so far.</p>
-        )}
-        {loadLive.isError && (
-          <p className="mt-3 rounded-md bg-red-50 px-3 py-2 text-sm text-red-700 dark:bg-red-900/30 dark:text-red-300">
-            {(loadLive.error as Error).message}
-          </p>
-        )}
         {generate.isError && (
           <p className="mt-3 rounded-md bg-red-50 px-3 py-2 text-sm text-red-700 dark:bg-red-900/30 dark:text-red-300">
             {(generate.error as Error).message}

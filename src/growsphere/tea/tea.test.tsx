@@ -92,7 +92,7 @@ describe("Join for Tea flow", () => {
     expect(
       screen.getByRole("button", { name: /See who shares them/ }),
     ).toBeDisabled();
-    await user.click(screen.getByRole("button", { name: "Join" }));
+    await user.click(screen.getByRole("button", { name: "Interest" }));
     expect(prototypeStore.get().interestedTopicIds).toEqual(["topic-ai-work"]);
     await user.click(screen.getByRole("button", { name: "Skip" }));
     expect(prototypeStore.get().skippedTopicIds).toEqual(["topic-photography"]);
@@ -163,6 +163,30 @@ describe("Join for Tea flow", () => {
     ).toBeInTheDocument();
     expect(screen.getByText("Confirmed")).toBeInTheDocument();
   }, 15000);
+
+  it("goes back to the first step when Join for Tea is clicked in the sidebar", async () => {
+    const user = userEvent.setup();
+    window.history.replaceState(null, "", "/tea");
+    render(<App />);
+    await user.click(screen.getByRole("button", { name: "Interest" }));
+    await user.click(
+      screen.getByRole("button", { name: /See who shares them/ }),
+    );
+    expect(
+      screen.getByRole("heading", { name: "People who share your interests" }),
+    ).toBeInTheDocument();
+
+    const sidebarLink = document.querySelector<HTMLButtonElement>(
+      '.side-nav button[aria-current="page"]',
+    )!;
+    expect(sidebarLink.textContent).toContain("Join for Tea");
+    await user.click(sidebarLink);
+
+    expect(
+      screen.getByRole("heading", { name: "What would you enjoy talking about?" }),
+    ).toBeInTheDocument();
+    expect(router.push).not.toHaveBeenCalled();
+  });
 
   it("keeps the matches step locked until an interest is joined", () => {
     render(<App />);

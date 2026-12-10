@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import CardStack from "@/components/ui/card-stack";
-import { Avatar, Icon } from "../App";
+import { Avatar, Icon, SAME_ROUTE_EVENT } from "../App";
 import { employee } from "../data";
 import { topics } from "../level2Data";
 import { prototypeStore } from "../store";
@@ -86,6 +86,18 @@ export function TeaFlow() {
   const activeTopic = teaTopic(topicId) ?? interests[0];
   const person = teaPerson(personId);
   const tea = teas.find((item) => item.id === teaId);
+
+  // Clicking "Join for Tea" in the sidebar while already here starts the flow again.
+  useEffect(() => {
+    const restart = () => {
+      setStep(1);
+      setTopicId("");
+      setPersonId("");
+      setTeaId("");
+    };
+    window.addEventListener(SAME_ROUTE_EVENT, restart);
+    return () => window.removeEventListener(SAME_ROUTE_EVENT, restart);
+  }, []);
 
   // The colleague accepts a moment after the invitation (simulated; nothing is sent).
   useEffect(() => {

@@ -2129,11 +2129,18 @@ export function TeaPage() {
 const MEETING_API = (
   process.env.NEXT_PUBLIC_MEETING_API_URL ?? "https://d2l4s3i512978c.cloudfront.net/app/8000"
 ).replace(/\/$/, "");
-type OngoingGame = { meeting_code: string; meeting_title: string; player_count: number; status: string };
-const roomPath = (code: string, name: string) =>
-  `/games/room/${encodeURIComponent(code)}?play=1&name=${encodeURIComponent(name)}`;
+type OngoingGame = { meeting_code: string; meeting_title: string; player_count: number; status: string; game_type?: string };
+type LiveGame = { key: "scribble" | "uno"; label: string };
+/** Catalogue games that have a real, playable version. */
+const LIVE_GAMES: Record<string, LiveGame> = {
+  "game-sketch": { key: "scribble", label: "Sketch & Guess" },
+  "game-uno": { key: "uno", label: "UNO" },
+};
+const gameLabel = (type?: string) => (type === "uno" ? "UNO" : "Sketch & Guess");
+const roomPath = (code: string, name: string, game: string = "scribble") =>
+  `/games/room/${encodeURIComponent(code)}?play=1&name=${encodeURIComponent(name)}${game === "uno" ? "&game=uno" : ""}`;
 
-const SKETCH_GAME = "game-sketch";
+const SKETCH_GAME = "game-sketch"; // default game in the Create room drawer
 
 /** Open Scribble rooms from meeting-platform, plus start/join actions. */
 function useLiveRooms(player: string) {
@@ -2156,19 +2163,19 @@ function useLiveRooms(player: string) {
     };
   }, []);
 
-  const join = (roomCode: string) => navigate(roomPath(roomCode, player));
-  const start = async (title?: string) => {
+  const join = (roomCode: string, game?: string) => navigate(roomPath(roomCode, player, game));
+  const start = async (title?: string, game: string = "scribble") => {
     setBusy(true);
     setError("");
     try {
       const response = await fetch(`${MEETING_API}/api/meetings`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ title: title?.trim() || `${employee.firstName}'s Sketch & Guess`, host_name: player }),
+        body: JSON.stringify({ title: title?.trim() || `${employee.firstName}'s ${gameLabel(game)}`, host_name: player }),
       });
       if (!response.ok) throw new Error(`Could not create the room (${response.status}).`);
       const room = (await response.json()) as { code: string };
-      join(room.code);
+      join(room.code, game);
       return true;
     } catch (problem) {
       setError(problem instanceof Error ? problem.message : "Could not create the room.");
@@ -2195,7 +2202,7 @@ function GamesPage() {
   return (
     <main className="module-page games-page">
       <PageHeader
-        eyebrow="Sketch & Guess is live"
+        eyebrow="Sketch & Guess and UNO are live"
         title="Game Rooms"
         description="Take a break, share a laugh and connect through lightweight social play."
         actions={
@@ -2227,7 +2234,7 @@ function GamesPage() {
           <p>
             Original, low-pressure game experiences designed to make distributed teams feel closer.
           </p>
-          <span>Sketch & Guess is live. The other games are previews.</span>
+          <span>Sketch & Guess and UNO are live. The other games are previews.</span>
         </div>
         <div className="game-hero-art">
           <span>?</span>
@@ -2247,7 +2254,7 @@ function GamesPage() {
                 </span>
                 <i />
                 <b />
-                <em>{game.id === SKETCH_GAME ? "Live" : "Preview"}</em>
+                <em>{LIVE_GAMES[game.id] ? "Live" : "Preview"}</em>
               </div>
               <small>{game.category}</small>
               <h3>{game.title}</h3>
@@ -2262,11 +2269,18 @@ function GamesPage() {
                   {game.duration}
                 </span>
               </footer>
-              {game.id === SKETCH_GAME ? (
-                <button onClick={() => live.start()} disabled={live.busy || live.rooms === null}>
-                  {live.busy ? "Creating room…" : "Play now"}
-                  <Icon name="arrow" size={14} />
-                </button>
+              {LIVE_GAMES[game.id] ? (
+                <>
+                  <button
+                    onClick={() => live.start(undefined, LIVE_GAMES[game.id].key)}
+                    disabled={live.busy || live.rooms === null}
+                    title={live.rooms === null ? "The game service is not reachable right now" : undefined}
+                  >
+                    {live.busy ? "Creating room…" : live.rooms === null ? "Game service offline" : "Play now"}
+                    <Icon name="arrow" size={14} />
+                  </button>
+                  {live.error && <p className="room-note is-error">{live.error}</p>}
+                </>
               ) : (
                 <button>
                   View game preview
@@ -2309,7 +2323,7 @@ function GamesPage() {
                 <Icon name="gamepad" size={19} />
               </span>
               <div>
-                <small>Sketch & Guess · Live room</small>
+                <small>{gameLabel(room.game_type)} · Live room</small>
                 <h3>{room.meeting_title}</h3>
                 <p>Code {room.meeting_code}</p>
               </div>
@@ -2323,11 +2337,11 @@ function GamesPage() {
                   {room.status === "playing" ? "Playing now" : "In lobby"}
                 </span>
               </div>
-              <Button onClick={() => live.join(room.meeting_code)}>Join room</Button>
+              <Button onClick={() => live.join(room.meeting_code, room.game_type)}>Join room</Button>
             </article>
           ))}
           {live.rooms && live.rooms.length === 0 && (
-            <p className="room-note">No live rooms yet. Start Sketch & Guess to open the first one.</p>
+            <p className="room-note">No live rooms yet. Start Sketch & Guess or UNO to open the first one.</p>
           )}
           {rooms.map(([name, host, game, people, time]) => (
             <article key={name}>
@@ -2360,8 +2374,8 @@ function GamesPage() {
             <div className="preview-notice">
               <Icon name="gamepad" size={17} />
               <span>
-                {gameId === SKETCH_GAME
-                  ? "Sketch & Guess starts a real room now and takes you into it."
+                {LIVE_GAMES[gameId]
+                  ? `${LIVE_GAMES[gameId].label} starts a real room now and takes you into it.`
                   : "This game is a visual preview. No multiplayer session will be launched."}
               </span>
             </div>
@@ -2399,19 +2413,20 @@ function GamesPage() {
                 <option>My Community</option>
               </select>
             </label>
-            {live.error && gameId === SKETCH_GAME && <p className="room-note is-error">{live.error}</p>}
+            {live.error && LIVE_GAMES[gameId] && <p className="room-note is-error">{live.error}</p>}
             <Button
               type="button"
-              disabled={live.busy || (gameId === SKETCH_GAME && live.rooms === null)}
+              disabled={live.busy || (!!LIVE_GAMES[gameId] && live.rooms === null)}
               onClick={async () => {
-                if (gameId !== SKETCH_GAME) return setCreate(false);
-                if (await live.start(roomName)) {
+                const liveGame = LIVE_GAMES[gameId];
+                if (!liveGame) return setCreate(false);
+                if (await live.start(roomName, liveGame.key)) {
                   setRoomName("");
                   setCreate(false);
                 }
               }}
             >
-              {gameId === SKETCH_GAME ? (live.busy ? "Creating room…" : "Create room and play") : "Save room preview"}
+              {LIVE_GAMES[gameId] ? (live.busy ? "Creating room…" : "Create room and play") : "Save room preview"}
             </Button>
           </form>
         </Drawer>

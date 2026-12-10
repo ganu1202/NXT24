@@ -8,13 +8,20 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import { api } from "./api";
 import { withBasePath } from "./basePath";
 import { ScribbleLogo } from "./ScribbleLogo";
-import { LiveTranscript } from "./LiveTranscript";
 
 const JitsiRoom = dynamic(() => import("./JitsiRoom").then((m) => m.JitsiRoom), {
   ssr: false,
 });
 
 const ScribbleGame = dynamic(() => import("./ScribbleGame").then((m) => m.ScribbleGame), {
+  ssr: false,
+});
+
+const UnoGame = dynamic(() => import("./UnoGame").then((m) => m.UnoGame), {
+  ssr: false,
+});
+
+const TranscriptPanel = dynamic(() => import("./TranscriptPanel").then((m) => m.TranscriptPanel), {
   ssr: false,
 });
 
@@ -39,10 +46,12 @@ export default function MeetingRoomPage({ params }: { params: Promise<{ code: st
   const router = useRouter();
   const searchParams = useSearchParams();
   const quickPlayName = searchParams.get("play") === "1" ? searchParams.get("name") ?? "" : "";
+  const gameType = searchParams.get("game") === "uno" ? "uno" : "scribble";
   const [participantName, setParticipantName] = useState(quickPlayName);
   const [joined, setJoined] = useState(false);
   const [copied, setCopied] = useState(false);
   const [showGame, setShowGame] = useState(!!quickPlayName);
+  const [showTranscript, setShowTranscript] = useState(true);
   const [hasLeft, setHasLeft] = useState(false);
 
   const handleLeave = () => {
@@ -138,7 +147,12 @@ export default function MeetingRoomPage({ params }: { params: Promise<{ code: st
           </Link>
           {joined && !jitsiError && (
             <button onClick={() => setShowGame((v) => !v)} className="btn-secondary">
-              <ScribbleLogo className="h-4 w-4" /> Games
+              {gameType === "uno" ? <>🎴 UNO</> : <><ScribbleLogo className="h-4 w-4" /> Scribble</>}
+            </button>
+          )}
+          {joined && !jitsiError && (
+            <button onClick={() => setShowTranscript((v) => !v)} className="btn-secondary">
+              📝 Transcript
             </button>
           )}
         </div>
@@ -206,7 +220,11 @@ export default function MeetingRoomPage({ params }: { params: Promise<{ code: st
           {joined && jitsiConfig && (
             <div className={showGame ? "grid gap-4 lg:grid-cols-[1fr_320px]" : undefined}>
               <div className={showGame ? "order-2 lg:order-1" : undefined}>
-                <ScribbleGame code={code} displayName={participantName} />
+                {gameType === "uno" ? (
+                  <UnoGame code={code} displayName={participantName} />
+                ) : (
+                  <ScribbleGame code={code} displayName={participantName} />
+                )}
               </div>
 
               <section
@@ -235,8 +253,8 @@ export default function MeetingRoomPage({ params }: { params: Promise<{ code: st
             </div>
           )}
 
-          {joined && !jitsiError && (
-            <LiveTranscript code={code} displayName={participantName.trim()} />
+          {joined && showTranscript && (
+            <TranscriptPanel code={code} displayName={participantName} />
           )}
         </>
       )}

@@ -1,0 +1,287 @@
+{
+  "activePersonaId": "emp-alex-morgan",
+  "membershipIds": [
+    "guild-photography",
+    "guild-badminton",
+    "guild-ai-generative-ai"
+  ],
+  "registeredEventIds": [
+    "event-multi-agent-talk",
+    "event-ai-cohort"
+  ],
+  "eventRegistrations": {
+    "event-multi-agent-talk": "Registered",
+    "event-ai-cohort": "Registered"
+  },
+  "interests": [
+    "Generative AI",
+    "Cloud Computing",
+    "Photography",
+    "Badminton"
+  ],
+  "skills": [
+    "TypeScript",
+    "React",
+    "Cloud architecture",
+    "Prompt engineering",
+    "API design"
+  ],
+  "profile": {
+    "introduction": "I’m a software engineer curious about practical AI, thoughtful cloud architecture and the human side of building great technology.",
+    "learningAspirations": "Build reliable agentic systems and grow through collaborative learning.",
+    "participationMode": "Virtual-first",
+    "availability": "Up to 2 hours per week",
+    "mentorDiscovery": true,
+    "matchingConsent": true,
+    "achievementVisibility": true,
+    "leaderboardVisibility": true,
+    "aiPersonalisation": true
+  },
+  "proposals": [],
+  "interestedTopicIds": [
+    "topic-ai-work"
+  ],
+  "skippedTopicIds": [],
+  "enrolments": [
+    {
+      "id": "enrolment-agentic-ai",
+      "employeeId": "emp-alex-morgan",
+      "courseId": "course-agentic-ai",
+      "guildId": "guild-ai-generative-ai",
+      "status": "Enrolled",
+      "enrolledAt": "2026-10-31T16:10:00.198Z"
+    }
+  ],
+  "completedLessonIds": [
+    "lesson-0-0",
+    "lesson-0-1",
+    "lesson-1-0",
+    "lesson-1-1"
+  ],
+  "quizAttempts": [],
+  "xpTransactions": [
+    {
+      "id": "xp-alex-morgan-seed-course-prompt",
+      "businessKey": "seed-course-prompt",
+      "employeeId": "emp-alex-morgan",
+      "guildId": "guild-ai-generative-ai",
+      "sourceActivityId": "course-prompt-foundations",
+      "eventType": "COURSE_COMPLETED",
+      "amount": 180,
+      "reason": "Completed Prompt & Context Engineering",
+      "timestamp": "2026-11-10T16:10:00.198Z",
+      "eligibilityRule": "Configured course completion",
+      "verificationStatus": "Verified",
+      "synthetic": true
+    },
+    {
+      "id": "xp-alex-morgan-seed-answer-context",
+      "businessKey": "seed-answer-context",
+      "employeeId": "emp-alex-morgan",
+      "guildId": "guild-ai-generative-ai",
+      "sourceActivityId": "answer-context-engineering",
+      "eventType": "ANSWER_ACCEPTED",
+      "amount": 40,
+      "reason": "Accepted knowledge answer",
+      "timestamp": "2026-11-07T16:10:00.198Z",
+      "eligibilityRule": "First accepted answer",
+      "verificationStatus": "Verified",
+      "synthetic": true
+    },
+    {
+      "id": "xp-alex-morgan-seed-event-multi-agent",
+      "businessKey": "seed-event-multi-agent",
+      "employeeId": "emp-alex-morgan",
+      "guildId": "guild-ai-generative-ai",
+      "sourceActivityId": "event-multi-agent-talk-seed",
+      "eventType": "ACTIVITY_ATTENDED",
+      "amount": 20,
+      "reason": "Verified meetup attendance",
+      "timestamp": "2026-10-29T16:10:00.198Z",
+      "eligibilityRule": "Verified demo attendance",
+      "verificationStatus": "Verified",
+      "synthetic": true
+    },
+    {
+      "id": "xp-alex-morgan-seed-resource-mcp",
+      "businessKey": "seed-resource-mcp",
+      "employeeId": "emp-alex-morgan",
+      "guildId": "guild-ai-generative-ai",
+      "sourceActivityId": "resource-mcp-kit",
+      "eventType": "RESOURCE_CONTRIBUTED",
+      "amount": 30,
+      "reason": "Shared MCP development resource",
+      "timestamp": "2026-10-25T16:10:00.198Z",
+      "eligibilityRule": "Verified useful resource",
+      "verificationStatus": "Verified",
+      "synthetic": true
+    },
+    {
+      "id": "xp-alex-morgan-seed-photo-balance",
+      "businessKey": "seed-photo-balance",
+      "employeeId": "emp-alex-morgan",
+      "guildId": "guild-photography",
+      "sourceActivityId": "photo-history",
+      "eventType": "SEEDED_HISTORY",
+      "amount": 240,
+      "reason": "Seeded Photography Guild history",
+      "timestamp": "2026-10-01T16:10:00.198Z",
+      "eligibilityRule": "Seeded sample history",
+      "verificationStatus": "Verified",
+      "synthetic": true
+    },
+    {
+      "id": "xp-alex-morgan-seed-badminton-balance",
+      "businessKey": "seed-badminton-balance",
+      "employeeId": "emp-alex-morgan",
+      "guildId": "guild-badminton",
+      "sourceActivityId": "badminton-history",
+      "eventType": "SEEDED_HISTORY",
+      "amount": 420,
+      "reason": "Seeded Badminton Guild history",
+      "timestamp": "2026-10-01T16:10:00.198Z",
+      "eligibilityRule": "Seeded sample history",
+      "verificationStatus": "Verified",
+      "synthetic": true
+    },
+    {
+      "id": "xp-alex-morgan-seed-ai-baseline",
+      "businessKey": "seed-ai-baseline",
+      "employeeId": "emp-alex-morgan",
+      "guildId": "guild-ai-generative-ai",
+      "sourceActivityId": "historical-participation",
+      "eventType": "SEEDED_HISTORY",
+      "amount": 580,
+      "reason": "Seeded historical participation",
+      "timestamp": "2025-11-25T16:10:00.198Z",
+      "eligibilityRule": "Seeded sample history",
+      "verificationStatus": "Verified",
+      "synthetic": true
+    }
+  ],
+  "unlockedAchievementIds": [
+    "ach-curious",
+    "ach-knowledge",
+    "ach-team"
+  ],
+  "recognitions": [
+    {
+      "id": "recognition-seed-priya",
+      "senderId": "emp-priya-sharma",
+      "recipientId": "emp-alex-morgan",
+      "message": "Alex made our first agent prototype feel achievable and brought everyone into the learning.",
+      "category": "Knowledge Sharing",
+      "guildId": "guild-ai-generative-ai",
+      "visibility": "Visible in Guild",
+      "timestamp": "2026-12-05T16:10:00.198Z"
+    }
+  ],
+  "appreciationAllowance": 3,
+  "formDrafts": {
+    "skills-update-demo": {
+      "question-1": [
+        "Generative AI"
+      ]
+    }
+  },
+  "formStatuses": {
+    "annual-engagement-survey": "Pending",
+    "learning-preferences": "Pending",
+    "community-participation": "Pending",
+    "skills-update-demo": "Draft Saved"
+  },
+  "formReceipts": [],
+  "introductions": [
+    {
+      "id": "intro-1",
+      "requesterId": "emp-priya-sharma",
+      "recipientId": "emp-alex-morgan",
+      "topic": "Career conversations",
+      "message": "Would love to hear about your path.",
+      "status": "Recipient Consent Pending",
+      "timestamp": "2026-12-09T16:10:00.198Z"
+    },
+    {
+      "id": "intro-2",
+      "requesterId": "emp-alex-morgan",
+      "recipientId": "emp-daniel-williams",
+      "topic": "RAG evaluation",
+      "message": "",
+      "status": "Introduction Accepted",
+      "timestamp": "2026-11-30T16:10:00.198Z"
+    }
+  ],
+  "challengeRecords": {},
+  "projectRequests": [],
+  "mentorshipRequests": [],
+  "publishedQuestions": [],
+  "publishedAnswers": [],
+  "votes": [
+    "emp-alex-morgan:answer-1"
+  ],
+  "bookmarkedResourceIds": [],
+  "pollVotes": {},
+  "agentActions": [],
+  "notifications": [
+    {
+      "id": "notification-seed-1",
+      "type": "EVENT",
+      "title": "Tech Talk starts Friday",
+      "detail": "AI & Generative AI Guild · 3:00 PM",
+      "relatedPath": "/events",
+      "createdAt": "2026-12-09T16:10:00.198Z",
+      "read": false
+    },
+    {
+      "id": "notification-seed-2",
+      "type": "ACHIEVEMENT",
+      "title": "You unlocked Curious Explorer",
+      "detail": "View your achievement collection",
+      "relatedPath": "/achievements",
+      "createdAt": "2026-12-08T16:10:00.198Z",
+      "read": false
+    }
+  ],
+  "events": [
+    {
+      "id": "evt-nova_voice_session_started-nova-1796928105453",
+      "employeeId": "emp-alex-morgan",
+      "type": "NOVA_VOICE_SESSION_STARTED",
+      "source": "Nova",
+      "relatedEntityId": "nova",
+      "timestamp": "2026-12-10T18:41:45.453Z",
+      "outcome": "Completed",
+      "executionMode": "Local",
+      "synthetic": false,
+      "meaningful": false,
+      "provenance": "Live prototype interaction"
+    },
+    {
+      "id": "evt-seed-recognition-01",
+      "employeeId": "emp-alex-morgan",
+      "type": "RECOGNITION_GIVEN",
+      "source": "Recognition",
+      "relatedEntityId": "recognition-daniel",
+      "timestamp": "2026-11-11T16:10:00.198Z",
+      "outcome": "Recorded",
+      "executionMode": "Mock Adapter",
+      "synthetic": true,
+      "meaningful": false,
+      "provenance": "Seeded historical sample"
+    },
+    {
+      "id": "evt-seed-learning-01",
+      "employeeId": "emp-alex-morgan",
+      "type": "LEARNING_COMPLETED",
+      "source": "Guild Learning",
+      "relatedEntityId": "course-prompt-foundations",
+      "guildId": "guild-ai-generative-ai",
+      "timestamp": "2026-11-10T16:10:00.198Z",
+      "outcome": "Completed",
+      "executionMode": "Local",
+      "synthetic": true,
+      "meaningful": true,
+      "provenance": "Seeded historical sample"
+    }
+  ]
+}

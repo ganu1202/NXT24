@@ -22,8 +22,6 @@ next-env.d.ts
 *.key
 .vercel
 
-# runtime data (reset with POST /api/dev/reset-db)
-data/
 
 # Figma exports, large and reproducible
 *.make

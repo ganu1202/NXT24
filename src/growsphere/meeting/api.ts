@@ -36,7 +36,14 @@ export type GameSession = {
   meeting_title: string;
   player_count: number;
   status: string;
+  game_type: string;
   updated_at: string;
+};
+
+export type TranscriptEntry = {
+  speaker_name: string;
+  text: string;
+  created_at: string;
 };
 
 export type Summary = {
@@ -121,5 +128,10 @@ export const api = {
 
   getSummary: (code: string) => request<Summary>(`/api/meetings/${code}/summary`),
 
-  listOngoingGames: () => request<GameSession[]>("/api/games/ongoing"),
+  listOngoingGames: (gameType?: string) =>
+    request<GameSession[]>(`/api/games/ongoing${gameType ? `?game_type=${gameType}` : ""}`),
+
+  getTranscript: (code: string) => request<TranscriptEntry[]>(`/api/meetings/${code}/transcript`),
+
+  transcriptDownloadUrl: (code: string) => `${API_URL}/api/meetings/${code}/transcript.txt`,
 };

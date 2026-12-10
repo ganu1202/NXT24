@@ -379,7 +379,15 @@ export function setNavigationHook(hook: NavigationHook | null) {
   navigationHook = hook;
 }
 
+/** Sent when a link to the page you're already on is clicked, so the page can go back to its start. */
+export const SAME_ROUTE_EVENT = "growsphere:same-route";
+
 export function navigate(path: string) {
+  if (typeof window !== "undefined" && window.location.pathname === path) {
+    window.dispatchEvent(new CustomEvent(SAME_ROUTE_EVENT, { detail: path }));
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    return;
+  }
   const go = () => {
     if (appRouter) appRouter.push(path, { scroll: false });
     else window.location.assign(path);

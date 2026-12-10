@@ -6125,3 +6125,8 @@
   --text-xl: 18px;
   --text-2xl: 29px;
 }
+
+.game-grid article button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
