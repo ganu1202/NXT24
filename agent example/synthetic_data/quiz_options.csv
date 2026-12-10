@@ -1,0 +1,217 @@
+id,question_id,label,is_correct
+f5b6bb9a-1571-42bc-a376-1c3c61d637ac,6f7f4196-4663-4358-a5a6-10223119d056,Share ideas and practice regularly,True
+73dd5e34-98b0-404e-85e6-7a1cc91bed5a,6f7f4196-4663-4358-a5a6-10223119d056,Work without feedback,False
+c7616980-8179-4c4c-bb7d-2dd948ecee1b,6f7f4196-4663-4358-a5a6-10223119d056,Avoid team discussions,False
+cc964a11-7d4f-45c7-8527-9a31346238d5,62293662-f7b5-490d-8824-efa61f59a3ed,Share ideas and practice regularly,True
+d43db7ce-9d66-45af-bc32-e41f79e439ea,62293662-f7b5-490d-8824-efa61f59a3ed,Work without feedback,False
+b804ee72-8bb1-49ba-912c-65dce340055e,62293662-f7b5-490d-8824-efa61f59a3ed,Avoid team discussions,False
+366d3ccd-aad1-429b-acaa-d5432619ebd4,5cf0e49c-698d-4bcb-8100-590ca0e345ca,Share ideas and practice regularly,True
+63ad4129-481e-4cec-a770-e57df4f8bfe0,5cf0e49c-698d-4bcb-8100-590ca0e345ca,Work without feedback,False
+df5d4143-74fa-4e99-8d80-1f73f455abb7,5cf0e49c-698d-4bcb-8100-590ca0e345ca,Avoid team discussions,False
+ec86e14d-8a63-4a4d-a750-9be8874589b2,336d103e-6b77-4e5c-8b01-c7d1ebf93d10,Share ideas and practice regularly,True
+ab6bc3dc-e768-4bfb-9740-bc68919f3d0b,336d103e-6b77-4e5c-8b01-c7d1ebf93d10,Work without feedback,False
+9e0eb551-75a5-410c-acec-d361d5b70178,336d103e-6b77-4e5c-8b01-c7d1ebf93d10,Avoid team discussions,False
+813dc827-6f84-4f92-9812-605117cbb481,e848a091-a5d8-4da0-8671-e8efcfc308b8,Share ideas and practice regularly,True
+c271d09b-e4d4-491a-bf27-bb0e75987d23,e848a091-a5d8-4da0-8671-e8efcfc308b8,Work without feedback,False
+87a8003c-b485-4e9b-aecd-6c88069036a0,e848a091-a5d8-4da0-8671-e8efcfc308b8,Avoid team discussions,False
+c2bd227e-7e96-45b2-850f-63c6673d9832,caf61c1a-e225-4297-99fa-d151936f7b02,Share ideas and practice regularly,True
+f33de8b0-e6f4-47d7-ba4d-f9f0fb87d9cf,caf61c1a-e225-4297-99fa-d151936f7b02,Work without feedback,False
+eb25c369-79e7-4241-bfaf-12541261eccc,caf61c1a-e225-4297-99fa-d151936f7b02,Avoid team discussions,False
+a181210a-133f-4da0-8fe5-3cf9d561feb4,0ea959be-dd16-4d16-a21d-178e4c1a7714,Share ideas and practice regularly,True
+071f1d8b-3732-4719-a87a-2b2f1843f700,0ea959be-dd16-4d16-a21d-178e4c1a7714,Work without feedback,False
+3e555ad0-2040-41ba-8e07-e16a8be3b401,0ea959be-dd16-4d16-a21d-178e4c1a7714,Avoid team discussions,False
+3fa03853-1708-456f-a3f2-5eecf07678ca,b0a62b39-aba4-412f-97ce-4ea3eebdde1b,Share ideas and practice regularly,True
+a2402ff6-4085-46df-a383-c5ea982536d4,b0a62b39-aba4-412f-97ce-4ea3eebdde1b,Work without feedback,False
+84c172a0-d359-40d9-a4ca-149c62b81bea,b0a62b39-aba4-412f-97ce-4ea3eebdde1b,Avoid team discussions,False
+618e9402-7768-44b0-ae54-63ee2bc3a0aa,c6f1904f-ec64-43e7-9fb4-b30e5b718729,Share ideas and practice regularly,True
+8c070aaa-215d-4578-b211-7056d8cb132d,c6f1904f-ec64-43e7-9fb4-b30e5b718729,Work without feedback,False
+1f8f54f8-0c5c-4d13-92a9-bbae3a2bf783,c6f1904f-ec64-43e7-9fb4-b30e5b718729,Avoid team discussions,False
+a17eaad6-3cbb-4ae4-bf49-9994b992651c,c5102715-8024-4719-ad2d-864f769ebecd,Share ideas and practice regularly,True
+e95287d5-ebe9-491e-9fa8-e84271e1c5c4,c5102715-8024-4719-ad2d-864f769ebecd,Work without feedback,False
+fe4ef9a9-de20-4cbc-b054-ca1ba0a0e58f,c5102715-8024-4719-ad2d-864f769ebecd,Avoid team discussions,False
+b6097de1-0183-4ce5-8a5d-d77001cef295,72d60bc8-4ad2-4d99-93d7-2ebbd30530dd,Share ideas and practice regularly,True
+25c2f2e5-6f2d-4f6a-a5bf-a89b0dbf9d0c,72d60bc8-4ad2-4d99-93d7-2ebbd30530dd,Work without feedback,False
+46dd7b17-8d65-4a98-a1e0-871abab286d7,72d60bc8-4ad2-4d99-93d7-2ebbd30530dd,Avoid team discussions,False
+35912ea2-3bb3-4819-82b8-643c9b264b01,fdf78ba2-9c94-4ab7-92a9-5467577ae968,Share ideas and practice regularly,True
+feb3bded-56a0-40e2-8872-9e6882d98498,fdf78ba2-9c94-4ab7-92a9-5467577ae968,Work without feedback,False
+7b2c607c-8acf-47e2-b024-3ee3bbd437aa,fdf78ba2-9c94-4ab7-92a9-5467577ae968,Avoid team discussions,False
+bb37564a-f8ce-4ee1-aa2e-ad13a25ee32c,e973f2ab-29f9-488b-9ae6-535e7b30a9ab,Share ideas and practice regularly,True
+a6d55d6c-90e6-4805-affb-eb3077306a6c,e973f2ab-29f9-488b-9ae6-535e7b30a9ab,Work without feedback,False
+b01b8c84-8b0f-42cb-a903-17019d25b1a4,e973f2ab-29f9-488b-9ae6-535e7b30a9ab,Avoid team discussions,False
+e50ed1c5-cbce-4d3a-ab7d-91e9aa314a26,5a61b8f4-1846-4a37-8fab-d30f589a6cbf,Share ideas and practice regularly,True
+0f041a3d-cf34-49a9-98a2-a5e32503d7fb,5a61b8f4-1846-4a37-8fab-d30f589a6cbf,Work without feedback,False
+d55802ec-b81b-4c80-9fcb-b451c2157388,5a61b8f4-1846-4a37-8fab-d30f589a6cbf,Avoid team discussions,False
+430d93af-3ef7-4912-a329-67ccdf947b28,e117ddb2-8547-4bdc-be1b-0d30c46def0c,Share ideas and practice regularly,True
+7bc57b74-b049-4c4b-af2f-5e3e385753c8,e117ddb2-8547-4bdc-be1b-0d30c46def0c,Work without feedback,False
+77375fda-0703-4d89-8b51-357fb9c3131a,e117ddb2-8547-4bdc-be1b-0d30c46def0c,Avoid team discussions,False
+a3af570a-59d0-4c85-8cdc-2ba52588e305,26057b7f-bbf2-46a8-9797-e619c6b6c26a,Share ideas and practice regularly,True
+1c80819a-5ae6-471f-8d73-4137cf3897cb,26057b7f-bbf2-46a8-9797-e619c6b6c26a,Work without feedback,False
+ca72b764-d16c-484c-a10a-edc27eb72c3a,26057b7f-bbf2-46a8-9797-e619c6b6c26a,Avoid team discussions,False
+4c203744-d838-49b2-8598-7a5b294ccd55,f206009d-a9a8-4c67-9507-e76d266e66d6,Share ideas and practice regularly,True
+b65a777b-0156-4577-b481-8d35dded33bf,f206009d-a9a8-4c67-9507-e76d266e66d6,Work without feedback,False
+85e33e8d-2be8-4041-a84f-84efee2cc932,f206009d-a9a8-4c67-9507-e76d266e66d6,Avoid team discussions,False
+d96f87db-336a-457a-a2a6-70a3fd372b77,36d9b503-9b0d-4baf-a829-547626533e3b,Share ideas and practice regularly,True
+8193c83c-40d9-4755-994d-ffc3d60cc8e0,36d9b503-9b0d-4baf-a829-547626533e3b,Work without feedback,False
+1518d3b2-3d9b-4be1-8c5d-2425fededb8d,36d9b503-9b0d-4baf-a829-547626533e3b,Avoid team discussions,False
+dba21cee-abe0-4c80-bb03-9c9136ef1d4f,80b24af5-95cf-41cb-8828-24e7ab7b440f,Share ideas and practice regularly,True
+4a819502-ade4-4ff2-a9a3-7e4f8eacad64,80b24af5-95cf-41cb-8828-24e7ab7b440f,Work without feedback,False
+095de1aa-d299-4c6b-a988-c23e4997c8c2,80b24af5-95cf-41cb-8828-24e7ab7b440f,Avoid team discussions,False
+209ccefe-044b-49dc-be6d-fd896c316160,1aea8505-f55c-4f5d-b175-f2118e517616,Share ideas and practice regularly,True
+7e08a45c-1a6f-4a63-a135-ea332f870b91,1aea8505-f55c-4f5d-b175-f2118e517616,Work without feedback,False
+4a507807-ba82-4c75-910f-50d3e1a39791,1aea8505-f55c-4f5d-b175-f2118e517616,Avoid team discussions,False
+4679bd73-1f17-44b9-8d5e-692e142113db,2c60815d-e52c-4149-802f-25b506a7623a,Share ideas and practice regularly,True
+51557cd1-d176-472c-9b3e-c6cf2b9e322d,2c60815d-e52c-4149-802f-25b506a7623a,Work without feedback,False
+a9357b4f-4dd2-4c65-9a0b-1a0de5697f03,2c60815d-e52c-4149-802f-25b506a7623a,Avoid team discussions,False
+77c14a38-ef9c-49c6-ab49-e17975300809,82f924d8-1201-4c76-a90e-27c6b9f562ae,Share ideas and practice regularly,True
+b25a947d-aa1b-445a-8b56-7881c02ed006,82f924d8-1201-4c76-a90e-27c6b9f562ae,Work without feedback,False
+fa66c1ab-db1e-4e4a-9575-7d5baf3ea9b7,82f924d8-1201-4c76-a90e-27c6b9f562ae,Avoid team discussions,False
+a84a02b3-b82b-43dc-8b9d-4f1752f99a37,f387f060-017b-4114-a6f7-4e193aec3d28,Share ideas and practice regularly,True
+c26620d0-b69c-43eb-b301-fce75b9719c1,f387f060-017b-4114-a6f7-4e193aec3d28,Work without feedback,False
+6a76a416-ce73-498d-a460-51ec5c1e700f,f387f060-017b-4114-a6f7-4e193aec3d28,Avoid team discussions,False
+72468a99-4989-4be3-a741-6a1c0df54c4f,15cfe5e4-15c5-4f33-bd9f-31f6201a2722,Share ideas and practice regularly,True
+f481b460-3f34-453a-b9d9-873a5d0491c0,15cfe5e4-15c5-4f33-bd9f-31f6201a2722,Work without feedback,False
+8297d808-7ee8-4d81-bef4-667d4c1bfa63,15cfe5e4-15c5-4f33-bd9f-31f6201a2722,Avoid team discussions,False
+c690945e-d931-4ce3-ad7b-a4fb93da550c,1774f476-77de-4c6c-b927-db376ab65748,Share ideas and practice regularly,True
+1b9acfbb-ebca-4451-90f7-f7bd4144feb6,1774f476-77de-4c6c-b927-db376ab65748,Work without feedback,False
+8dd10d5d-ab14-41a2-a4c8-5b140c6c0d84,1774f476-77de-4c6c-b927-db376ab65748,Avoid team discussions,False
+fd26dd6a-fa19-4dbb-8c51-1fa716bc1c10,24139fdf-dda7-4d49-9e05-491992b5c819,Share ideas and practice regularly,True
+95ae596f-76f6-4bd3-bc03-552a84784806,24139fdf-dda7-4d49-9e05-491992b5c819,Work without feedback,False
+3a66ec92-db68-457a-bacb-dbbe657811f0,24139fdf-dda7-4d49-9e05-491992b5c819,Avoid team discussions,False
+f1ebc0b4-99ca-431b-8e63-992af5809dc2,e0de5993-39be-4c28-9b29-b11aede4d143,Share ideas and practice regularly,True
+772b32ee-c72f-4bb1-8493-ce87a026c8a8,e0de5993-39be-4c28-9b29-b11aede4d143,Work without feedback,False
+4b962ced-7350-47ef-95f7-3223c0d40fd6,e0de5993-39be-4c28-9b29-b11aede4d143,Avoid team discussions,False
+e6c92825-eddb-4239-b41b-8aa4eeabe15f,7a34ab6b-675e-4322-b15d-a02e802c0483,Share ideas and practice regularly,True
+7fcd2879-f856-431c-b596-35150d2e84c7,7a34ab6b-675e-4322-b15d-a02e802c0483,Work without feedback,False
+e89ed0a9-d4fb-457c-9a91-b308702b866d,7a34ab6b-675e-4322-b15d-a02e802c0483,Avoid team discussions,False
+b0260895-7723-46a4-afa6-fc3ca35d66fb,4857dda0-7c19-46f3-af0f-a11892cd280e,Share ideas and practice regularly,True
+559ea89c-ffe3-4b6b-baca-72dc6662d577,4857dda0-7c19-46f3-af0f-a11892cd280e,Work without feedback,False
+ae7e7618-0ffe-498d-8b72-6c5223f72ce3,4857dda0-7c19-46f3-af0f-a11892cd280e,Avoid team discussions,False
+7bbc6ad7-47e1-42a0-93c9-f88980467ea5,23f28b06-4c9d-416c-9853-2478430c98bc,Share ideas and practice regularly,True
+57f38e45-d6ab-4d26-aa7e-52ede7141185,23f28b06-4c9d-416c-9853-2478430c98bc,Work without feedback,False
+746bcf0c-2106-4e15-bbbc-602afb6faea4,23f28b06-4c9d-416c-9853-2478430c98bc,Avoid team discussions,False
+848933d8-053f-4c0b-8c19-beb1a54f348c,17fa5535-3d96-42f6-bf95-336344d32991,Share ideas and practice regularly,True
+b6f747cf-6bb7-4265-9d69-b910187e7096,17fa5535-3d96-42f6-bf95-336344d32991,Work without feedback,False
+74942f7f-0783-48da-998e-e78343c9bf3b,17fa5535-3d96-42f6-bf95-336344d32991,Avoid team discussions,False
+dd9fb59e-4e76-4c5f-94a4-6527c725ee83,f7ae7d05-e5a6-43de-98b1-e318d9ac4937,Share ideas and practice regularly,True
+c3ef4c83-0c33-4d2e-9e32-e899d54fdd6c,f7ae7d05-e5a6-43de-98b1-e318d9ac4937,Work without feedback,False
+f73bb240-b434-4be5-99d7-6d8c678ec7cc,f7ae7d05-e5a6-43de-98b1-e318d9ac4937,Avoid team discussions,False
+a7db75f2-0735-4388-a8de-7ae82b33f48c,21126d47-c07e-458d-998b-49e462fd7929,Share ideas and practice regularly,True
+959dc212-7f76-4db7-b696-ed7cdafac1b4,21126d47-c07e-458d-998b-49e462fd7929,Work without feedback,False
+8ab66e6a-7181-4630-84f2-201e2e60ad31,21126d47-c07e-458d-998b-49e462fd7929,Avoid team discussions,False
+b841d17a-523d-4a67-9317-38a770298284,f22beb4b-1acd-4b03-af9c-86a101cc8a06,Share ideas and practice regularly,True
+de58fac7-219a-4fab-b9cb-1f933fa2877a,f22beb4b-1acd-4b03-af9c-86a101cc8a06,Work without feedback,False
+e184b46f-0012-4383-9742-a8ca0a03ac81,f22beb4b-1acd-4b03-af9c-86a101cc8a06,Avoid team discussions,False
+751041f2-a5fd-42d8-81b6-6d7ffb4656ec,c4b01e20-7846-475b-bdd5-9b7f9668ecdc,Share ideas and practice regularly,True
+aed49fdb-ca9a-4af8-b38f-9037ac0b977d,c4b01e20-7846-475b-bdd5-9b7f9668ecdc,Work without feedback,False
+455cb1f6-88f8-4381-bbc3-9f21d509f1b3,c4b01e20-7846-475b-bdd5-9b7f9668ecdc,Avoid team discussions,False
+4b85654d-49ee-41fe-be82-f4fdda3abf55,c80f2453-7243-4b90-abe7-2c8c6078ba27,Share ideas and practice regularly,True
+549d5d41-f0a1-4020-ae74-86ae2730b214,c80f2453-7243-4b90-abe7-2c8c6078ba27,Work without feedback,False
+bd95618c-8b58-4d48-b156-d862da51ae09,c80f2453-7243-4b90-abe7-2c8c6078ba27,Avoid team discussions,False
+23e6f41f-5071-4960-8840-118450c8cc33,f9006400-bf74-44ab-a4b8-2769ca0e4fee,Share ideas and practice regularly,True
+52c8a18a-6eef-445c-b901-330d508c4db9,f9006400-bf74-44ab-a4b8-2769ca0e4fee,Work without feedback,False
+697d279e-1f92-416c-b1b8-198cc2c0cac6,f9006400-bf74-44ab-a4b8-2769ca0e4fee,Avoid team discussions,False
+cc01bee7-bc41-4c0b-b092-3861bfb1f6e9,e5c2e1e9-9d3d-41e8-ab7b-66cbbb60145b,Share ideas and practice regularly,True
+dcbb2664-a669-4b93-b828-1503177036a2,e5c2e1e9-9d3d-41e8-ab7b-66cbbb60145b,Work without feedback,False
+0459a4c8-5920-4952-bf07-20f82eb6fc9e,e5c2e1e9-9d3d-41e8-ab7b-66cbbb60145b,Avoid team discussions,False
+eefc871f-0795-49d7-9dfd-5c4d5f6d926d,36bbd43b-4b21-438d-be85-752b7e2ef458,Share ideas and practice regularly,True
+82c7784b-1a24-45d6-b5bd-24afbcdd3346,36bbd43b-4b21-438d-be85-752b7e2ef458,Work without feedback,False
+3c612766-98fc-4a42-a936-88510112a4c2,36bbd43b-4b21-438d-be85-752b7e2ef458,Avoid team discussions,False
+8f91e6f7-7842-4583-bd43-f5bef2627bfb,505b7521-24d4-44e6-aedc-ec7c965832e0,Share ideas and practice regularly,True
+904bbfd0-bd0a-429e-985c-ee8ce394c78b,505b7521-24d4-44e6-aedc-ec7c965832e0,Work without feedback,False
+390f5e82-249c-44ac-81e9-13f540f0f324,505b7521-24d4-44e6-aedc-ec7c965832e0,Avoid team discussions,False
+b64eb6ec-823b-4679-a544-1bb820f43ecf,76f6fdea-b4ca-4db1-87de-0d83408136c1,Share ideas and practice regularly,True
+80e36cd7-3e7a-45e3-911c-0e9ee3f96597,76f6fdea-b4ca-4db1-87de-0d83408136c1,Work without feedback,False
+943c5a63-0bee-4417-8be9-569dad54d905,76f6fdea-b4ca-4db1-87de-0d83408136c1,Avoid team discussions,False
+c90aa910-2921-4978-ad52-83699b0c2f70,d907a082-2c45-4d05-b9b4-a0e6b7335dc1,Share ideas and practice regularly,True
+2fe3b712-2bcb-4957-9baa-7c3ada280509,d907a082-2c45-4d05-b9b4-a0e6b7335dc1,Work without feedback,False
+fc6d7490-4ce0-435d-b3bb-f64dd70b7480,d907a082-2c45-4d05-b9b4-a0e6b7335dc1,Avoid team discussions,False
+f6151f0c-0817-4d1c-94bd-8acfe7d9511e,51106eff-5452-4956-b446-8f01b9e077bf,Share ideas and practice regularly,True
+3f1b1821-3bc1-416d-aafd-584ca9adc4e6,51106eff-5452-4956-b446-8f01b9e077bf,Work without feedback,False
+75108ea6-f3ef-4fd4-b587-99b896dff8d9,51106eff-5452-4956-b446-8f01b9e077bf,Avoid team discussions,False
+9fb8822a-1e09-4686-a0d9-89f87faa77c9,989f36fa-d9e0-44ef-a3dd-99b5c14cf660,Share ideas and practice regularly,True
+f3c52ac2-d3c4-4085-9b4b-f0775fb3561d,989f36fa-d9e0-44ef-a3dd-99b5c14cf660,Work without feedback,False
+6dd734cc-2ee3-4d15-ac87-6325c09ba095,989f36fa-d9e0-44ef-a3dd-99b5c14cf660,Avoid team discussions,False
+f21620d2-f730-41ae-97b1-b4cf55284be6,c427bed2-545e-468b-9972-4fc9cded0bd5,Share ideas and practice regularly,True
+0a9329a6-a199-4a50-bd3b-af2d089952db,c427bed2-545e-468b-9972-4fc9cded0bd5,Work without feedback,False
+49e7c33c-dbc5-4bfc-b3de-78f5ae06e645,c427bed2-545e-468b-9972-4fc9cded0bd5,Avoid team discussions,False
+7e6e2c38-f649-4ff1-a925-4a7fb3a82fde,36fb6385-a7a4-4fc0-802a-67cbe5ff7482,Share ideas and practice regularly,True
+9f46f279-623a-4920-80be-4be172a99abb,36fb6385-a7a4-4fc0-802a-67cbe5ff7482,Work without feedback,False
+ac65afa7-63e7-47ee-b11c-649164b69004,36fb6385-a7a4-4fc0-802a-67cbe5ff7482,Avoid team discussions,False
+90536f77-aaa3-4701-9093-03418e484d2e,ed1726db-0035-4cb1-bb49-1cc8a5d11664,Share ideas and practice regularly,True
+0be4a445-4f54-4e15-a4e6-ce8580edd7c2,ed1726db-0035-4cb1-bb49-1cc8a5d11664,Work without feedback,False
+17d7d624-047b-455b-becf-da5fdd742c89,ed1726db-0035-4cb1-bb49-1cc8a5d11664,Avoid team discussions,False
+6a63917c-d018-409e-b6cd-9dfc081f23e6,fa56f953-a855-40a0-9df4-0fa3eb4cf7c8,Share ideas and practice regularly,True
+5bab3e5c-b158-463f-9548-bf34398c3912,fa56f953-a855-40a0-9df4-0fa3eb4cf7c8,Work without feedback,False
+c9a4875a-0dc8-43bf-aada-20ac0c36dff4,fa56f953-a855-40a0-9df4-0fa3eb4cf7c8,Avoid team discussions,False
+92e3184f-daf4-4c82-b947-c9e91657100c,05ae5cf2-0d2a-44e5-a0a0-f0844897e9b8,Share ideas and practice regularly,True
+06728e02-e308-4bc7-ab67-66ec343506c0,05ae5cf2-0d2a-44e5-a0a0-f0844897e9b8,Work without feedback,False
+44abcfcb-f829-4bda-a76e-d92cb2125278,05ae5cf2-0d2a-44e5-a0a0-f0844897e9b8,Avoid team discussions,False
+5aa05806-2bef-4fde-a7aa-c9c147f66583,ffaf36e8-9c2a-4127-9157-4b4fc494daec,Share ideas and practice regularly,True
+4fa84137-bd47-4af7-8788-4958a78abd2a,ffaf36e8-9c2a-4127-9157-4b4fc494daec,Work without feedback,False
+3aaeef8f-8570-4ca7-9aa2-6ddb7b3ab65f,ffaf36e8-9c2a-4127-9157-4b4fc494daec,Avoid team discussions,False
+6f54a4a1-b5d6-4fd3-a66f-c6359d75b50d,1ea8de3c-5035-45cb-bdb4-d90e32328f57,Share ideas and practice regularly,True
+9f2ae73e-91ff-4442-84b4-13089824ea44,1ea8de3c-5035-45cb-bdb4-d90e32328f57,Work without feedback,False
+6a928a4b-61d4-4a04-a48b-88a013b112df,1ea8de3c-5035-45cb-bdb4-d90e32328f57,Avoid team discussions,False
+e162fa06-ca33-49d5-9a29-9e7236a21f2c,ed0019bc-f9e4-4c37-a6b2-7ea389039679,Share ideas and practice regularly,True
+2c35d494-99b6-4962-9cd8-067fbc983ef4,ed0019bc-f9e4-4c37-a6b2-7ea389039679,Work without feedback,False
+81e985cf-5946-4f21-ad70-2f2fe2958c81,ed0019bc-f9e4-4c37-a6b2-7ea389039679,Avoid team discussions,False
+ff9ccdcd-ede4-4bff-a303-e01015aac039,141971e9-5c35-4b3c-9bd8-e6a0167afd28,Share ideas and practice regularly,True
+a42a9835-4d09-4366-b0ba-97f0b3f3343f,141971e9-5c35-4b3c-9bd8-e6a0167afd28,Work without feedback,False
+776dd8f4-5f61-4dbd-91da-1aaaba7d7dbe,141971e9-5c35-4b3c-9bd8-e6a0167afd28,Avoid team discussions,False
+c99afaaf-cff3-4df3-ad28-d3ed143008ae,03e42770-3fef-4b7a-baee-e459d8b4d95b,Share ideas and practice regularly,True
+b554fa00-fc13-4ec1-917c-fba73a87cb0a,03e42770-3fef-4b7a-baee-e459d8b4d95b,Work without feedback,False
+a00d871f-d3dc-43ea-8542-9ec964adcb30,03e42770-3fef-4b7a-baee-e459d8b4d95b,Avoid team discussions,False
+ebf775d9-bc6b-476b-bd90-fd054037151a,86d949dc-b629-41b9-a6f9-ffa07e4d0fd5,Share ideas and practice regularly,True
+4948c03a-2dfd-4e5b-a1cc-cacb4c019982,86d949dc-b629-41b9-a6f9-ffa07e4d0fd5,Work without feedback,False
+b9dde919-aae4-4b9b-b4ab-f4f0e839eb9d,86d949dc-b629-41b9-a6f9-ffa07e4d0fd5,Avoid team discussions,False
+4e49da45-d357-4ef0-bef8-5c10a30f1473,75db62b6-877d-4058-951e-2ee6198d7009,Share ideas and practice regularly,True
+9a1b3db0-2bc9-4e47-b12b-fbe329cf4095,75db62b6-877d-4058-951e-2ee6198d7009,Work without feedback,False
+5f6c93fb-8422-4922-85ef-b22a80747acd,75db62b6-877d-4058-951e-2ee6198d7009,Avoid team discussions,False
+ea72a1f6-705f-4dfc-80ee-043e1c22c3e7,b0473e1a-8d90-4519-a626-514904d8d25a,Share ideas and practice regularly,True
+36ca1b55-3c8a-42a6-8032-37c5d96c219f,b0473e1a-8d90-4519-a626-514904d8d25a,Work without feedback,False
+9cc665e7-33ca-42bf-b1ad-678d344abb1e,b0473e1a-8d90-4519-a626-514904d8d25a,Avoid team discussions,False
+46c0ad5d-254b-49f8-a207-1abc7184a3ad,563412eb-0d2f-4972-84f6-40e3b1576fb1,Share ideas and practice regularly,True
+4cdac64d-a2ca-48ca-8813-1bda1830d837,563412eb-0d2f-4972-84f6-40e3b1576fb1,Work without feedback,False
+75c4b306-ffe9-47d3-9e9d-0d69141f5987,563412eb-0d2f-4972-84f6-40e3b1576fb1,Avoid team discussions,False
+b48c3cc3-889f-4cee-835a-edca27e3dc04,bd60414b-4f28-4cdd-8183-0b106b5d62d0,Share ideas and practice regularly,True
+da75092f-7fa6-4e41-890c-95c800b5ccdd,bd60414b-4f28-4cdd-8183-0b106b5d62d0,Work without feedback,False
+14932473-9ecb-48b3-8078-733d4455d518,bd60414b-4f28-4cdd-8183-0b106b5d62d0,Avoid team discussions,False
+f5780e1a-e451-4e3f-ae30-7b5a2add107a,7dbf6448-1e30-478a-b4e1-c0b28fc468b9,Share ideas and practice regularly,True
+d253fe16-452e-4dd9-9324-b5cf8c8a65d3,7dbf6448-1e30-478a-b4e1-c0b28fc468b9,Work without feedback,False
+b34160cf-c3d0-4b9b-9697-29bea52915d6,7dbf6448-1e30-478a-b4e1-c0b28fc468b9,Avoid team discussions,False
+627c2eda-3219-41ee-8c0a-0a0edf1cb843,b3ee0ac0-ba5e-4503-a44e-841a6f328081,Share ideas and practice regularly,True
+27ca4175-cb15-400e-a22f-8c097a54c40f,b3ee0ac0-ba5e-4503-a44e-841a6f328081,Work without feedback,False
+a05ed514-6230-445b-9e53-88145832f01d,b3ee0ac0-ba5e-4503-a44e-841a6f328081,Avoid team discussions,False
+212dc565-5287-4565-bc03-ca5f6fc4c728,d4cebde3-7f51-4f4a-aa83-9bbeaa3628f3,Share ideas and practice regularly,True
+fe5ba517-d965-44df-9a9a-46ebd48341a3,d4cebde3-7f51-4f4a-aa83-9bbeaa3628f3,Work without feedback,False
+42e9f618-3065-4d5b-863e-4388f07f26c1,d4cebde3-7f51-4f4a-aa83-9bbeaa3628f3,Avoid team discussions,False
+53bc1740-4b9c-4bc7-9494-e0db51cb9940,780f4713-68b6-4da7-af4f-b0f92cabfdaf,Share ideas and practice regularly,True
+9b475771-5d9a-456e-9d48-19e41e803bc3,780f4713-68b6-4da7-af4f-b0f92cabfdaf,Work without feedback,False
+14056b5c-c25a-461c-b779-f9dd11dc553f,780f4713-68b6-4da7-af4f-b0f92cabfdaf,Avoid team discussions,False
+6a23d9aa-d006-44f9-af0a-e97f7fb02894,419dada8-daf0-4c24-bbef-d84de4bd7258,Share ideas and practice regularly,True
+4535d78d-0cd0-4ef8-bd64-371c67c12885,419dada8-daf0-4c24-bbef-d84de4bd7258,Work without feedback,False
+d3e9afb0-0ac2-4d95-bc6a-fd32d7deebcd,419dada8-daf0-4c24-bbef-d84de4bd7258,Avoid team discussions,False
+9922cc32-1022-4096-99c6-ac95371e9b2e,13a039b3-e1e2-49e5-9568-e00361f2390e,Share ideas and practice regularly,True
+9773cae3-b765-4437-8fd9-3b68fcd93896,13a039b3-e1e2-49e5-9568-e00361f2390e,Work without feedback,False
+c8fd1567-294a-4195-9d99-aa6dfc813b90,13a039b3-e1e2-49e5-9568-e00361f2390e,Avoid team discussions,False
+de50240b-16ca-4f6f-b4eb-70edf474fe63,7628a965-066d-48b7-82b3-cbb05e34db93,Share ideas and practice regularly,True
+14b9e0df-ea53-4a8f-b520-b214fa1f60ec,7628a965-066d-48b7-82b3-cbb05e34db93,Work without feedback,False
+d79a73dd-b2f3-4dd5-bc5f-a08b44117645,7628a965-066d-48b7-82b3-cbb05e34db93,Avoid team discussions,False
+48d2d87d-9743-40b7-b1b6-2c2565bff131,719ee384-3e11-4151-ac3a-2b3db7c9112e,Share ideas and practice regularly,True
+2fa4b27a-b122-4019-8a70-6ad058057bd0,719ee384-3e11-4151-ac3a-2b3db7c9112e,Work without feedback,False
+94866c0e-8a67-4d42-8d6a-b84da55cdf99,719ee384-3e11-4151-ac3a-2b3db7c9112e,Avoid team discussions,False
+2647c3bd-6b1d-45f6-808b-ed192c669086,3e9a31d6-ce56-4f0e-85bb-60b288f71b3b,Share ideas and practice regularly,True
+608069a9-25ec-4895-ae1b-bf74a2ea5db3,3e9a31d6-ce56-4f0e-85bb-60b288f71b3b,Work without feedback,False
+86d5ae12-89df-4d88-b446-0c85dc3caba3,3e9a31d6-ce56-4f0e-85bb-60b288f71b3b,Avoid team discussions,False
+055874d9-9c38-4322-81f8-80922fda7e81,9252df43-8ae4-42e7-97a9-541d16555a48,Share ideas and practice regularly,True
+1bd53b9c-6322-41e4-b6df-342230c1a26b,9252df43-8ae4-42e7-97a9-541d16555a48,Work without feedback,False
+334e348f-677e-4265-90db-491a6a47c2bc,9252df43-8ae4-42e7-97a9-541d16555a48,Avoid team discussions,False
+53adf66d-0139-460f-aeda-6c8d9c1562fb,a42dbe32-247f-4fc6-bd49-12ac2172d48c,Share ideas and practice regularly,True
+9cfbacd8-5734-4012-a338-86e6848e8eed,a42dbe32-247f-4fc6-bd49-12ac2172d48c,Work without feedback,False
+fdc2282a-6202-4de2-a7a6-b313924776ee,a42dbe32-247f-4fc6-bd49-12ac2172d48c,Avoid team discussions,False
+117c189c-3c32-44f5-8b31-47fe27ea4257,61bf9394-30b9-48af-bf47-8925cd3acc04,Share ideas and practice regularly,True
+14b7aa9b-9b70-460d-b0f4-223751dd87bc,61bf9394-30b9-48af-bf47-8925cd3acc04,Work without feedback,False
+ce4bd875-82ec-423e-b540-63ce224e20cf,61bf9394-30b9-48af-bf47-8925cd3acc04,Avoid team discussions,False
+491fc517-2f64-46d3-ab7a-acbeebcb2c67,a2f21208-b65d-486f-a84a-2827b4a6b985,Share ideas and practice regularly,True
+b709924d-6a5a-4689-8440-9dc4663b92a1,a2f21208-b65d-486f-a84a-2827b4a6b985,Work without feedback,False
+f7e709c7-0d21-4fea-b9f2-420f35c3942f,a2f21208-b65d-486f-a84a-2827b4a6b985,Avoid team discussions,False

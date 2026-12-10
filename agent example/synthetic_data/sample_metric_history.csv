@@ -1,0 +1,13 @@
+id,metric_code,period_start,period_end,dimensions,metric_value,unit
+6668e047-4a31-4eab-aafa-afc6e4ca5bbd,MONTHLY_PARTICIPATION,2026-01-01,2026-02-01,"{""scope"":""synthetic_demo""}",25,employees
+f30292d5-ba28-4794-99cb-33b835aa04af,MONTHLY_PARTICIPATION,2026-02-01,2026-03-01,"{""scope"":""synthetic_demo""}",29,employees
+1c2f65f0-71e6-4a7d-8cf2-751f79ea4c41,MONTHLY_PARTICIPATION,2026-03-01,2026-04-01,"{""scope"":""synthetic_demo""}",33,employees
+7c9bad06-edc1-4f95-af8b-43e1aba0465d,MONTHLY_PARTICIPATION,2026-04-01,2026-05-01,"{""scope"":""synthetic_demo""}",37,employees
+b0a8b212-6bf1-4778-b119-65b9d42fb738,MONTHLY_PARTICIPATION,2026-05-01,2026-06-01,"{""scope"":""synthetic_demo""}",41,employees
+f2e9c09d-66d3-4d3c-9436-2c1741df788d,MONTHLY_PARTICIPATION,2026-06-01,2026-07-01,"{""scope"":""synthetic_demo""}",45,employees
+01b5977f-6210-4aa4-9484-6e040b480454,MONTHLY_PARTICIPATION,2026-07-01,2026-08-01,"{""scope"":""synthetic_demo""}",49,employees
+c19f6e8c-71a3-4996-bfc8-ed43a4b29d28,MONTHLY_PARTICIPATION,2026-08-01,2026-09-01,"{""scope"":""synthetic_demo""}",53,employees
+bd732184-4ecf-472b-9eff-9b16b96d3d77,MONTHLY_PARTICIPATION,2026-09-01,2026-10-01,"{""scope"":""synthetic_demo""}",57,employees
+54a29de0-e395-41a1-9ad8-6840af9235f6,MONTHLY_PARTICIPATION,2026-10-01,2026-11-01,"{""scope"":""synthetic_demo""}",61,employees
+45ead0a4-f049-4885-883b-34ab5a67b8cc,MONTHLY_PARTICIPATION,2026-11-01,2026-12-01,"{""scope"":""synthetic_demo""}",65,employees
+9a778e05-0bde-4933-85db-d852798d7561,MONTHLY_PARTICIPATION,2026-12-01,2027-01-01,"{""scope"":""synthetic_demo""}",69,employees

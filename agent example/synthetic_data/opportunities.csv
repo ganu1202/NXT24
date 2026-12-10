@@ -1,0 +1,13 @@
+id,guild_id,title,opportunity_type,required_skills,commitment,related_entity_type,related_entity_id,status
+7395716b-d73e-433e-a32b-024127daa128,58b56b2a-5bea-4bfd-9478-567ed38c7d68,Volunteer organiser for AI Builders,VOLUNTEERING,"{Communication,Agile}",2 hours per week,PROJECT,d90395e0-b9b1-409a-93d4-42646f047863,OPEN
+dff19217-3b27-491e-9620-5d4d9af9130b,30cfaf53-cf70-4773-8ab4-d6e405caf85f,Volunteer organiser for Data Explorers,VOLUNTEERING,"{Communication,Agile}",2 hours per week,PROJECT,3472d4b8-b44f-4038-a2f2-02e6d69ffec4,OPEN
+d4499c3c-e39e-49d4-ba7e-30f5a3216250,6c664995-7e0f-4500-bafa-3aa0146e27fd,Volunteer organiser for Quality Champions,VOLUNTEERING,"{Communication,Agile}",2 hours per week,PROJECT,2a0f1027-98a9-4391-aeba-fb241b61d851,OPEN
+1e300e48-6ad3-403d-a205-ff62751a33c3,cf768d9a-bcd2-4414-8f26-f71d306e7c9f,Volunteer organiser for Public Speaking Circle,VOLUNTEERING,"{Communication,Agile}",2 hours per week,PROJECT,79562ff7-fea2-41e3-a14d-7ccdf4968ad3,OPEN
+038f0b99-97e6-443a-853b-c5bd32a8793f,30ef52d4-9009-430c-95b0-2ea2c685e403,Volunteer organiser for Badminton Club,VOLUNTEERING,"{Communication,Agile}",2 hours per week,PROJECT,581fe8fc-9722-4e44-aa20-72cb78aed0be,OPEN
+dbc064b3-f873-4730-8b6c-2f920d1fba10,dc777d10-1d36-4186-a38e-da9a403f63ed,Volunteer organiser for Run Together,VOLUNTEERING,"{Communication,Agile}",2 hours per week,PROJECT,0d7dd32d-5968-445b-a34e-b1a13bd54ebc,OPEN
+46e79a8e-3ad8-48e8-9744-3c47130be098,26550595-9257-45fe-ad56-f4550a66f3a9,Volunteer organiser for Photography Collective,VOLUNTEERING,"{Communication,Agile}",2 hours per week,PROJECT,c077592b-e958-47dc-a035-497cb7d51aff,OPEN
+3be5895b-c1d7-4a9f-8192-6e7d744e6906,729555d3-d9bd-43dc-ae46-020df88be973,Volunteer organiser for Music & Arts,VOLUNTEERING,"{Communication,Agile}",2 hours per week,PROJECT,b2338051-0587-4af4-9e11-5da257f83427,OPEN
+ca9db7fe-5d31-47d5-a5c2-4a7b8c390dcb,94b8b7de-3a43-4790-bc6e-b6e922cb32f8,Volunteer organiser for Board Game Society,VOLUNTEERING,"{Communication,Agile}",2 hours per week,PROJECT,b902dcf4-ebe6-4b9e-aaa3-c03c5f80008a,OPEN
+d20e2c1f-5d04-44d5-8362-83252fdb026c,731c90a6-e18c-4cb9-8b55-3913cb64b9bf,Volunteer organiser for Esports Arena,VOLUNTEERING,"{Communication,Agile}",2 hours per week,PROJECT,aaf19032-8aac-45a5-962f-273591182427,OPEN
+090630de-62bb-488b-93d2-0965fc417430,358fa1a1-00ae-4d5f-adc0-ea23b88626c3,Volunteer organiser for Green Volunteers,VOLUNTEERING,"{Communication,Agile}",2 hours per week,PROJECT,9f094e79-158c-4a24-8aaf-5314f7e63a89,OPEN
+b600648b-33b9-466f-8595-096dd3680b8d,b880d2e4-9f44-4dd8-a067-280c04a93815,Volunteer organiser for Book & Coffee Club,VOLUNTEERING,"{Communication,Agile}",2 hours per week,PROJECT,1d05edb9-ef56-419d-8a84-4702d3237354,OPEN

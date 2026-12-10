@@ -1,0 +1,25 @@
+id,mentor_id,employee_id,objective,status,created_at
+d5cc12a2-ccf7-4f5b-b851-84febbfc9fce,c962f0e1-013e-484e-a18a-7a87ec8f0ce7,699382f2-e44f-4a29-b5da-7a607162f972,Develop practical skills and build confidence.,ACCEPTED,2026-11-15T10:00:00+00:00
+d03d5413-e532-4cf4-a87d-6831b2b3c8c7,c962f0e1-013e-484e-a18a-7a87ec8f0ce7,dd71180c-dc5e-484d-8d48-f6abd0b140e2,Develop practical skills and build confidence.,ACCEPTED,2026-11-15T10:00:00+00:00
+ccb4a2a7-62b2-40e9-b264-744e0879354b,d4a2e468-68f6-479c-a49a-cb0cd7ddecc8,114163c6-dfa5-4d5e-bde0-e12920476bca,Develop practical skills and build confidence.,ACCEPTED,2026-11-15T10:00:00+00:00
+ae17b09f-7660-46dc-ab1f-db0f2e554041,d4a2e468-68f6-479c-a49a-cb0cd7ddecc8,889ab0c6-1f62-4265-b716-b09481a1c6fb,Develop practical skills and build confidence.,ACCEPTED,2026-11-15T10:00:00+00:00
+60489b95-c2b5-4df3-bd47-6aeb179a9c46,6414e3a7-d5e3-463b-b55d-7500f650f5cf,699382f2-e44f-4a29-b5da-7a607162f972,Develop practical skills and build confidence.,ACCEPTED,2026-11-15T10:00:00+00:00
+ab25c0e7-364f-4b19-87fc-4ea3aba03c87,6414e3a7-d5e3-463b-b55d-7500f650f5cf,586b9352-804d-4f6f-a06e-458dabd8f7ad,Develop practical skills and build confidence.,ACCEPTED,2026-11-15T10:00:00+00:00
+f4761217-9f32-4daa-87cd-dbef188ae21e,8410cd0f-3a50-4202-9567-d29c4a22a0fa,586b9352-804d-4f6f-a06e-458dabd8f7ad,Develop practical skills and build confidence.,ACCEPTED,2026-11-15T10:00:00+00:00
+23e8777f-2ad8-4de0-b82e-af2b3af12a5e,8410cd0f-3a50-4202-9567-d29c4a22a0fa,dd71180c-dc5e-484d-8d48-f6abd0b140e2,Develop practical skills and build confidence.,ACCEPTED,2026-11-15T10:00:00+00:00
+d5802cb7-149f-4528-a64e-81286d22e8a5,9189364a-0cde-484e-98e2-1b165d9d85db,114163c6-dfa5-4d5e-bde0-e12920476bca,Develop practical skills and build confidence.,ACCEPTED,2026-11-15T10:00:00+00:00
+bc53de85-b500-4f7e-936b-e3bf72093c76,9189364a-0cde-484e-98e2-1b165d9d85db,889ab0c6-1f62-4265-b716-b09481a1c6fb,Develop practical skills and build confidence.,ACCEPTED,2026-11-15T10:00:00+00:00
+f240e94d-0e82-4cef-9da4-fad11aacaf11,4e8c26a3-3d92-4a25-9834-a7a995cf1ec1,114163c6-dfa5-4d5e-bde0-e12920476bca,Develop practical skills and build confidence.,ACCEPTED,2026-11-15T10:00:00+00:00
+70c4d6d7-b1f5-4858-8765-5cdec9ae78e9,4e8c26a3-3d92-4a25-9834-a7a995cf1ec1,dd71180c-dc5e-484d-8d48-f6abd0b140e2,Develop practical skills and build confidence.,ACCEPTED,2026-11-15T10:00:00+00:00
+9dfa280e-bdf7-458a-97de-7e33e5b12ca1,bd912c98-c160-4444-92b2-1c401bebe394,dd71180c-dc5e-484d-8d48-f6abd0b140e2,Develop practical skills and build confidence.,ACCEPTED,2026-11-15T10:00:00+00:00
+d7cf524f-f3f5-452e-8c84-177dafc464e7,bd912c98-c160-4444-92b2-1c401bebe394,87acddc4-a3d1-4071-bd6f-076f22107263,Develop practical skills and build confidence.,ACCEPTED,2026-11-15T10:00:00+00:00
+fa208374-65bf-4c10-89d7-78e024128087,612fe6db-83e3-483f-b624-85cdea40b170,87acddc4-a3d1-4071-bd6f-076f22107263,Develop practical skills and build confidence.,ACCEPTED,2026-11-15T10:00:00+00:00
+1fdcee12-8b26-412a-a01f-1feaa4e8d4fe,612fe6db-83e3-483f-b624-85cdea40b170,889ab0c6-1f62-4265-b716-b09481a1c6fb,Develop practical skills and build confidence.,ACCEPTED,2026-11-15T10:00:00+00:00
+584f71de-6427-4f62-a402-92b60c381c3f,de706a4b-0ed1-4d97-bf2f-0d6b40368ac5,87acddc4-a3d1-4071-bd6f-076f22107263,Develop practical skills and build confidence.,ACCEPTED,2026-11-15T10:00:00+00:00
+5f289010-e806-465a-a9b3-d9f08f55a59c,de706a4b-0ed1-4d97-bf2f-0d6b40368ac5,889ab0c6-1f62-4265-b716-b09481a1c6fb,Develop practical skills and build confidence.,ACCEPTED,2026-11-15T10:00:00+00:00
+1835b8f0-c011-4ddd-9b3a-b7348707e937,5c4b88bf-78a5-42a6-b268-d08cacc2031f,dd71180c-dc5e-484d-8d48-f6abd0b140e2,Develop practical skills and build confidence.,ACCEPTED,2026-11-15T10:00:00+00:00
+055466d2-9228-404b-bc74-d5ee3b05d85d,5c4b88bf-78a5-42a6-b268-d08cacc2031f,2e2e996c-c88e-42cd-8dab-a09f549e1a4c,Develop practical skills and build confidence.,ACCEPTED,2026-11-15T10:00:00+00:00
+4e264079-805a-4e30-9f1a-fe901f0dcffd,b106625d-78d7-4f6f-9609-893c390e924b,889ab0c6-1f62-4265-b716-b09481a1c6fb,Develop practical skills and build confidence.,ACCEPTED,2026-11-15T10:00:00+00:00
+f86d6aea-0b0f-46b2-bb93-bf20b562956f,b106625d-78d7-4f6f-9609-893c390e924b,45157c4f-1326-4556-a980-6eeaff88d235,Develop practical skills and build confidence.,ACCEPTED,2026-11-15T10:00:00+00:00
+cb74f48d-bc66-4d45-9607-0822d03d1c83,0a521aac-2c56-4a29-bc65-56778bfbd5d7,87acddc4-a3d1-4071-bd6f-076f22107263,Develop practical skills and build confidence.,ACCEPTED,2026-11-15T10:00:00+00:00
+901ec4bb-657e-4140-908e-6c5866f82f96,0a521aac-2c56-4a29-bc65-56778bfbd5d7,45157c4f-1326-4556-a980-6eeaff88d235,Develop practical skills and build confidence.,ACCEPTED,2026-11-15T10:00:00+00:00

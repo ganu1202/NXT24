@@ -1,0 +1,49 @@
+id,course_id,title,position,completion_xp
+e77a2473-f3f5-4619-9a5f-7f9c010cb787,e6124f09-56d6-44fa-979a-5cfb6af67a75,Introduction and Core Concepts,1,30
+7de84f00-0f7b-4159-857a-8b9a3e0fab8c,e6124f09-56d6-44fa-979a-5cfb6af67a75,Hands-on Practice,2,30
+bfe2c8eb-1937-44d3-a00c-e9b733ae6846,18621960-fe8f-4b15-ab9a-5b1042061147,Introduction and Core Concepts,1,30
+f88c4778-b109-4495-aafe-a875aa9c588d,18621960-fe8f-4b15-ab9a-5b1042061147,Hands-on Practice,2,30
+d8c9a2f2-2148-478c-aed9-d07bcc881540,282f5f82-0f5e-4056-aeb6-988c859bd069,Introduction and Core Concepts,1,30
+63f40bca-6185-4fe9-bcc4-50b7702dcba8,282f5f82-0f5e-4056-aeb6-988c859bd069,Hands-on Practice,2,30
+201ed2f6-c38d-40ec-a6fc-9821de6b4ef2,001d0da1-fac3-447e-8309-eabb0e59f8cc,Introduction and Core Concepts,1,30
+5d3c66c7-0aca-44db-9636-095b414252df,001d0da1-fac3-447e-8309-eabb0e59f8cc,Hands-on Practice,2,30
+937ad975-4b5a-4224-ad58-c595263438d9,d678e703-c4d5-452f-b804-d464d843e8d8,Introduction and Core Concepts,1,30
+6dc03333-346c-45ad-a875-0249c9839946,d678e703-c4d5-452f-b804-d464d843e8d8,Hands-on Practice,2,30
+88aa0026-3ea9-48a9-9a05-16219ada975e,316c9b10-f300-4525-8e16-bb5b5912317d,Introduction and Core Concepts,1,30
+a0e9b2b0-e671-429b-b15c-ab39081604bb,316c9b10-f300-4525-8e16-bb5b5912317d,Hands-on Practice,2,30
+1801ff49-31ce-4de9-8b14-4a4e04bb9489,178b6ec1-2169-4d0c-80ef-d64590e5fbba,Introduction and Core Concepts,1,30
+0d4a03a6-f6f3-440b-8227-38a5cb694964,178b6ec1-2169-4d0c-80ef-d64590e5fbba,Hands-on Practice,2,30
+8250e657-300b-4c98-95f6-ea0822e7ade7,f5213111-94d2-4411-bce4-2cabf0229ae9,Introduction and Core Concepts,1,30
+c0f6da1b-51ec-4ff0-8afb-58efac6be403,f5213111-94d2-4411-bce4-2cabf0229ae9,Hands-on Practice,2,30
+3356da06-b14c-4f1a-9010-7a1c11363659,e43b12a6-df0c-4c6c-8636-4c9b07167d17,Introduction and Core Concepts,1,30
+2b8445d5-3820-42a8-90ff-b56e98a55f7f,e43b12a6-df0c-4c6c-8636-4c9b07167d17,Hands-on Practice,2,30
+4254575e-28db-47be-8bd9-ba8597d27864,587f94a4-e4f9-4dd5-a220-ba5da0fc9e88,Introduction and Core Concepts,1,30
+95507f5f-99e0-4769-b0a2-f16c5886a2ef,587f94a4-e4f9-4dd5-a220-ba5da0fc9e88,Hands-on Practice,2,30
+647627e2-e42a-4237-b613-a7e07f5c9de6,1b66b0c8-bdbd-43ee-ad63-8a8b951a645d,Introduction and Core Concepts,1,30
+e251a33c-bbb3-4a44-b4ac-1a0a30eaf2de,1b66b0c8-bdbd-43ee-ad63-8a8b951a645d,Hands-on Practice,2,30
+44cbc10f-03cd-423c-977d-214a17998a17,e4bb48da-fc99-4217-917e-da8a06244798,Introduction and Core Concepts,1,30
+4b450acc-64ee-47cb-86fe-8d3f3d1ca7cf,e4bb48da-fc99-4217-917e-da8a06244798,Hands-on Practice,2,30
+ca1d1c0e-bb93-4b25-b46e-c279e193f461,d190d45b-5279-425a-9687-29b6af8f0acc,Introduction and Core Concepts,1,30
+8f48c3b1-0abc-4485-beb4-3ab00ef15b2a,d190d45b-5279-425a-9687-29b6af8f0acc,Hands-on Practice,2,30
+3b943fa2-a4c5-4300-980f-05a00fcd067d,59a41a15-39fb-4fde-87b9-12d02544c9b8,Introduction and Core Concepts,1,30
+6c0b446a-77bf-4a98-a4bf-a8b71163cff4,59a41a15-39fb-4fde-87b9-12d02544c9b8,Hands-on Practice,2,30
+18c5e079-b593-4538-aa8f-9c4d0bf35439,1cf226e6-b1d4-47f2-99b4-a2d6d7663cd9,Introduction and Core Concepts,1,30
+5845a831-15b1-40f5-8573-275615d946b6,1cf226e6-b1d4-47f2-99b4-a2d6d7663cd9,Hands-on Practice,2,30
+8c2fb6c1-5881-4ff2-9068-b9d80282f94f,f1ebe17a-dc9d-4d8c-923e-503cc1e9bc8c,Introduction and Core Concepts,1,30
+de848885-84a3-4599-8321-d61cba848df5,f1ebe17a-dc9d-4d8c-923e-503cc1e9bc8c,Hands-on Practice,2,30
+8d09f758-64d4-426e-8626-c78df0c92650,b65ef246-1c3d-40ca-b980-21f1dd189dad,Introduction and Core Concepts,1,30
+ca32617a-d834-49e9-be28-70b482b2ddb0,b65ef246-1c3d-40ca-b980-21f1dd189dad,Hands-on Practice,2,30
+9fc35027-70fb-492b-80f8-63364f021278,f89820b2-a5f9-4be1-8c93-100004b16381,Introduction and Core Concepts,1,30
+11b7264a-2896-4b64-adc1-82122fae0c98,f89820b2-a5f9-4be1-8c93-100004b16381,Hands-on Practice,2,30
+9b1146fa-65c6-4e25-acaf-32e5673bedbc,0e442894-b8e8-4c6c-bee5-6c3cee5c45cb,Introduction and Core Concepts,1,30
+911d4bdc-9633-46cb-aac7-cdd04c9d08af,0e442894-b8e8-4c6c-bee5-6c3cee5c45cb,Hands-on Practice,2,30
+b9a2fc41-092e-4f7b-b944-f05e0f5b3189,8c7f74db-3f31-4a44-960b-3b9f2a4ffefe,Introduction and Core Concepts,1,30
+60c0842d-aaf2-494d-b6c5-73b63c0bf7e2,8c7f74db-3f31-4a44-960b-3b9f2a4ffefe,Hands-on Practice,2,30
+7c1dcb4e-8530-42d6-9c86-a4f48561ab9e,e317a4f3-a1f5-4c78-99f5-7724b0f3a426,Introduction and Core Concepts,1,30
+7ed1fe08-1adb-4569-a388-f04f991632dd,e317a4f3-a1f5-4c78-99f5-7724b0f3a426,Hands-on Practice,2,30
+aa360cc7-a117-4380-b2bc-68c0d4d1bba4,cc34ba69-c50d-4006-a336-77cc5822c112,Introduction and Core Concepts,1,30
+7d3d9f06-3279-4da3-9889-002c8d837f7d,cc34ba69-c50d-4006-a336-77cc5822c112,Hands-on Practice,2,30
+5cd69e93-683d-4644-8d8b-b7abd5239e41,8e88b32e-6964-4a04-8111-a5df1ed0ecd6,Introduction and Core Concepts,1,30
+08c3e824-9a0e-4f9b-b16b-50a84d87298b,8e88b32e-6964-4a04-8111-a5df1ed0ecd6,Hands-on Practice,2,30
+66296db7-5703-4197-8d2d-7342b1a87bb8,18cab5cd-64f2-42c7-915d-384d5103b75e,Introduction and Core Concepts,1,30
+790eddf9-ddb0-4c58-9f36-bf6689383b4e,18cab5cd-64f2-42c7-915d-384d5103b75e,Hands-on Practice,2,30

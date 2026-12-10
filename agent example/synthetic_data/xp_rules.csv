@@ -1,0 +1,6 @@
+code,event_type,amount,description,enabled
+MODULE_COMPLETE,LEARNING_MODULE_COMPLETED,30,Verified module completion,True
+QUIZ_PASS,QUIZ_PASSED,25,First successful pass,True
+ATTENDANCE,ACTIVITY_ATTENDED,20,Verified demo attendance,True
+ACCEPTED_ANSWER,ANSWER_ACCEPTED,40,Accepted answer,True
+CHALLENGE_COMPLETE,CHALLENGE_COMPLETED,100,Verified challenge completion,True

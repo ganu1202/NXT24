@@ -1,0 +1,10 @@
+# Buddy Agent
+langgraph>=1.0
+langgraph-checkpoint-postgres>=2.0
+langchain-core>=1.0
+langchain-openai>=0.3        # OpenRouter (OpenAI-compatible)
+langchain-aws>=0.2           # Bedrock (Converse API)
+boto3>=1.35                  # AWS credential chain for Bedrock
+psycopg[binary]>=3.2
+psycopg_pool>=3.2
+python-dotenv>=1.0
