@@ -16,6 +16,25 @@ export async function listAllMemberships(): Promise<Membership[]> {
   return readDb().memberships
 }
 
+/** Open membership: joins immediately. Idempotent, so a double click or retry still leaves one membership. */
+export async function joinGuild(employeeId: string, guildId: string): Promise<void> {
+  await simulateLatency()
+  writeDb((state) =>
+    state.memberships.some((m) => m.employeeId === employeeId && m.guildId === guildId)
+      ? state
+      : { ...state, memberships: [...state.memberships, { employeeId, guildId, joinedAt: new Date().toISOString() }] },
+  )
+}
+
+/** Leaving removes access only; points and contributions stay in the ledger (spec GLD-04-FR-001). */
+export async function leaveGuild(employeeId: string, guildId: string): Promise<void> {
+  await simulateLatency()
+  writeDb((state) => ({
+    ...state,
+    memberships: state.memberships.filter((m) => !(m.employeeId === employeeId && m.guildId === guildId)),
+  }))
+}
+
 export async function getProfile(employeeId: string): Promise<Employee> {
   await simulateLatency()
   const employee = readDb().employees.find((e) => e.id === employeeId)
