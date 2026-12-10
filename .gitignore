@@ -1,0 +1,27 @@
+# dependencies and build output
+node_modules
+.next
+out
+next-env.d.ts
+*.tsbuildinfo
+
+# secrets and local config
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# runtime data (reset with POST /api/dev/reset-db)
+data/
+
+# Figma exports, large and reproducible
+*.make
+
+# separate projects kept next to this one, not part of this repo
+agent example/
+meeting-platform/
+
+# python environments and caches
+.venv/
+__pycache__/
