@@ -4,7 +4,8 @@ import { useState, type ReactNode } from "react";
 import { Avatar, Icon, navigate } from "./App";
 import { directoryGuilds, eventsCatalog } from "./level2Data";
 import { courses, guildProjects, mentors } from "./level3Data";
-import { prototypeStore, usePrototypeState } from "./store";
+import { prototypeStore } from "./store";
+import { usePrototypeState } from "./usePrototypeState";
 import { actions } from "./actions";
 
 function ACard({

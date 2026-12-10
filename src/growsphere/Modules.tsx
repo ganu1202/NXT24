@@ -18,7 +18,8 @@ import { AgentJourney } from "./AgentJourneys";
 import { GuildWorkspace } from "./GuildWorkspace";
 import { GuildStackDeck, GuildSwipeDeck } from "./GuildSwipe";
 import { actions, getLiveMetrics } from "./actions";
-import { prototypeStore, usePrototypeState } from "./store";
+import { prototypeStore } from "./store";
+import { usePrototypeState } from "./usePrototypeState";
 
 function PageHeader({
   eyebrow,
@@ -48,14 +49,16 @@ function Button({
   onClick,
   variant = "primary",
   type = "button",
+  disabled,
 }: {
   children: ReactNode;
+  disabled?: boolean;
   onClick?: () => void;
   variant?: "primary" | "secondary" | "ghost";
   type?: "button" | "submit";
 }) {
   return (
-    <button type={type} onClick={onClick} className={`module-button ${variant}`}>
+    <button type={type} onClick={onClick} disabled={disabled} className={`module-button ${variant}`}>
       {children}
     </button>
   );
@@ -2526,4 +2529,22 @@ export function SettingsPage() {
       </section>
     </main>
   );
+}
+
+export function ModuleRouter({ path, fallback }: { path: string; fallback: ReactNode }) {
+  const pathname = path.split("?")[0];
+  if (pathname === "/discover") return <DiscoverPage />;
+  if (pathname === "/guilds") return <MyGuildsPage />;
+  if (pathname.startsWith("/guilds/")) return <GuildWorkspace path={path} />;
+  if (pathname === "/copilot" || pathname.startsWith("/copilot/")) return <CopilotPage />;
+  if (pathname === "/profile") return <ProfilePage />;
+  if (pathname === "/achievements") return <AchievementsPage />;
+  if (pathname === "/rewards") return <RewardsPage />;
+  if (pathname === "/insights") return <InsightsPage />;
+  if (pathname === "/communities") return <CommunitiesPage />;
+  if (pathname === "/events") return <EventsPage />;
+  if (pathname === "/tea") return <TeaPage />;
+  if (pathname === "/games") return <GamesPage />;
+  if (pathname === "/settings") return <SettingsPage />;
+  return <>{fallback}</>;
 }

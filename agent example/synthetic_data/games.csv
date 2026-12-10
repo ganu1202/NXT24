@@ -1,0 +1,13 @@
+id,title,category,description,min_players,max_players,duration_minutes,icon,tone,is_preview
+15c95362-9051-423e-aaec-0302d5815828,Collaborative Puzzle Race,PUZZLE,An inclusive 20-minute group game encouraging teamwork and friendly competition.,4,12,20,gamepad,energetic,True
+7fdc1a35-45b2-43ed-a847-ba7b4c24e0b0,Team Trivia Battle,TRIVIA,An inclusive 25-minute group game encouraging teamwork and friendly competition.,4,20,25,gamepad,energetic,True
+50907361-17a1-44ad-b413-34954499d968,Pictionary Relay,CREATIVE,An inclusive 20-minute group game encouraging teamwork and friendly competition.,4,12,20,gamepad,energetic,True
+d2b89703-3c6e-4a6a-8bde-745b0847b112,Escape Room Sprint,PUZZLE,An inclusive 30-minute group game encouraging teamwork and friendly competition.,4,8,30,gamepad,energetic,True
+40876f40-6eb1-47f8-b474-e567af650c5e,Blind Drawing Challenge,COMMUNICATION,An inclusive 15-minute group game encouraging teamwork and friendly competition.,2,12,15,gamepad,energetic,True
+26508aca-73da-482d-86f7-f51eb88dee80,Office Treasure Hunt,TEAM_BUILDING,An inclusive 35-minute group game encouraging teamwork and friendly competition.,6,30,35,gamepad,energetic,True
+149a4a68-a95e-4421-bb8d-57364fcb8dff,Minute to Win It,ARCADE,An inclusive 15-minute group game encouraging teamwork and friendly competition.,2,20,15,gamepad,energetic,True
+81c37f82-2b01-45a8-b2e6-108bf7d460c3,Reverse Charades,PARTY,An inclusive 20-minute group game encouraging teamwork and friendly competition.,4,16,20,gamepad,energetic,True
+7ccfc558-45ca-420f-ab0c-14acc19aeb91,Cup Stack Relay,TEAM_BUILDING,An inclusive 15-minute group game encouraging teamwork and friendly competition.,4,12,15,gamepad,energetic,True
+1261179a-e58d-4db0-80ab-b2abf4192b09,Innovation Pitch,CREATIVE,An inclusive 30-minute group game encouraging teamwork and friendly competition.,4,20,30,gamepad,energetic,True
+f49391a0-c31f-4315-9626-039e6efd2d1a,Emoji Guessing Game,TRIVIA,An inclusive 15-minute group game encouraging teamwork and friendly competition.,2,20,15,gamepad,energetic,True
+8e68d780-94c3-45de-af4b-9e46b06694c9,Marshmallow Tower,TEAM_BUILDING,An inclusive 25-minute group game encouraging teamwork and friendly competition.,4,12,25,gamepad,energetic,True

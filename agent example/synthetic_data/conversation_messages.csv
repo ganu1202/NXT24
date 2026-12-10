@@ -1,0 +1,65 @@
+id,conversation_id,agent_id,role,body,structured_content,created_at
+6c17ae02-ead1-400e-8cfa-8f322dfb52bc,72553b40-65f8-4b10-b04b-f09e5b6bbd3d,auto,USER,Suggest a team-building activity for this week.,{},2026-12-02T10:00:00+00:00
+142e561c-28f2-4842-916f-20e804526b05,72553b40-65f8-4b10-b04b-f09e5b6bbd3d,auto,ASSISTANT,Consider a collaborative puzzle race or a guild meetup.,"{""suggested_guild_id"":""58b56b2a-5bea-4bfd-9478-567ed38c7d68""}",2026-12-02T10:00:00+00:00
+699e085e-ecbf-40ce-a34e-e5e4df9677cf,8d3a25df-2c84-4b25-99b5-6b25f76803b0,buddy,USER,Suggest a team-building activity for this week.,{},2026-12-02T10:00:00+00:00
+52cd346f-c610-420c-85fa-6dd1323dc74b,8d3a25df-2c84-4b25-99b5-6b25f76803b0,buddy,ASSISTANT,Consider a collaborative puzzle race or a guild meetup.,"{""suggested_guild_id"":""30cfaf53-cf70-4773-8ab4-d6e405caf85f""}",2026-12-02T10:00:00+00:00
+78881921-0975-4356-ad43-834808340c3e,24d2d2fb-d084-49db-939f-b7dc8c60eb58,guild,USER,Suggest a team-building activity for this week.,{},2026-12-02T10:00:00+00:00
+9e1faae3-4844-4e0d-85c7-9545685dbef7,24d2d2fb-d084-49db-939f-b7dc8c60eb58,guild,ASSISTANT,Consider a collaborative puzzle race or a guild meetup.,"{""suggested_guild_id"":""6c664995-7e0f-4500-bafa-3aa0146e27fd""}",2026-12-02T10:00:00+00:00
+bd3765cb-15c7-435b-9782-91a76dfa45e2,8c24dbd9-81c3-4397-9a5c-83af1787fe80,support,USER,Suggest a team-building activity for this week.,{},2026-12-02T10:00:00+00:00
+7988076c-a6a3-4718-8f67-274c33191d0e,8c24dbd9-81c3-4397-9a5c-83af1787fe80,support,ASSISTANT,Consider a collaborative puzzle race or a guild meetup.,"{""suggested_guild_id"":""cf768d9a-bcd2-4414-8f26-f71d306e7c9f""}",2026-12-02T10:00:00+00:00
+98c2d5fe-4c0b-49c6-ac50-b783565857ce,a0a262d7-1bf8-42df-84ad-d35a46b8ec17,forms,USER,Suggest a team-building activity for this week.,{},2026-12-02T10:00:00+00:00
+6c9d0b00-8f10-4443-a026-aae14f24bda7,a0a262d7-1bf8-42df-84ad-d35a46b8ec17,forms,ASSISTANT,Consider a collaborative puzzle race or a guild meetup.,"{""suggested_guild_id"":""30ef52d4-9009-430c-95b0-2ea2c685e403""}",2026-12-02T10:00:00+00:00
+4af8719f-b8f5-4431-bf1d-e0d861c51300,f5efda22-3094-4992-9ade-051ca22af666,connection,USER,Suggest a team-building activity for this week.,{},2026-12-02T10:00:00+00:00
+5575cea0-37af-4a5d-8db0-b7fc1bbda4ec,f5efda22-3094-4992-9ade-051ca22af666,connection,ASSISTANT,Consider a collaborative puzzle race or a guild meetup.,"{""suggested_guild_id"":""dc777d10-1d36-4186-a38e-da9a403f63ed""}",2026-12-02T10:00:00+00:00
+866a321d-c1f9-482e-aead-1419aaf4de52,a5c9d22a-f7ba-4511-bb3a-89d756c9618f,activity,USER,Suggest a team-building activity for this week.,{},2026-12-02T10:00:00+00:00
+d5096bdb-9790-40f7-ad8c-4152a515e73d,a5c9d22a-f7ba-4511-bb3a-89d756c9618f,activity,ASSISTANT,Consider a collaborative puzzle race or a guild meetup.,"{""suggested_guild_id"":""26550595-9257-45fe-ad56-f4550a66f3a9""}",2026-12-02T10:00:00+00:00
+a1974739-3ca5-4a86-9969-ffbc318ee199,2bda5a6d-2aae-411b-964b-22c3fefdd5fb,recognition,USER,Suggest a team-building activity for this week.,{},2026-12-02T10:00:00+00:00
+201f9ebf-7a1b-4ba8-9a84-97881959f7d2,2bda5a6d-2aae-411b-964b-22c3fefdd5fb,recognition,ASSISTANT,Consider a collaborative puzzle race or a guild meetup.,"{""suggested_guild_id"":""729555d3-d9bd-43dc-ae46-020df88be973""}",2026-12-02T10:00:00+00:00
+abc2787e-e6d3-4b06-b90d-5fd91deab164,2a6918ab-648f-47e8-a280-75c503e152af,auto,USER,Suggest a team-building activity for this week.,{},2026-12-02T10:00:00+00:00
+808d18c4-00d1-4230-9f32-c5716e80acb4,2a6918ab-648f-47e8-a280-75c503e152af,auto,ASSISTANT,Consider a collaborative puzzle race or a guild meetup.,"{""suggested_guild_id"":""94b8b7de-3a43-4790-bc6e-b6e922cb32f8""}",2026-12-02T10:00:00+00:00
+866e76f2-ab79-46e9-8eae-e5f78467d41e,7f9dd30b-7e44-4893-abbf-aa19fd1c7226,buddy,USER,Suggest a team-building activity for this week.,{},2026-12-02T10:00:00+00:00
+8bc122ac-6b91-4415-be42-b26a097069f6,7f9dd30b-7e44-4893-abbf-aa19fd1c7226,buddy,ASSISTANT,Consider a collaborative puzzle race or a guild meetup.,"{""suggested_guild_id"":""731c90a6-e18c-4cb9-8b55-3913cb64b9bf""}",2026-12-02T10:00:00+00:00
+b53d425a-16dd-45c9-8246-2e8fff4e6de7,2e1c2d32-9144-4a19-ba1e-cd92ba261288,guild,USER,Suggest a team-building activity for this week.,{},2026-12-02T10:00:00+00:00
+e11ed3bf-df88-4f9d-bc9f-cbaf4f20e8ca,2e1c2d32-9144-4a19-ba1e-cd92ba261288,guild,ASSISTANT,Consider a collaborative puzzle race or a guild meetup.,"{""suggested_guild_id"":""358fa1a1-00ae-4d5f-adc0-ea23b88626c3""}",2026-12-02T10:00:00+00:00
+5b62c9f9-cec3-4bdd-b3f3-e22008dd1bd3,3cbef1ab-9541-4a59-8678-a2c2cb5ee2bb,support,USER,Suggest a team-building activity for this week.,{},2026-12-02T10:00:00+00:00
+7f557e38-ddbd-44f0-8556-c49367222750,3cbef1ab-9541-4a59-8678-a2c2cb5ee2bb,support,ASSISTANT,Consider a collaborative puzzle race or a guild meetup.,"{""suggested_guild_id"":""b880d2e4-9f44-4dd8-a067-280c04a93815""}",2026-12-02T10:00:00+00:00
+687399c2-7c25-4f80-b937-396d7c6aebf4,f3677122-6f22-4dc6-8d71-a5279296399d,forms,USER,Suggest a team-building activity for this week.,{},2026-12-02T10:00:00+00:00
+6e44e27e-63bc-4760-9f8e-14bfe50d2b68,f3677122-6f22-4dc6-8d71-a5279296399d,forms,ASSISTANT,Consider a collaborative puzzle race or a guild meetup.,"{""suggested_guild_id"":""58b56b2a-5bea-4bfd-9478-567ed38c7d68""}",2026-12-02T10:00:00+00:00
+b80ae5ba-5a4e-4f3b-9ab4-53b400eef322,97211255-7e87-44e5-91f0-a4020c7a9014,connection,USER,Suggest a team-building activity for this week.,{},2026-12-02T10:00:00+00:00
+f83d812f-4e82-466b-b6af-8486625fd71a,97211255-7e87-44e5-91f0-a4020c7a9014,connection,ASSISTANT,Consider a collaborative puzzle race or a guild meetup.,"{""suggested_guild_id"":""30cfaf53-cf70-4773-8ab4-d6e405caf85f""}",2026-12-02T10:00:00+00:00
+c66daf4c-1447-4304-a7dc-d5d8b808c8bc,f562ae57-a338-4675-a3b5-090ad232c175,activity,USER,Suggest a team-building activity for this week.,{},2026-12-02T10:00:00+00:00
+c0cc0077-a1e8-43a9-a209-5f2ceaf3c1de,f562ae57-a338-4675-a3b5-090ad232c175,activity,ASSISTANT,Consider a collaborative puzzle race or a guild meetup.,"{""suggested_guild_id"":""6c664995-7e0f-4500-bafa-3aa0146e27fd""}",2026-12-02T10:00:00+00:00
+d7af818d-a375-4063-99a9-1feee361e68e,6b3d0b8c-434f-4fea-8891-df8ab65f6565,recognition,USER,Suggest a team-building activity for this week.,{},2026-12-02T10:00:00+00:00
+64f9e8b7-c83a-4e79-ad9f-19495d5d1015,6b3d0b8c-434f-4fea-8891-df8ab65f6565,recognition,ASSISTANT,Consider a collaborative puzzle race or a guild meetup.,"{""suggested_guild_id"":""cf768d9a-bcd2-4414-8f26-f71d306e7c9f""}",2026-12-02T10:00:00+00:00
+b79b4475-cb8a-42af-bf73-546df7bda212,ecb101dc-9461-4083-9e7c-4dcfd0f9a8c5,auto,USER,Suggest a team-building activity for this week.,{},2026-12-02T10:00:00+00:00
+f9486028-85e2-4b96-ac01-9251fc5efb9b,ecb101dc-9461-4083-9e7c-4dcfd0f9a8c5,auto,ASSISTANT,Consider a collaborative puzzle race or a guild meetup.,"{""suggested_guild_id"":""30ef52d4-9009-430c-95b0-2ea2c685e403""}",2026-12-02T10:00:00+00:00
+c25dd988-c63a-486a-b7a1-780edd94e413,683651ef-7de1-4044-8e76-86f6119e9d59,buddy,USER,Suggest a team-building activity for this week.,{},2026-12-02T10:00:00+00:00
+26b6f8c8-d1ee-4b60-b783-61bb36ba8ce7,683651ef-7de1-4044-8e76-86f6119e9d59,buddy,ASSISTANT,Consider a collaborative puzzle race or a guild meetup.,"{""suggested_guild_id"":""dc777d10-1d36-4186-a38e-da9a403f63ed""}",2026-12-02T10:00:00+00:00
+b1f6a865-d7ea-447b-8f49-b3728f498a5d,10a69c70-2ead-4f39-a0f6-68afcbb37b3f,guild,USER,Suggest a team-building activity for this week.,{},2026-12-02T10:00:00+00:00
+27f3c717-f9ba-48c4-b010-61137c38648c,10a69c70-2ead-4f39-a0f6-68afcbb37b3f,guild,ASSISTANT,Consider a collaborative puzzle race or a guild meetup.,"{""suggested_guild_id"":""26550595-9257-45fe-ad56-f4550a66f3a9""}",2026-12-02T10:00:00+00:00
+792520b6-af11-42df-a069-92ebd238d808,ad426982-719a-4589-8efc-1bef3db44207,support,USER,Suggest a team-building activity for this week.,{},2026-12-02T10:00:00+00:00
+43696aa0-d8d1-4ee1-8163-fda9702c9d57,ad426982-719a-4589-8efc-1bef3db44207,support,ASSISTANT,Consider a collaborative puzzle race or a guild meetup.,"{""suggested_guild_id"":""729555d3-d9bd-43dc-ae46-020df88be973""}",2026-12-02T10:00:00+00:00
+48142afe-5715-4185-b1d9-71ad8ffd3a0c,4e7eaf89-ea4c-4b78-aa51-f863f934f70c,forms,USER,Suggest a team-building activity for this week.,{},2026-12-02T10:00:00+00:00
+8dd0949a-57ff-446d-9464-33ebfc2c6147,4e7eaf89-ea4c-4b78-aa51-f863f934f70c,forms,ASSISTANT,Consider a collaborative puzzle race or a guild meetup.,"{""suggested_guild_id"":""94b8b7de-3a43-4790-bc6e-b6e922cb32f8""}",2026-12-02T10:00:00+00:00
+e28f695b-c8ab-4226-9655-ce67ffe5a137,ab35c1fd-ac42-4792-942c-17e6ac988d0d,connection,USER,Suggest a team-building activity for this week.,{},2026-12-02T10:00:00+00:00
+0363a1b3-abc3-4bb3-879a-175d232cbc88,ab35c1fd-ac42-4792-942c-17e6ac988d0d,connection,ASSISTANT,Consider a collaborative puzzle race or a guild meetup.,"{""suggested_guild_id"":""731c90a6-e18c-4cb9-8b55-3913cb64b9bf""}",2026-12-02T10:00:00+00:00
+e4a40b8c-0b8e-4ec0-b008-b27afe1bf4a7,b0dca58a-a13b-4c8c-8426-2ef3e6edf48e,activity,USER,Suggest a team-building activity for this week.,{},2026-12-02T10:00:00+00:00
+36da2fd1-eadd-426c-b079-2bd4d08a9459,b0dca58a-a13b-4c8c-8426-2ef3e6edf48e,activity,ASSISTANT,Consider a collaborative puzzle race or a guild meetup.,"{""suggested_guild_id"":""358fa1a1-00ae-4d5f-adc0-ea23b88626c3""}",2026-12-02T10:00:00+00:00
+177a4f98-056d-489a-ac90-e402cad04eba,a594634d-5e54-46d1-8a99-7d8b42701967,recognition,USER,Suggest a team-building activity for this week.,{},2026-12-02T10:00:00+00:00
+e1afb193-5ae0-4f18-858a-6c80221baf18,a594634d-5e54-46d1-8a99-7d8b42701967,recognition,ASSISTANT,Consider a collaborative puzzle race or a guild meetup.,"{""suggested_guild_id"":""b880d2e4-9f44-4dd8-a067-280c04a93815""}",2026-12-02T10:00:00+00:00
+b92c18a1-6ba6-4f5e-a725-7afbc189881b,9c2b42d1-853d-4da4-9915-ebace124fa33,auto,USER,Suggest a team-building activity for this week.,{},2026-12-02T10:00:00+00:00
+fe1ce596-0756-4a48-8bb6-775cc0704c3f,9c2b42d1-853d-4da4-9915-ebace124fa33,auto,ASSISTANT,Consider a collaborative puzzle race or a guild meetup.,"{""suggested_guild_id"":""58b56b2a-5bea-4bfd-9478-567ed38c7d68""}",2026-12-02T10:00:00+00:00
+e2ac718f-1fc8-421c-aa5c-e71d82a0877c,b6e6b930-7d7e-4325-af88-2b6737526d41,buddy,USER,Suggest a team-building activity for this week.,{},2026-12-02T10:00:00+00:00
+65738854-9bf9-4701-a311-1afd94dca1fd,b6e6b930-7d7e-4325-af88-2b6737526d41,buddy,ASSISTANT,Consider a collaborative puzzle race or a guild meetup.,"{""suggested_guild_id"":""30cfaf53-cf70-4773-8ab4-d6e405caf85f""}",2026-12-02T10:00:00+00:00
+eed65c67-6316-46bb-bedd-ddc61ab439cb,935e2cbc-21ae-45f4-bf5a-2ca963a281c0,guild,USER,Suggest a team-building activity for this week.,{},2026-12-02T10:00:00+00:00
+8e9e0ddf-05f6-4525-be9d-c1587a1ab8d3,935e2cbc-21ae-45f4-bf5a-2ca963a281c0,guild,ASSISTANT,Consider a collaborative puzzle race or a guild meetup.,"{""suggested_guild_id"":""6c664995-7e0f-4500-bafa-3aa0146e27fd""}",2026-12-02T10:00:00+00:00
+b2e782f6-9d0f-4422-b56e-d8923415e987,ed336989-f326-43ed-96c8-fda2cdd38cb9,support,USER,Suggest a team-building activity for this week.,{},2026-12-02T10:00:00+00:00
+fe67bd70-a599-48df-8e0a-aa1c11583504,ed336989-f326-43ed-96c8-fda2cdd38cb9,support,ASSISTANT,Consider a collaborative puzzle race or a guild meetup.,"{""suggested_guild_id"":""cf768d9a-bcd2-4414-8f26-f71d306e7c9f""}",2026-12-02T10:00:00+00:00
+652e6b00-c6c5-4717-aaac-0d4c53144d5e,0ceb261c-c1dd-4bdb-8ab5-cf68f1e77f9e,forms,USER,Suggest a team-building activity for this week.,{},2026-12-02T10:00:00+00:00
+9916d077-44f0-4ee1-a7e3-7e1cdb6f0e18,0ceb261c-c1dd-4bdb-8ab5-cf68f1e77f9e,forms,ASSISTANT,Consider a collaborative puzzle race or a guild meetup.,"{""suggested_guild_id"":""30ef52d4-9009-430c-95b0-2ea2c685e403""}",2026-12-02T10:00:00+00:00
+fa56304a-3bf3-4ba8-93b4-dfc521307e36,f52638c7-c956-417d-b527-60260517f145,connection,USER,Suggest a team-building activity for this week.,{},2026-12-02T10:00:00+00:00
+d38c07c3-bf25-452b-ad16-12fefc729dfd,f52638c7-c956-417d-b527-60260517f145,connection,ASSISTANT,Consider a collaborative puzzle race or a guild meetup.,"{""suggested_guild_id"":""dc777d10-1d36-4186-a38e-da9a403f63ed""}",2026-12-02T10:00:00+00:00
+b07aa9cf-67f4-42c8-990e-ab26e55da0ed,73e52614-f919-4341-8426-a149f4e0cff4,activity,USER,Suggest a team-building activity for this week.,{},2026-12-02T10:00:00+00:00
+129848fb-2a1c-441e-8af2-d14ef3a4c763,73e52614-f919-4341-8426-a149f4e0cff4,activity,ASSISTANT,Consider a collaborative puzzle race or a guild meetup.,"{""suggested_guild_id"":""26550595-9257-45fe-ad56-f4550a66f3a9""}",2026-12-02T10:00:00+00:00
+1b44ad44-779a-4448-bf53-9d7065eaec83,67da5281-89e1-435a-8e11-05bc91e82ec2,recognition,USER,Suggest a team-building activity for this week.,{},2026-12-02T10:00:00+00:00
+67cbdbd8-221a-4245-95db-1c72cf512e09,67da5281-89e1-435a-8e11-05bc91e82ec2,recognition,ASSISTANT,Consider a collaborative puzzle race or a guild meetup.,"{""suggested_guild_id"":""729555d3-d9bd-43dc-ae46-020df88be973""}",2026-12-02T10:00:00+00:00

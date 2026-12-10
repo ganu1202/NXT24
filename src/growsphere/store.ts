@@ -1,6 +1,5 @@
-import { useEffect, useState } from "react";
 
-export type ExecutionMode = "Local" | "Mock" | "Mock Adapter" | "Preview";
+export type ExecutionMode ="Local" | "Mock" | "Mock Adapter" | "Preview";
 
 export type EngagementEvent = {
   id: string;
@@ -179,9 +178,8 @@ export type PrototypeState = {
   events: EngagementEvent[];
 };
 
-const STORAGE_KEY = "growsphere-level4-state";
-const LEGACY_KEY = "growsphere-level2-state";
-const CHANGE_EVENT = "growsphere-state-change";
+export const CHANGE_EVENT = "growsphere-state-change";
+
 const initialMemberships = ["guild-ai-generative-ai", "guild-photography", "guild-badminton"];
 
 const seedXp: XpTransaction[] = [
@@ -399,7 +397,7 @@ export const initialState: PrototypeState = {
   ],
 };
 
-function hydrate(saved: Partial<PrototypeState>): PrototypeState {
+export function hydrateState(saved: Partial<PrototypeState>): PrototypeState {
   return {
     ...initialState,
     ...saved,
@@ -409,24 +407,38 @@ function hydrate(saved: Partial<PrototypeState>): PrototypeState {
   };
 }
 
-function loadState(): PrototypeState {
-  if (typeof window === "undefined") return initialState;
+// The prototype keeps its state in this browser only: nothing is sent to a server.
+// (The API under src/app/api reads and writes the same shape on the server, through setPersist.)
+const STORAGE_KEY = "growsphere-level4-state";
+const LEGACY_KEY = "growsphere-level2-state";
+
+function loadLocal(): PrototypeState {
   try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved) return hydrate(JSON.parse(saved));
-    const legacy = localStorage.getItem(LEGACY_KEY);
-    return legacy ? hydrate(JSON.parse(legacy)) : initialState;
+    const saved = localStorage.getItem(STORAGE_KEY) ?? localStorage.getItem(LEGACY_KEY);
+    return saved ? hydrateState(JSON.parse(saved)) : initialState;
   } catch {
     return initialState;
   }
 }
 
-let state = loadState();
+function saveLocal(next: PrototypeState) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+  } catch {
+    // Storage full or blocked: keep the change for this visit only.
+  }
+}
+
+let state: PrototypeState = typeof window === "undefined" ? initialState : loadLocal();
+
+let persist: ((next: PrototypeState) => void) | null = null;
+
+if (typeof window !== "undefined") persist = saveLocal;
 
 function save(next: PrototypeState) {
   state = next;
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-  window.dispatchEvent(new CustomEvent(CHANGE_EVENT));
+  persist?.(next);
+  if (typeof window !== "undefined") window.dispatchEvent(new CustomEvent(CHANGE_EVENT));
 }
 
 export function createEvent(
@@ -474,8 +486,20 @@ export const prototypeStore = {
     save(updater(state));
   },
   reset() {
-    localStorage.removeItem(STORAGE_KEY);
     save(structuredClone(initialState));
+  },
+  /** Load the state saved in this browser. */
+  async load() {
+    state = loadLocal();
+    window.dispatchEvent(new CustomEvent(CHANGE_EVENT));
+  },
+  /** Server only: use this state without saving it. */
+  replace(next: PrototypeState) {
+    state = next;
+  },
+  /** Server only: where to save every change. */
+  setPersist(handler: ((next: PrototypeState) => void) | null) {
+    persist = handler;
   },
   setPersona(employeeId: string) {
     save({ ...state, activePersonaId: employeeId });
@@ -598,13 +622,3 @@ export const prototypeStore = {
     save({ ...state, notifications: state.notifications.map((item) => ({ ...item, read: true })) });
   },
 };
-
-export function usePrototypeState() {
-  const [snapshot, setSnapshot] = useState(prototypeStore.get());
-  useEffect(() => {
-    const update = () => setSnapshot({ ...prototypeStore.get() });
-    window.addEventListener(CHANGE_EVENT, update);
-    return () => window.removeEventListener(CHANGE_EVENT, update);
-  }, []);
-  return snapshot;
-}

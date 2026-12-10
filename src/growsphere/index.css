@@ -18,8 +18,15 @@
   --text: #182230;
   --text-2: #667085;
   --muted: #98a2b3;
-  --sidebar: 240px;
+  --sidebar: 256px;
   --header: 68px;
+  /* Type scale: every heading uses these, so sizes stay the same on every page. */
+  --fs-hero: 24px; /* hero banner title */
+  --fs-h1: 29px; /* page title */
+  --fs-title: 20px; /* detail / panel title (h3) */
+  --fs-h2: 18px; /* section title */
+  --fs-h3: 14px; /* card / sub-section title */
+  --fs-h4: 12px; /* small sub-heading */
   color: var(--text);
   font-family: Inter, sans-serif;
   background: var(--bg);
@@ -46,6 +53,22 @@
   h4 {
     font-family: "Plus Jakarta Sans", sans-serif;
     letter-spacing: -0.025em;
+  }
+  h1 {
+    font-size: var(--fs-h1);
+    font-weight: 800;
+  }
+  h2 {
+    font-size: var(--fs-h2);
+    font-weight: 800;
+  }
+  h3 {
+    font-size: var(--fs-h3);
+    font-weight: 700;
+  }
+  h4 {
+    font-size: var(--fs-h4);
+    font-weight: 700;
   }
   button,
   input {
@@ -91,17 +114,25 @@
 }
 .sidebar-brand {
   height: var(--header);
-  padding: 0 14px 0 18px;
+  padding: 0 12px 0 16px;
+  gap: 6px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   border-bottom: 1px solid #f0f1f5;
 }
+.sidebar-brand .collapse-button {
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+}
 .brand {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
 }
 .brand > div:last-child {
   display: flex;
@@ -657,7 +688,7 @@
 }
 .welcome-row h1 {
   margin: 5px 0 5px;
-  font-size: clamp(25px, 2vw, 31px);
+  font-size: var(--fs-h1);
   line-height: 1.2;
   font-weight: 800;
 }
@@ -712,7 +743,7 @@
 }
 .copilot-hero h2 {
   margin: 7px 0 5px;
-  font-size: 24px;
+  font-size: var(--fs-hero);
   font-weight: 800;
 }
 .copilot-hero p {
@@ -837,7 +868,7 @@
 }
 .section-header h2 {
   margin: 0;
-  font-size: 18px;
+  font-size: var(--fs-h2);
   line-height: 1.25;
   font-weight: 800;
 }
@@ -918,7 +949,7 @@
 }
 .explore-card h3 {
   margin: 12px 0 3px;
-  font-size: 14px;
+  font-size: var(--fs-h3);
 }
 .explore-card p {
   position: relative;
@@ -1056,7 +1087,7 @@
 .guild-body h3 {
   margin: 0 0 10px;
   overflow: hidden;
-  font-size: 12px;
+  font-size: var(--fs-h3);
   white-space: nowrap;
   text-overflow: ellipsis;
 }
@@ -1181,7 +1212,7 @@
 }
 .course-content h3 {
   margin: 8px 0 5px;
-  font-size: 16px;
+  font-size: var(--fs-title);
 }
 .course-content > p {
   margin: 0 0 13px;
@@ -1290,7 +1321,7 @@
 .recommendation-card h3 {
   max-width: 80%;
   margin: 0 0 4px;
-  font-size: 12px;
+  font-size: var(--fs-h3);
   line-height: 1.35;
 }
 .recommendation-card p {
@@ -1432,6 +1463,7 @@
 }
 
 .right-column {
+  margin-top: 28px;
   position: sticky;
   top: calc(var(--header) + 18px);
 }
@@ -1451,7 +1483,7 @@
   margin: 0 0 10px;
 }
 .panel-card .section-header h2 {
-  font-size: 13px;
+  font-size: var(--fs-h2);
 }
 .agenda-list button {
   width: 100%;
@@ -1525,7 +1557,7 @@
 }
 .journey-head h3 {
   margin: 3px 0;
-  font-size: 13px;
+  font-size: var(--fs-h3);
 }
 .journey-symbol {
   width: 36px;
@@ -1677,7 +1709,7 @@
 }
 .community-copy h3 {
   margin: 3px 0 7px;
-  font-size: 13px;
+  font-size: var(--fs-h3);
 }
 .community-copy p {
   margin: 0;
@@ -1725,7 +1757,7 @@
 }
 .quick-ai h3 {
   margin: 1px 0 0;
-  font-size: 12px;
+  font-size: var(--fs-h3);
 }
 .quick-ai > button {
   width: 100%;
@@ -1833,7 +1865,7 @@
 }
 .placeholder-card h1 {
   margin: 14px 0 8px;
-  font-size: 29px;
+  font-size: var(--fs-h1);
 }
 .placeholder-card > p {
   max-width: 550px;
@@ -2148,7 +2180,7 @@
     align-items: flex-start;
   }
   .welcome-row h1 {
-    font-size: 24px;
+    font-size: var(--fs-h1);
   }
   .welcome-row p {
     max-width: 330px;
@@ -2163,7 +2195,7 @@
     padding: 22px 18px;
   }
   .copilot-hero h2 {
-    font-size: 21px;
+    font-size: var(--fs-hero);
   }
   .copilot-hero p {
     max-width: 85%;
@@ -2258,7 +2290,7 @@
     padding: 30px 18px;
   }
   .placeholder-card h1 {
-    font-size: 25px;
+    font-size: var(--fs-h1);
   }
 }
 
@@ -2270,13 +2302,13 @@
     padding: 13px;
   }
   .explore-card h3 {
-    font-size: 13px;
+    font-size: var(--fs-h3);
   }
   .card-link {
     left: 13px;
   }
   .section-header h2 {
-    font-size: 17px;
+    font-size: var(--fs-h2);
   }
 }
 
@@ -2316,7 +2348,7 @@
 }
 .module-header h1 {
   margin: 5px 0 7px;
-  font-size: 29px;
+  font-size: var(--fs-h1);
   line-height: 1.18;
   font-weight: 800;
 }
@@ -2545,7 +2577,7 @@
 }
 .drawer-head h2 {
   margin: 2px 0 0;
-  font-size: 17px;
+  font-size: var(--fs-h2);
 }
 .drawer-body {
   padding: 20px;
@@ -2633,7 +2665,7 @@
 }
 .module-empty h3 {
   margin: 16px 0 6px;
-  font-size: 17px;
+  font-size: var(--fs-title);
 }
 .module-empty p {
   max-width: 430px;
@@ -2679,7 +2711,7 @@
 }
 .discovery-hero h2 {
   margin: 5px 0;
-  font-size: 24px;
+  font-size: var(--fs-hero);
 }
 .discovery-hero p {
   margin: 0 0 12px;
@@ -2868,7 +2900,7 @@
 }
 .directory-card-body h3 {
   margin: 6px 0 5px;
-  font-size: 14px;
+  font-size: var(--fs-h3);
 }
 .directory-card-body > p {
   min-height: 45px;
@@ -3070,7 +3102,7 @@
 }
 .joined-guild-content h3 {
   margin: 4px 0;
-  font-size: 14px;
+  font-size: var(--fs-h3);
 }
 .joined-guild-content p {
   margin: 0;
@@ -3215,7 +3247,7 @@
 .continue-grid h3 {
   min-height: 34px;
   margin: 4px 0 12px;
-  font-size: 11px;
+  font-size: var(--fs-h3);
 }
 .continue-grid article > div:last-child {
   margin-top: 6px;
@@ -3505,7 +3537,7 @@
 .copilot-welcome h1 {
   max-width: 600px;
   margin: 8px 0 7px;
-  font-size: 25px;
+  font-size: var(--fs-h1);
 }
 .copilot-welcome > p {
   max-width: 520px;
@@ -3796,7 +3828,7 @@
 }
 .copilot-context h3 {
   margin: 10px 0 4px;
-  font-size: 13px;
+  font-size: var(--fs-h3);
 }
 .copilot-context > p {
   margin: 0 0 17px;
@@ -3885,7 +3917,7 @@
 }
 .profile-identity h1 {
   margin: 5px 0 2px;
-  font-size: 22px;
+  font-size: var(--fs-h1);
 }
 .profile-identity p {
   margin: 0;
@@ -3953,7 +3985,7 @@
   margin: 0 0 11px;
 }
 .profile-section .section-header h2 {
-  font-size: 13px;
+  font-size: var(--fs-h2);
 }
 .about-copy {
   margin: 0;
@@ -4161,7 +4193,7 @@
   margin: 0 0 15px;
 }
 .profile-tab-content .module-header h1 {
-  font-size: 20px;
+  font-size: var(--fs-h1);
 }
 .profile-tab-grid {
   display: grid;
@@ -4191,7 +4223,7 @@
 }
 .profile-tab-grid h3 {
   margin: 4px 0;
-  font-size: 11px;
+  font-size: var(--fs-h3);
 }
 .profile-tab-grid p {
   color: var(--text-2);
@@ -4241,7 +4273,7 @@
 }
 .achievement-banner h2 {
   margin: 5px 0;
-  font-size: 20px;
+  font-size: var(--fs-hero);
 }
 .achievement-banner p {
   margin: 0;
@@ -4325,7 +4357,7 @@
 }
 .achievement-catalog h3 {
   margin: 4px 0;
-  font-size: 12px;
+  font-size: var(--fs-h3);
 }
 .achievement-catalog p {
   min-height: 38px;
@@ -4370,7 +4402,7 @@
 }
 .achievement-detail h3 {
   margin: 6px 0;
-  font-size: 20px;
+  font-size: var(--fs-title);
 }
 .achievement-detail > p {
   margin: 0;
@@ -4470,7 +4502,7 @@
 }
 .wallet-card h2 {
   margin: 6px 0;
-  font-size: 22px;
+  font-size: var(--fs-hero);
 }
 .wallet-card p {
   margin: 0;
@@ -4569,7 +4601,7 @@
 .reward-grid h3 {
   margin-top: 3px !important;
   margin-bottom: 8px !important;
-  font-size: 11px;
+  font-size: var(--fs-h3);
 }
 .reward-grid > button > div:nth-of-type(2) {
   display: flex;
@@ -4603,7 +4635,7 @@
   margin: 0 0 7px;
 }
 .transaction-card .section-header h2 {
-  font-size: 13px;
+  font-size: var(--fs-h2);
 }
 .transaction-card > div:not(.section-header) {
   padding: 10px 0;
@@ -4643,7 +4675,7 @@
   transform: rotate(-6deg);
 }
 .reward-detail h3 {
-  font-size: 18px;
+  font-size: var(--fs-title);
 }
 .reward-detail p {
   color: var(--text-2);
@@ -4753,7 +4785,7 @@
   margin: 0 0 4px;
 }
 .analytics-card .section-header h2 {
-  font-size: 13px;
+  font-size: var(--fs-h2);
 }
 .analytics-card > p {
   margin: 0 0 14px;
@@ -5019,7 +5051,7 @@
 }
 .my-community-card h2 {
   margin: 5px 0;
-  font-size: 21px;
+  font-size: var(--fs-hero);
 }
 .my-community-card > div:nth-child(2) > p {
   max-width: 580px;
@@ -5126,7 +5158,7 @@
 }
 .community-grid h3 {
   margin: 3px 0;
-  font-size: 11px;
+  font-size: var(--fs-h3);
 }
 .community-grid p {
   min-height: 24px;
@@ -5201,7 +5233,7 @@
 }
 .event-feature h2 {
   margin: 6px 0;
-  font-size: 23px;
+  font-size: var(--fs-hero);
 }
 .event-feature p {
   margin: 0 0 12px;
@@ -5335,7 +5367,7 @@
 }
 .event-card-body h3 {
   margin: 5px 0 9px;
-  font-size: 12px;
+  font-size: var(--fs-h3);
 }
 .event-card-body > div {
   min-height: 34px;
@@ -5439,7 +5471,7 @@
 .topic-grid h3 {
   min-height: 34px;
   margin: 5px 0;
-  font-size: 12px;
+  font-size: var(--fs-h3);
   line-height: 1.4;
 }
 .topic-grid p {
@@ -5569,7 +5601,7 @@
 }
 .games-hero h2 {
   margin: 7px 0;
-  font-size: 24px;
+  font-size: var(--fs-hero);
 }
 .games-hero p {
   margin: 0 0 13px;
@@ -5702,7 +5734,7 @@
 }
 .game-grid h3 {
   margin: 4px 0;
-  font-size: 12px;
+  font-size: var(--fs-h3);
 }
 .game-grid p {
   min-height: 35px;
@@ -5767,7 +5799,7 @@
 }
 .room-list h3 {
   margin: 2px 0;
-  font-size: 10px;
+  font-size: var(--fs-h3);
 }
 .room-list p {
   margin: 0;
@@ -5874,7 +5906,7 @@
     gap: 14px;
   }
   .module-header h1 {
-    font-size: 24px;
+    font-size: var(--fs-h1);
   }
   .module-actions {
     width: 100%;
@@ -5951,7 +5983,7 @@
     padding: 16px 12px;
   }
   .copilot-welcome h1 {
-    font-size: 20px;
+    font-size: var(--fs-h1);
   }
   .welcome-prompts {
     grid-template-columns: 1fr;
@@ -6059,4 +6091,37 @@
     margin-left: 0;
     justify-content: center;
   }
+}
+
+/* Room discovery: live Sketch & Guess rooms (meeting-platform) */
+.room-toolbar { margin-bottom: 12px; display: flex; align-items: flex-end; flex-wrap: wrap; gap: 10px; }
+.room-toolbar label { display: grid; gap: 4px; font-size: 11px; font-weight: 700; color: var(--text-2); }
+.room-toolbar input { height: 36px; padding: 0 11px; border: 1px solid var(--border); border-radius: 10px; font: inherit; font-size: 13px; font-weight: 500; color: var(--text); }
+.room-note { margin: 0 0 10px; color: var(--text-2); font-size: 12.5px; }
+.room-note.is-error { color: #b42318; }
+.module-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Meeting pages (src/growsphere/meeting) use Tailwind utilities written for light mode and indigo. */
+@custom-variant dark (&:where(.dark, .dark *));
+@theme {
+  --color-indigo-50: #efedff;
+  --color-indigo-100: #e6e3ff;
+  --color-indigo-200: #d3cfff;
+  --color-indigo-300: #b4adff;
+  --color-indigo-400: #8f86ff;
+  --color-indigo-500: #7a70ff;
+  --color-indigo-600: #635bff;
+  --color-indigo-700: #5145e5;
+  --color-indigo-800: #4338ca;
+  --color-indigo-900: #342d94;
+  /* Tailwind text sizes follow the GrowSphere scale (body 13px, small 12px). */
+  --text-xs: 10px;
+  --text-sm: 12px;
+  --text-base: 12px;
+  --text-lg: 14px;
+  --text-xl: 18px;
+  --text-2xl: 29px;
 }

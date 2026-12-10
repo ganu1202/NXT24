@@ -13,7 +13,9 @@ import {
   searchItems,
   type Guild,
 } from "./data";
-import { prototypeStore, usePrototypeState } from "./store";
+import { ModuleRouter } from "./Modules";
+import { prototypeStore } from "./store";
+import { usePrototypeState } from "./usePrototypeState";
 import { NovaAvatar, NovaCompanion, openNova } from "./Nova";
 import { travelTo, useTraveling } from "./office3d/World";
 import { useScrollReveal } from "./office3d/scrollReveal";
@@ -426,7 +428,11 @@ function Sidebar({
               {!collapsed && <p className="nav-label">{group.label}</p>}
               {group.items.map((item) => {
                 const active =
-                  item.path === "/guilds" ? path.startsWith("/guilds") : path === item.path;
+                  item.path === "/guilds"
+                    ? path.startsWith("/guilds")
+                    : item.path === "/games"
+                      ? path === "/games" || path.startsWith("/games/room/")
+                      : path === item.path;
                 return (
                   <button
                     key={item.path}
@@ -511,7 +517,7 @@ function Header({ path, onMenu }: { path: string; onMenu: () => void }) {
       ? "Home"
       : path.startsWith("/guilds/")
         ? "Guild"
-        : routeDetails[path]?.title || "GrowSphere";
+        : routeDetails[path]?.title || (path.startsWith("/games/room/") ? "Game Rooms" : "GrowSphere");
   const activePersona =
     prototype.activePersonaId === "emp-maya-patel"
       ? { name: "Maya Patel", role: "Associate Software Engineer", initials: "MP" }
@@ -1332,7 +1338,7 @@ function MobileNav({ path }: { path: string }) {
   );
 }
 
-export default function App({ children }: { children: ReactNode }) {
+export default function App() {
   const pathname = usePathname();
   const search = useSearchParams().toString();
   const path = search ? `${pathname}?${search}` : pathname;
@@ -1357,7 +1363,11 @@ export default function App({ children }: { children: ReactNode }) {
       />
       <div className="app-main">
         <Header path={pathname} onMenu={() => setMobileOpen(true)} />
-        {children}
+        {pathname === "/home" || pathname === "/" || pathname.startsWith("/copilot") ? (
+          <Home />
+        ) : (
+          <ModuleRouter path={path} fallback={<Placeholder path={path} />} />
+        )}
       </div>
       <MobileNav path={pathname} />
       <NovaCompanion path={path} />

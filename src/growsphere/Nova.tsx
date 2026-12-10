@@ -5,7 +5,8 @@ import { actions } from "./actions";
 import { Icon, navigate } from "./App";
 import { directoryGuilds, eventsCatalog } from "./level2Data";
 import { courses } from "./level3Data";
-import { createEvent, prototypeStore, usePrototypeState } from "./store";
+import { createEvent, prototypeStore } from "./store";
+import { usePrototypeState } from "./usePrototypeState";
 
 type NovaMode = "closed" | "compact" | "voice" | "expanded" | "minimized";
 type VoiceState =
@@ -653,7 +654,6 @@ export function NovaCompanion({ path }: { path: string }) {
   useEffect(() => {
     const stored = localStorage.getItem(storageKey(employeeId));
     const parsed = stored ? (JSON.parse(stored) as Conversation[]) : [];
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- load this persona's saved chats from localStorage
     setConversations(parsed);
     setCurrentId(parsed[0]?.id || "");
     setHistoryOwner(employeeId);
@@ -669,7 +669,6 @@ export function NovaCompanion({ path }: { path: string }) {
 
   useEffect(() => {
     const next = contextForPath(path);
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- follow the page the user is on
     if (next) setContext(next);
   }, [path]);
 
@@ -681,7 +680,6 @@ export function NovaCompanion({ path }: { path: string }) {
       setMode("compact");
       setHistoryOpen(false);
       if (detail?.context) setContext(detail.context);
-      // eslint-disable-next-line react-hooks/immutability -- runs after render, once submit is defined
       if (detail?.prompt) window.setTimeout(() => submit(detail.prompt!), 0);
       localStorage.setItem("nova-tooltip-dismissed", "1");
       setTooltip(false);
@@ -697,7 +695,6 @@ export function NovaCompanion({ path }: { path: string }) {
       params.get("prompt") ||
       sessionStorage.getItem("growsphere-copilot-prompt");
     const label = params.get("context");
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- sync Nova with the /copilot URL (from the Figma design)
     if (label) setContext({ type: "linked", label });
     setMode("expanded");
     if (prompt) {
@@ -893,48 +890,27 @@ export function NovaCompanion({ path }: { path: string }) {
     ];
   }, [context]);
 
-  if (mode === "closed")
+  if (mode === "closed" || mode === "minimized")
     return (
-      <div className="nova-launcher-wrap">
-        {tooltip && (
-          <div className="nova-tooltip">
-            <button
-              aria-label="Dismiss Nova introduction"
-              onClick={() => {
-                setTooltip(false);
-                localStorage.setItem("nova-tooltip-dismissed", "1");
-              }}
-            >
-              <Icon name="close" size={13} />
-            </button>
-            <strong>Hi, I’m Nova.</strong>
-            <span>Need a hand?</span>
-          </div>
-        )}
-        <button
-          className="nova-launcher"
-          onClick={() => {
-            setMode("compact");
-            setTooltip(false);
-            localStorage.setItem("nova-tooltip-dismissed", "1");
-          }}
-          aria-label="Talk to Nova"
-        >
-          <NovaAvatar />
-          {current?.messages.some((item) => item.pending) && (
-            <i className="nova-task-indicator" />
-          )}
-        </button>
-      </div>
-    );
-
-  if (mode === "minimized")
-    return (
-      <button className="nova-minimized" onClick={() => setMode("compact")}>
+      <button
+        className="nova-minimized"
+        onClick={() => {
+          setMode("compact");
+          setTooltip(false);
+          localStorage.setItem("nova-tooltip-dismissed", "1");
+        }}
+        aria-label="Talk to Nova"
+      >
         <NovaAvatar size="small" />
         <span>
           <strong>Nova</strong>
-          <small>{current ? "Continue conversation" : "Ready to help"}</small>
+          <small>
+            {current?.messages.some((item) => item.pending)
+              ? "Waiting for your confirmation"
+              : current
+                ? "Continue conversation"
+                : "Ready to help"}
+          </small>
         </span>
         <Icon name="chevron" size={16} />
       </button>

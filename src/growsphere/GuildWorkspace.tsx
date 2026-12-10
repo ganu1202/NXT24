@@ -20,7 +20,8 @@ import {
   squads,
   xpTransactions,
 } from "./level3Data";
-import { prototypeStore, usePrototypeState } from "./store";
+import { prototypeStore } from "./store";
+import { usePrototypeState } from "./usePrototypeState";
 import { actions, getCourseProgress, getGuildXp, getProgression } from "./actions";
 
 type GuildRecord = (typeof directoryGuilds)[number];

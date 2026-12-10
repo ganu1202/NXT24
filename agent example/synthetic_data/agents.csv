@@ -1,0 +1,9 @@
+id,name,purpose,icon,tone,suggested_prompts,enabled
+auto,Auto,Help employees with auto workflows.,sparkles,friendly,"{What can I do next?,Show relevant opportunities}",True
+buddy,Buddy Agent,Help employees with buddy agent workflows.,sparkles,friendly,"{What can I do next?,Show relevant opportunities}",True
+guild,Guild Agent,Help employees with guild agent workflows.,sparkles,friendly,"{What can I do next?,Show relevant opportunities}",True
+support,Conversational Support Agent,Help employees with conversational support agent workflows.,sparkles,friendly,"{What can I do next?,Show relevant opportunities}",True
+forms,Forms Agent,Help employees with forms agent workflows.,sparkles,friendly,"{What can I do next?,Show relevant opportunities}",True
+connection,Connection Agent,Help employees with connection agent workflows.,sparkles,friendly,"{What can I do next?,Show relevant opportunities}",True
+activity,Activity Agent,Help employees with activity agent workflows.,sparkles,friendly,"{What can I do next?,Show relevant opportunities}",True
+recognition,Recognition Agent,Help employees with recognition agent workflows.,sparkles,friendly,"{What can I do next?,Show relevant opportunities}",True

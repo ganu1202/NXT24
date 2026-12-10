@@ -2,7 +2,7 @@
 /* Stack, from React Bits (https://reactbits.dev, free registry: Stack-TS-TW). Vendored unchanged.
    It keeps its motion values in refs and reads them while rendering, so it opts out of the React Compiler
    and of the refs lint rule instead of being rewritten. */
-/* eslint-disable react-hooks/refs, @next/next/no-img-element */
+/* eslint-disable @next/next/no-img-element */
 
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type {

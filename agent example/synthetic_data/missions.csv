@@ -1,0 +1,13 @@
+id,guild_id,title,rule_json,starts_at,ends_at
+a0171c1a-2bf9-444d-aae5-b8039f9c2e5c,58b56b2a-5bea-4bfd-9478-567ed38c7d68,AI Builders Participation Mission,"{""attend_activities"":2}",2026-11-10T10:00:00+00:00,2027-01-09T10:00:00+00:00
+f2897932-3b2a-403f-b32e-de3011d5bdc3,30cfaf53-cf70-4773-8ab4-d6e405caf85f,Data Explorers Participation Mission,"{""attend_activities"":2}",2026-11-10T10:00:00+00:00,2027-01-09T10:00:00+00:00
+04fdf00f-40e6-4a30-817d-a80208d3a049,6c664995-7e0f-4500-bafa-3aa0146e27fd,Quality Champions Participation Mission,"{""attend_activities"":2}",2026-11-10T10:00:00+00:00,2027-01-09T10:00:00+00:00
+b35ef9ea-4c15-4285-980b-594048deae77,cf768d9a-bcd2-4414-8f26-f71d306e7c9f,Public Speaking Circle Participation Mission,"{""attend_activities"":2}",2026-11-10T10:00:00+00:00,2027-01-09T10:00:00+00:00
+41f13c70-9441-47b0-852b-a4b81c8e5a6f,30ef52d4-9009-430c-95b0-2ea2c685e403,Badminton Club Participation Mission,"{""attend_activities"":2}",2026-11-10T10:00:00+00:00,2027-01-09T10:00:00+00:00
+f83d8eb5-d042-41ba-8612-990260110de2,dc777d10-1d36-4186-a38e-da9a403f63ed,Run Together Participation Mission,"{""attend_activities"":2}",2026-11-10T10:00:00+00:00,2027-01-09T10:00:00+00:00
+c19a82b0-fe5a-4f07-bc11-0aaa4cb2a4f8,26550595-9257-45fe-ad56-f4550a66f3a9,Photography Collective Participation Mission,"{""attend_activities"":2}",2026-11-10T10:00:00+00:00,2027-01-09T10:00:00+00:00
+b16e0e2f-3cda-4b89-9026-898a89e399d1,729555d3-d9bd-43dc-ae46-020df88be973,Music & Arts Participation Mission,"{""attend_activities"":2}",2026-11-10T10:00:00+00:00,2027-01-09T10:00:00+00:00
+866f06da-f6b2-4578-bb5d-458fe56e1fac,94b8b7de-3a43-4790-bc6e-b6e922cb32f8,Board Game Society Participation Mission,"{""attend_activities"":2}",2026-11-10T10:00:00+00:00,2027-01-09T10:00:00+00:00
+1bad5053-8f6e-4d82-b0c0-3471e7feaf6e,731c90a6-e18c-4cb9-8b55-3913cb64b9bf,Esports Arena Participation Mission,"{""attend_activities"":2}",2026-11-10T10:00:00+00:00,2027-01-09T10:00:00+00:00
+b68fcddf-726a-41c4-8831-69d0d2c14432,358fa1a1-00ae-4d5f-adc0-ea23b88626c3,Green Volunteers Participation Mission,"{""attend_activities"":2}",2026-11-10T10:00:00+00:00,2027-01-09T10:00:00+00:00
+5e9ce48b-cf60-4b40-a21e-4e59b0f760b3,b880d2e4-9f44-4dd8-a067-280c04a93815,Book & Coffee Club Participation Mission,"{""attend_activities"":2}",2026-11-10T10:00:00+00:00,2027-01-09T10:00:00+00:00

@@ -1,0 +1,5 @@
+id,title,category,description,point_cost,is_preview
+01bdb851-94cf-4ce4-8876-b2f4951baa4f,Coffee Voucher,FOOD,Preview-only reward; no redemption supported.,150,True
+7ef34383-fa46-43fe-bc1a-a2d178d889a6,Book Voucher,LEARNING,Preview-only reward; no redemption supported.,350,True
+55296b15-e045-4628-8196-abfd33778377,Community Merchandise,MERCH,Preview-only reward; no redemption supported.,500,True
+2be52141-8734-4a1b-961a-a636d4305339,Workshop Pass,LEARNING,Preview-only reward; no redemption supported.,700,True

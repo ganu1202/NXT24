@@ -1,0 +1,15 @@
+# never share: live keys and database credentials
+.env
+.env.local
+*.pem
+hack.env
+
+# machine-specific, rebuildable from requirements.txt
+.venv/
+__pycache__/
+*.py[cod]
+*.log
+
+# OneDrive / Windows noise
+desktop.ini
+Thumbs.db
