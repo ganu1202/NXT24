@@ -1,35 +1,21 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Inter } from "next/font/google";
-import "./globals.css";
-import { cn } from "@/lib/utils";
-import { Providers } from "./providers";
-
-const inter = Inter({subsets:['latin'],variable:'--font-sans'});
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+import "@/growsphere/index.css";
+import "@/growsphere/level3.css";
+import "@/growsphere/nova.css";
+import "@/growsphere/guild-swipe.css";
+import "@/growsphere/office3d/world.css";
 
 export const metadata: Metadata = {
-  title: "Guilds",
-  description: "NXT24 Guilds — hackathon prototype with synthetic data",
+  title: "GrowSphere",
+  description:
+    "A social engagement hub for DGS employees to discover Guilds, learning, events and colleagues, with AI-powered recommendations that make it easier to connect and grow.",
+  robots: { index: false },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={cn("dark", "h-full", "antialiased", geistSans.variable, geistMono.variable, "font-sans", inter.variable)}
-    >
-      <body className="min-h-full flex flex-col">
-        <Providers>{children}</Providers>
-      </body>
+    <html lang="en">
+      <body>{children}</body>
     </html>
   );
 }
