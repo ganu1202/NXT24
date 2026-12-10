@@ -7,10 +7,56 @@
     "agentcore:created-by": "agentcore-cli",
     "agentcore:project-name": "GrowSphereBuddy"
   },
-  "runtimes": [],
+  "runtimes": [
+    {
+      "name": "GrowSphereBuddy",
+      "build": "CodeZip",
+      "entrypoint": "main.py",
+      "codeLocation": "app/GrowSphereBuddy/",
+      "runtimeVersion": "PYTHON_3_14",
+      "networkMode": "VPC",
+      "networkConfig": {
+        "subnets": [
+          "subnet-0b9a393ebd2b1bf0c",
+          "subnet-0016c1bcebf5703c1"
+        ],
+        "securityGroups": [
+          "sg-089a3ff3e007614b9"
+        ]
+      },
+      "protocol": "HTTP"
+    },
+    {
+      "name": "FormsFillingAgent",
+      "build": "CodeZip",
+      "entrypoint": "main.py",
+      "codeLocation": "app/FormsFillingAgent/",
+      "runtimeVersion": "PYTHON_3_14",
+      "networkMode": "VPC",
+      "networkConfig": {
+        "subnets": [
+          "subnet-0b9a393ebd2b1bf0c",
+          "subnet-0016c1bcebf5703c1"
+        ],
+        "securityGroups": [
+          "sg-089a3ff3e007614b9"
+        ]
+      },
+      "protocol": "HTTP"
+    }
+  ],
   "memories": [],
   "knowledgeBases": [],
-  "credentials": [],
+  "credentials": [
+    {
+      "authorizerType": "ApiKeyCredentialProvider",
+      "name": "OpenRouterKey"
+    },
+    {
+      "authorizerType": "ApiKeyCredentialProvider",
+      "name": "GrowSphereDB"
+    }
+  ],
   "evaluators": [],
   "onlineEvalConfigs": [],
   "agentCoreGateways": [],

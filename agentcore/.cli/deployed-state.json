@@ -1,3 +1,31 @@
 {
-  "targets": {}
+  "targets": {
+    "default": {
+      "resources": {
+        "runtimes": {
+          "FormsFillingAgent": {
+            "runtimeId": "GrowSphereBuddy_FormsFillingAgent-hEvWY3BF11",
+            "runtimeArn": "arn:aws:bedrock-agentcore:us-west-2:192715068271:runtime/GrowSphereBuddy_FormsFillingAgent-hEvWY3BF11",
+            "roleArn": "arn:aws:iam::192715068271:role/AgentCore-GrowSphereBuddy-ApplicationAgentFormsFill-ZY7NT7CtdgNr"
+          },
+          "GrowSphereBuddy": {
+            "runtimeId": "GrowSphereBuddy_GrowSphereBuddy-QoxbAq8kK6",
+            "runtimeArn": "arn:aws:bedrock-agentcore:us-west-2:192715068271:runtime/GrowSphereBuddy_GrowSphereBuddy-QoxbAq8kK6",
+            "roleArn": "arn:aws:iam::192715068271:role/AgentCore-GrowSphereBuddy-ApplicationAgentGrowSpher-9WCBkguJUVGJ"
+          }
+        },
+        "credentials": {
+          "OpenRouterKey": {
+            "credentialProviderArn": "arn:aws:bedrock-agentcore:us-west-2:192715068271:token-vault/default/apikeycredentialprovider/OpenRouterKey"
+          },
+          "GrowSphereDB": {
+            "credentialProviderArn": "arn:aws:bedrock-agentcore:us-west-2:192715068271:token-vault/default/apikeycredentialprovider/GrowSphereDB"
+          }
+        },
+        "stackName": "AgentCore-GrowSphereBuddy-default",
+        "identityKmsKeyArn": "arn:aws:kms:us-west-2:192715068271:key/3ccfe386-3b52-4439-86e3-700d2ab297e8",
+        "deployHash": "89d232fefb333558"
+      }
+    }
+  }
 }
