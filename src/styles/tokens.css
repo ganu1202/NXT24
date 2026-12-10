@@ -1,0 +1,22 @@
+/* Purpose: the single source of colour for the app (dark theme only); check:contrast reads this file. */
+:root {
+  --g-bg: #0B1020;
+  --g-surface: #121A33;
+  --g-elevated: #1A2444;
+  --g-text: #E8ECF8;
+  --g-muted: #9AA6C7;
+  --g-primary: #7C8CFF;
+  --g-on-primary: #0B1020;
+  --g-secondary: #22D3EE;
+  --g-reward: #FBBF24; /* XP/RP only */
+  --g-success: #34D399;
+  --g-danger: #F87171;
+  --g-input-border: #6272A8;
+
+  --g-guild-tech: #60A5FA;
+  --g-guild-professional: #FB923C;
+  --g-guild-sports: #34D399;
+  --g-guild-creative: #F472B6;
+  --g-guild-gaming: #A78BFA;
+  --g-guild-impact: #2DD4BF;
+}
