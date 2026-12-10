@@ -104,6 +104,38 @@ export const ledgerEntrySchema = z.object({
   at: z.string(),
 })
 
+export const questionSchema = z.object({
+  id: z.string(),
+  guildId: z.string(),
+  authorId: z.string(),
+  title: z.string(),
+  body: z.string(),
+  tags: z.array(z.string()),
+  acceptedAnswerId: z.string().optional(),
+  createdAt: z.string(),
+})
+
+export const answerSchema = z.object({
+  id: z.string(),
+  questionId: z.string(),
+  authorId: z.string(),
+  body: z.string(),
+  createdAt: z.string(),
+})
+
+/** One row per voter and item; voting again replaces the value instead of adding a row. */
+export const voteSchema = z.object({ voterId: z.string(), targetId: z.string(), value: z.union([z.literal(1), z.literal(-1)]) })
+
+export const questionInputSchema = z.object({
+  title: z.string().trim().min(10, 'Use at least 10 characters').max(140, 'Keep the title under 140 characters'),
+  body: z.string().trim().min(20, 'Add a little more detail (20+ characters)').max(2000),
+  tags: z.array(z.string().trim().toLowerCase().min(1).max(24)).max(5, 'Up to 5 tags'),
+})
+
+export const answerInputSchema = z.object({
+  body: z.string().trim().min(10, 'Use at least 10 characters').max(2000),
+})
+
 export const requestStatusSchema = z.enum(['PROPOSED', 'UNDER_REVIEW', 'APPROVED', 'REJECTED'])
 
 const L = requestLimits

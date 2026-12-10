@@ -1,7 +1,7 @@
 // Purpose: REQUIRED TEST 1. One verified event awards at most once per point type and Guild,
 // whatever is replayed, retried or sent twice.
 import { describe, expect, it } from 'vitest'
-import { applyAward, awardFor, type AwardEvent } from './awards'
+import { acceptancePrefix, acceptanceSourceId, applyAward, awardFor, correctionsFor, type AwardEvent } from './awards'
 
 const event: AwardEvent = {
   source: 'completeModule',
@@ -38,5 +38,27 @@ describe('awards', () => {
     const snapshot = structuredClone(base)
     applyAward(base, awardFor(event, 'later', makeId))
     expect(base).toEqual(snapshot)
+  })
+})
+
+describe('acceptance corrections', () => {
+  const accept = (answerId: string, ledger: ReturnType<typeof applyAward>['ledger']) =>
+    awardFor({ source: 'acceptedAnswer', sourceId: acceptanceSourceId(ledger, answerId), employeeId: 'emp-ext-01', guildId: 'guild-ai', reason: 'Accepted answer' }, 't', makeId)
+
+  it('reverses an earlier award with new negative entries and leaves the originals untouched', () => {
+    const awarded = applyAward([], accept('ans-a', [])).ledger
+    const corrections = correctionsFor(awarded, acceptancePrefix('ans-a'), 'Acceptance changed', 't2', makeId)
+    expect(corrections.map((c) => c.amount)).toEqual([-40, -10])
+    expect(corrections.every((c, i) => c.correctsId === awarded[i].id && c.kind === 'CORRECTION')).toBe(true)
+    // Running it again finds nothing left to correct.
+    expect(correctionsFor([...awarded, ...corrections], acceptancePrefix('ans-a'), 'again', 't3', makeId)).toHaveLength(0)
+  })
+
+  it('re-accepting an answer after a correction awards it again, so net points follow the current choice', () => {
+    let ledger = applyAward([], accept('ans-a', [])).ledger
+    ledger = [...ledger, ...correctionsFor(ledger, acceptancePrefix('ans-a'), 'changed', 't', makeId)]
+    ledger = applyAward(ledger, accept('ans-a', ledger)).ledger
+    const net = ledger.filter((l) => l.pointType === 'XP').reduce((sum, l) => sum + l.amount, 0)
+    expect(net).toBe(40)
   })
 })

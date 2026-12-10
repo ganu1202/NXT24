@@ -1,6 +1,8 @@
 // Purpose: TypeScript types inferred from the Zod schemas, so types and validation can never drift apart.
 import type { z } from 'zod'
 import type {
+  answerInputSchema,
+  answerSchema,
   categoryIdSchema,
   courseSchema,
   employeeSchema,
@@ -11,9 +13,12 @@ import type {
   ledgerEntrySchema,
   membershipSchema,
   moduleSchema,
+  questionInputSchema,
+  questionSchema,
   quizAttemptSchema,
   quizQuestionSchema,
   requestStatusSchema,
+  voteSchema,
 } from './schemas'
 
 export type CategoryId = z.infer<typeof categoryIdSchema>
@@ -35,3 +40,9 @@ export type PointType = LedgerEntry['pointType']
 export type PublicQuestion = Omit<QuizQuestion, 'answerIndex'>
 export type PublicModule = Omit<Module, 'quiz'> & { quiz: PublicQuestion[] }
 export type PublicCourse = Omit<Course, 'modules'> & { modules: PublicModule[] }
+
+export type Question = z.infer<typeof questionSchema>
+export type Answer = z.infer<typeof answerSchema>
+export type Vote = z.infer<typeof voteSchema>
+export type QuestionInput = z.infer<typeof questionInputSchema>
+export type AnswerInput = z.infer<typeof answerInputSchema>

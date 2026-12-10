@@ -47,3 +47,37 @@ export function applyAward(ledger: LedgerEntry[], entries: LedgerEntry[]): { led
   }
   return { ledger: added.length ? [...ledger, ...added] : ledger, added }
 }
+
+/**
+ * Compensating entries for every not-yet-corrected AWARD whose key starts with `keyPrefix`.
+ * This is how a decision is undone: the old entries stay, and new negative entries point at them.
+ */
+export function correctionsFor(ledger: LedgerEntry[], keyPrefix: string, reason: string, at: string, makeId: () => string): LedgerEntry[] {
+  const corrected = new Set(ledger.filter((l) => l.kind === 'CORRECTION').map((l) => l.correctsId))
+  return ledger
+    .filter((l) => l.kind === 'AWARD' && l.sourceKey.startsWith(keyPrefix) && !corrected.has(l.id))
+    .map((l) => ({
+      id: makeId(),
+      employeeId: l.employeeId,
+      guildId: l.guildId,
+      pointType: l.pointType,
+      amount: -l.amount,
+      kind: 'CORRECTION' as const,
+      sourceKey: `correction:${l.id}`,
+      reason,
+      correctsId: l.id,
+      at,
+    }))
+}
+
+/** Prefix of every award ever made for accepting this answer. */
+export const acceptancePrefix = (answerId: string) => `acceptedAnswer:${answerId}#`
+
+/**
+ * Each acceptance is its own verified event ("answerId#n", n = earlier acceptances), so an answer that is
+ * accepted, un-chosen (corrected) and accepted again is awarded again, while a replay of one acceptance is not.
+ */
+export function acceptanceSourceId(ledger: LedgerEntry[], answerId: string) {
+  const prior = ledger.filter((l) => l.kind === 'AWARD' && l.pointType === 'XP' && l.sourceKey.startsWith(acceptancePrefix(answerId))).length
+  return `${answerId}#${prior}`
+}
