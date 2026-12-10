@@ -103,23 +103,58 @@ export function GuildSwipeDeck({
 }
 
 /** My Guilds: a swipeable deck of the Guilds you belong to (React Bits Stack). */
-export function GuildStackDeck({ joined }: { joined: DirectoryGuild[] }) {
+/**
+ * Joined Guilds as a deck to flip through. `home` is the Home page version: the section
+ * header already says "My Guilds", so the text beside the deck describes the top card.
+ */
+export function GuildStackDeck({
+  joined,
+  variant = "page",
+}: {
+  joined: DirectoryGuild[];
+  variant?: "page" | "home";
+}) {
   const [top, setTop] = useState(0);
   const current = joined[top] ?? joined[0];
   if (!current) return null;
+  const position = joined.indexOf(current) + 1;
   return (
-    <section className="guild-stack-section">
-      <div className="guild-stack-copy">
-        <small>YOUR GUILDS</small>
-        <h2>Flip through your Guilds</h2>
-        <p>
-          Drag or flick the top card to send it to the back. With the deck
-          focused, the arrow keys and Enter do the same.
-        </p>
-        <button type="button" onClick={() => navigate(`/guilds/${current.id}`)}>
-          Open {current.name} <Icon name="arrow" size={15} />
-        </button>
-      </div>
+    <section
+      className={`guild-stack-section ${variant === "home" ? "is-home" : ""}`}
+    >
+      {variant === "home" ? (
+        <div className="guild-stack-copy" aria-live="polite">
+          <small>
+            {position} OF {joined.length} · {current.category.toUpperCase()}
+          </small>
+          <h2>{current.name}</h2>
+          <p>{current.description}</p>
+          <span className="guild-stack-hint">
+            <Icon name="arrow" size={13} /> Drag the card to see your next Guild
+          </span>
+          <button
+            type="button"
+            onClick={() => navigate(`/guilds/${current.id}`)}
+          >
+            Open Guild <Icon name="arrow" size={15} />
+          </button>
+        </div>
+      ) : (
+        <div className="guild-stack-copy">
+          <small>YOUR GUILDS</small>
+          <h2>Flip through your Guilds</h2>
+          <p>
+            Drag or flick the top card to send it to the back. With the deck
+            focused, the arrow keys and Enter do the same.
+          </p>
+          <button
+            type="button"
+            onClick={() => navigate(`/guilds/${current.id}`)}
+          >
+            Open {current.name} <Icon name="arrow" size={15} />
+          </button>
+        </div>
+      )}
       <div className="guild-stack-stage">
         <Stack
           layout="pile"

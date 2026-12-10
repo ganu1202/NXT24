@@ -5,6 +5,7 @@ import Link from "./nextShim";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "./api";
 import { withBasePath } from "./basePath";
+import { fetchTranscript, transcriptToText } from "./transcript";
 
 const SECTIONS: { key: "summary" | "action_items" | "minutes_of_meeting" | "next_steps"; title: string; accent: string }[] = [
   { key: "summary", title: "Summary", accent: "border-l-indigo-500" },
@@ -25,6 +26,12 @@ export default function AiSummaryPage({ params }: { params: Promise<{ code: stri
     queryFn: () => api.getSummary(code),
     enabled: !!meeting?.has_summary,
     retry: false,
+  });
+
+  // Fill the box with what was captured in the room's live transcript.
+  const loadLive = useMutation({
+    mutationFn: () => fetchTranscript(code),
+    onSuccess: (segments) => setTranscript(transcriptToText(segments)),
   });
 
   const generate = useMutation({
@@ -68,8 +75,23 @@ export default function AiSummaryPage({ params }: { params: Promise<{ code: stri
           >
             {generate.isPending ? "Generating…" : "Generate AI Summary"}
           </button>
+          <button
+            onClick={() => loadLive.mutate()}
+            disabled={loadLive.isPending}
+            className="btn-secondary"
+          >
+            {loadLive.isPending ? "Loading…" : "Use live transcript"}
+          </button>
           {generate.isPending && <span className="text-sm text-neutral-500">Calling Bedrock…</span>}
         </div>
+        {loadLive.isSuccess && loadLive.data.length === 0 && (
+          <p className="mt-3 text-sm text-neutral-500">The live transcript is empty so far.</p>
+        )}
+        {loadLive.isError && (
+          <p className="mt-3 rounded-md bg-red-50 px-3 py-2 text-sm text-red-700 dark:bg-red-900/30 dark:text-red-300">
+            {(loadLive.error as Error).message}
+          </p>
+        )}
         {generate.isError && (
           <p className="mt-3 rounded-md bg-red-50 px-3 py-2 text-sm text-red-700 dark:bg-red-900/30 dark:text-red-300">
             {(generate.error as Error).message}

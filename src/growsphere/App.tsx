@@ -11,9 +11,10 @@ import {
   recommendations,
   routeDetails,
   searchItems,
-  type Guild,
 } from "./data";
 import { ModuleRouter } from "./Modules";
+import { GuildStackDeck } from "./GuildSwipe";
+import { directoryGuilds } from "./level2Data";
 import { prototypeStore } from "./store";
 import { usePrototypeState } from "./usePrototypeState";
 import { NovaAvatar, NovaCompanion, openNova } from "./Nova";
@@ -55,6 +56,14 @@ const iconPaths: Record<string, ReactNode> = {
       <path d="M4 8h13v7a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8Z" />
       <path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17" />
       <path d="M7 4v1M11 3v2M15 4v1" />
+    </>
+  ),
+  check: <path d="m5 12.5 4.5 4.5L19 7.5" />,
+  download: <path d="M12 4v11M7 10.5l5 5 5-5M5 20h14" />,
+  video: (
+    <>
+      <rect x="3" y="6" width="13" height="12" rx="2" />
+      <path d="m16 10.5 5-3v9l-5-3" />
     </>
   ),
   gamepad: (
@@ -317,7 +326,7 @@ const navGroups: { label: string; items: NavItem[] }[] = [
     label: "Connect & Play",
     items: [
       { label: "Join for Tea", icon: "coffee", path: "/tea", tag: "Preview" },
-      { label: "Game Rooms", icon: "gamepad", path: "/games", tag: "Preview" },
+      { label: "Game Rooms", icon: "gamepad", path: "/games", tag: "Live" },
       { label: "Communities", icon: "users", path: "/communities" },
       { label: "Events", icon: "calendar", path: "/events" },
     ],
@@ -828,7 +837,7 @@ const exploreCards = [
     icon: "gamepad",
     tone: "pink",
     path: "/games",
-    tag: "Preview",
+    tag: "Live",
   },
   {
     title: "Events",
@@ -870,45 +879,6 @@ function Explore() {
         ))}
       </div>
     </section>
-  );
-}
-
-function GuildCard({ guild }: { guild: Guild }) {
-  return (
-    <article className="guild-card" onClick={() => travelTo(`/guilds/${guild.id}`)}>
-      <div
-        className="guild-cover"
-        style={{ "--accent": guild.accent, "--soft": guild.soft } as React.CSSProperties}
-      >
-        <div className="guild-art">
-          <span />
-          <i />
-          <b />
-        </div>
-        <span className="guild-icon">
-          <Icon name={guild.icon} size={22} />
-        </span>
-        <em>{guild.category}</em>
-      </div>
-      <div className="guild-body">
-        <h3>{guild.shortName}</h3>
-        <div className="level-row">
-          <span>{guild.level}</span>
-          <strong>{guild.xp} XP</strong>
-        </div>
-        <div className="progress" aria-label={`${guild.progress}% progress`}>
-          <i style={{ width: `${guild.progress}%`, background: guild.accent }} />
-        </div>
-        <div className="next-row">
-          <Icon name="calendar" size={15} />
-          <span>{guild.next}</span>
-        </div>
-        <button>
-          View Guild
-          <Icon name="arrow" size={15} />
-        </button>
-      </div>
-    </article>
   );
 }
 
@@ -1206,7 +1176,7 @@ function QuickAI() {
 
 export function Home() {
   const prototype = usePrototypeState();
-  const homeGuilds = guilds.filter((guild) => prototype.membershipIds.includes(guild.id));
+  const homeGuilds = directoryGuilds.filter((guild) => prototype.membershipIds.includes(guild.id));
   const traveling = useTraveling();
   return (
     <main className={`home-page has-office ${traveling ? "is-traveling" : ""}`}>
@@ -1233,11 +1203,16 @@ export function Home() {
               action="View all my Guilds"
               onAction={() => navigate("/guilds")}
             />
-            <div className="guild-grid">
-              {homeGuilds.map((guild) => (
-                <GuildCard guild={guild} key={guild.id} />
-              ))}
-            </div>
+            {homeGuilds.length ? (
+              <GuildStackDeck joined={homeGuilds} variant="home" />
+            ) : (
+              <div className="home-guilds-empty">
+                <p>You haven’t joined a Guild yet.</p>
+                <button type="button" onClick={() => navigate("/discover")}>
+                  Discover Guilds <Icon name="arrow" size={15} />
+                </button>
+              </div>
+            )}
           </section>
           <LearningCard />
           <Recommendations />

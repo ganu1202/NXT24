@@ -8,6 +8,7 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import { api } from "./api";
 import { withBasePath } from "./basePath";
 import { ScribbleLogo } from "./ScribbleLogo";
+import { LiveTranscript } from "./LiveTranscript";
 
 const JitsiRoom = dynamic(() => import("./JitsiRoom").then((m) => m.JitsiRoom), {
   ssr: false,
@@ -232,6 +233,10 @@ export default function MeetingRoomPage({ params }: { params: Promise<{ code: st
                 </div>
               </section>
             </div>
+          )}
+
+          {joined && !jitsiError && (
+            <LiveTranscript code={code} displayName={participantName.trim()} />
           )}
         </>
       )}

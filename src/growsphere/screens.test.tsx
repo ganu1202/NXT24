@@ -111,6 +111,35 @@ describe("GrowSphere screens", () => {
     expect(router.push).toHaveBeenCalledWith(`/guilds/${first.id}`, { scroll: false });
   });
 
+  it("Home shows My Guilds as a swipeable deck, not a card grid", async () => {
+    router.pathname = "/home";
+    const user = userEvent.setup();
+    const { container } = render(<App />);
+    const joined = directoryGuilds.filter((guild) =>
+      prototypeStore.get().membershipIds.includes(guild.id),
+    );
+    expect(joined.length).toBeGreaterThan(1);
+    expect(container.querySelector(".guild-grid")).toBeNull();
+    const deck = container.querySelector(".guild-stack-section.is-home")!;
+    expect(deck.querySelectorAll(".stack-guild-card")).toHaveLength(joined.length);
+    // The text beside the deck names the card on top.
+    expect(deck.querySelector("h2")!.textContent).toBe(joined[0].name);
+    expect(deck.textContent).toContain(`1 OF ${joined.length}`);
+    await user.click(screen.getByRole("button", { name: /Open Guild/ }));
+    expect(router.push).toHaveBeenCalledWith(`/guilds/${joined[0].id}`, { scroll: false });
+  });
+
+  it("Home offers Discover when no Guild is joined", async () => {
+    prototypeStore.update((state) => ({ ...state, membershipIds: [] }));
+    router.pathname = "/home";
+    const user = userEvent.setup();
+    const { container } = render(<App />);
+    expect(container.querySelector(".guild-stack-section")).toBeNull();
+    await user.click(screen.getByRole("button", { name: /Discover Guilds/ }));
+    expect(router.push).toHaveBeenCalledWith("/discover", { scroll: false });
+    prototypeStore.reset();
+  });
+
   it("Home cards slide away, then open their page", async () => {
     router.pathname = "/home";
     const user = userEvent.setup();

@@ -50,6 +50,8 @@ const guildNav = [
       ["Events & Meetups", "calendar", "events"],
       ["Challenges", "trophy", "challenges"],
       ["Game Rooms", "gamepad", "games"],
+      // Leaves the Guild for the app-wide Join for Tea page.
+      ["Join for Tea", "coffee", "/tea"],
     ],
   },
   {
@@ -214,6 +216,11 @@ function GuildHeader({
   );
 }
 
+/** Guild routes are relative; a route starting with "/" is an app page. */
+function guildNavPath(guildId: string, route: string) {
+  return route.startsWith("/") ? route : `/guilds/${guildId}/${route}`;
+}
+
 function GuildSidebar({ guild, active }: { guild: GuildRecord; active: string }) {
   return (
     <aside className="guild-sidebar">
@@ -233,7 +240,7 @@ function GuildSidebar({ guild, active }: { guild: GuildRecord; active: string })
               <button
                 key={route}
                 className={active === route ? "active" : ""}
-                onClick={() => navigate(`/guilds/${guild.id}/${route}`)}
+                onClick={() => navigate(guildNavPath(guild.id, route))}
               >
                 <Icon name={icon} size={16} />
                 <span>{label}</span>
@@ -256,7 +263,7 @@ function GuildMobileNav({ guild, active }: { guild: GuildRecord; active: string 
           <button
             className={active === route ? "active" : ""}
             key={route}
-            onClick={() => navigate(`/guilds/${guild.id}/${route}`)}
+            onClick={() => navigate(guildNavPath(guild.id, route))}
           >
             <Icon name={icon} size={15} />
             {label}

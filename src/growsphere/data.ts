@@ -299,7 +299,7 @@ export const routeDetails: Record<
   "/games": {
     title: "Game Rooms",
     description: "Take a break, play together and make new connections.",
-    status: "Future experience · Preview",
+    status: "Sketch & Guess is live",
     icon: "gamepad",
   },
   "/communities": {

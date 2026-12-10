@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from "react";
 import { achievements, employee, employees, guilds } from "./data";
 import {
   achievementsCatalog,
@@ -10,15 +10,16 @@ import {
   directoryGuilds,
   eventsCatalog,
   games,
-  topics,
   type DirectoryGuild,
 } from "./level2Data";
 import { Avatar, Icon, navigate, SectionHeader } from "./App";
 import { AgentJourney } from "./AgentJourneys";
 import { GuildWorkspace } from "./GuildWorkspace";
 import { GuildStackDeck, GuildSwipeDeck } from "./GuildSwipe";
+import { TeaFlow } from "./tea/JoinForTea";
 import { actions, getLiveMetrics } from "./actions";
 import { prototypeStore } from "./store";
+import { isMeetingPath, MeetingRouter } from "./meeting/MeetingRouter";
 import { usePrototypeState } from "./usePrototypeState";
 
 function PageHeader({
@@ -2069,8 +2070,6 @@ export function EventsPage() {
 }
 
 export function TeaPage() {
-  const state = usePrototypeState();
-  const [filter, setFilter] = useState("For You");
   const [create, setCreate] = useState(false);
   return (
     <main className="module-page tea-page">
@@ -2088,102 +2087,11 @@ export function TeaPage() {
       <div className="preview-ribbon">
         <Icon name="help" size={17} />
         <span>
-          This preview records local interest only. It does not create a match, invitation or
-          calendar meeting.
+          Preview with sample colleagues, kept in this browser. It doesn’t send real invitations
+          or create meetings; “Add to calendar” downloads a file for your own calendar.
         </span>
       </div>
-      <Chips
-        items={[
-          "For You",
-          "Trending",
-          "Technology",
-          "Creative",
-          "Career & Learning",
-          "Casual Conversations",
-          "Problem Solving",
-        ]}
-        selected={filter}
-        onChange={setFilter}
-      />
-      <div className="topic-grid">
-        {topics
-          .filter(
-            (topic) => filter === "For You" || topic.category === filter || filter === "Trending",
-          )
-          .map((topic) => (
-            <article
-              className={state.skippedTopicIds.includes(topic.id) ? "skipped" : ""}
-              key={topic.id}
-            >
-              <div className="topic-art">
-                <span>
-                  <Icon name={topic.icon} size={28} />
-                </span>
-                <i />
-                <b />
-              </div>
-              <div>
-                <small>{topic.category} · AI-curated</small>
-                <h3>{topic.title}</h3>
-                <p>{topic.description}</p>
-                <div className="topic-meta">
-                  <span>
-                    <Icon name="users" size={13} />
-                    {topic.people} interested
-                  </span>
-                  <span>
-                    <Icon name="clock" size={13} />
-                    {topic.duration}
-                  </span>
-                  <span>{topic.mode}</span>
-                </div>
-                <footer>
-                  <button
-                    className={state.interestedTopicIds.includes(topic.id) ? "interested" : ""}
-                    onClick={() => prototypeStore.setTopic(topic.id, "interested")}
-                  >
-                    <Icon name="heart" size={15} />
-                    {state.interestedTopicIds.includes(topic.id) ? "Interested" : "I’m interested"}
-                  </button>
-                  <button onClick={() => prototypeStore.setTopic(topic.id, "skipped")}>Skip</button>
-                  <button
-                    onClick={() => {
-                      sessionStorage.setItem(
-                        "growsphere-copilot-prompt",
-                        `Find someone to discuss: ${topic.title}`,
-                      );
-                      navigate("/copilot");
-                    }}
-                  >
-                    <Icon name="sparkles" size={14} />
-                    Help me connect
-                  </button>
-                </footer>
-              </div>
-            </article>
-          ))}
-      </div>
-      <section>
-        <SectionHeader eyebrow="Synthetic demonstration" title="How matching could work" />
-        <div className="match-grid">
-          <MatchCard
-            initials="PS"
-            name="Priya Sharma"
-            role="AI Engineer"
-            topic="Will AI agents change how we work?"
-            common="Generative AI · Remote"
-            mode="Virtual · Tuesday, 3:30 PM"
-          />
-          <MatchCard
-            initials="AK"
-            name="Aisha + 2 colleagues"
-            role="Small group"
-            topic="Photography beyond smartphones"
-            common="Photography · Creative practice"
-            mode="Hybrid · Friday, 4:00 PM"
-          />
-        </div>
-      </section>
+      <TeaFlow />
       {create && (
         <Drawer title="Create a conversation topic" onClose={() => setCreate(false)}>
           <form className="module-form">
@@ -2218,59 +2126,76 @@ export function TeaPage() {
   );
 }
 
-function MatchCard({
-  initials,
-  name,
-  role,
-  topic,
-  common,
-  mode,
-}: {
-  initials: string;
-  name: string;
-  role: string;
-  topic: string;
-  common: string;
-  mode: string;
-}) {
-  return (
-    <article className="match-card">
-      <div>
-        <Avatar initials={initials} tone="violet" size="lg" />
-        <span>
-          <strong>{name}</strong>
-          <small>{role} · Synthetic suggestion</small>
-        </span>
-      </div>
-      <p>{topic}</p>
-      <span>
-        <Icon name="heart" size={14} />
-        {common}
-      </span>
-      <span>
-        <Icon name="calendar" size={14} />
-        {mode}
-      </span>
-      <div className="match-explain">
-        <Icon name="sparkles" size={14} />
-        Suggested from shared topic and participation preferences.
-      </div>
-    </article>
-  );
+const MEETING_API = (
+  process.env.NEXT_PUBLIC_MEETING_API_URL ?? "https://d2l4s3i512978c.cloudfront.net/app/8000"
+).replace(/\/$/, "");
+type OngoingGame = { meeting_code: string; meeting_title: string; player_count: number; status: string };
+const roomPath = (code: string, name: string) =>
+  `/games/room/${encodeURIComponent(code)}?play=1&name=${encodeURIComponent(name)}`;
+
+const SKETCH_GAME = "game-sketch";
+
+/** Open Scribble rooms from meeting-platform, plus start/join actions. */
+function useLiveRooms(player: string) {
+  const [rooms, setRooms] = useState<OngoingGame[] | null | undefined>(undefined);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    let alive = true;
+    const load = () =>
+      fetch(`${MEETING_API}/api/games/ongoing`, { cache: "no-store" })
+        .then((response) => (response.ok ? (response.json() as Promise<OngoingGame[]>) : null))
+        .catch(() => null)
+        .then((list) => alive && setRooms(list));
+    load();
+    const timer = setInterval(load, 5000);
+    return () => {
+      alive = false;
+      clearInterval(timer);
+    };
+  }, []);
+
+  const join = (roomCode: string) => navigate(roomPath(roomCode, player));
+  const start = async (title?: string) => {
+    setBusy(true);
+    setError("");
+    try {
+      const response = await fetch(`${MEETING_API}/api/meetings`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ title: title?.trim() || `${employee.firstName}'s Sketch & Guess`, host_name: player }),
+      });
+      if (!response.ok) throw new Error(`Could not create the room (${response.status}).`);
+      const room = (await response.json()) as { code: string };
+      join(room.code);
+      return true;
+    } catch (problem) {
+      setError(problem instanceof Error ? problem.message : "Could not create the room.");
+      return false;
+    } finally {
+      setBusy(false);
+    }
+  };
+  return { rooms, busy, error, join, start };
 }
 
-export function GamesPage() {
+function GamesPage() {
   const [create, setCreate] = useState(false);
+  const [playerName, setPlayerName] = useState(employee.name);
+  const [code, setCode] = useState("");
+  const [roomName, setRoomName] = useState("");
+  const [gameId, setGameId] = useState(SKETCH_GAME);
+  const live = useLiveRooms(playerName.trim() || employee.name);
   const rooms = [
     ["Friday AI Trivia", "Priya Sharma", "Quiz Arena", "8 / 16", "Friday · 5 PM"],
-    ["Creative Sketch Challenge", "Aisha Khan", "Sketch & Guess", "6 / 12", "Thursday · 4 PM"],
     ["Community Word Games", "Community 04", "Word Code", "9 / 10", "Monday · 1 PM"],
     ["Remote Team Fun Room", "Emily Chen", "Fun Friday Room", "12 / 30", "Friday · 3 PM"],
   ];
   return (
     <main className="module-page games-page">
       <PageHeader
-        eyebrow="Future experience · Preview"
+        eyebrow="Sketch & Guess is live"
         title="Game Rooms"
         description="Take a break, share a laugh and connect through lightweight social play."
         actions={
@@ -2302,7 +2227,7 @@ export function GamesPage() {
           <p>
             Original, low-pressure game experiences designed to make distributed teams feel closer.
           </p>
-          <span>Multiplayer functionality is not active in this preview.</span>
+          <span>Sketch & Guess is live. The other games are previews.</span>
         </div>
         <div className="game-hero-art">
           <span>?</span>
@@ -2322,7 +2247,7 @@ export function GamesPage() {
                 </span>
                 <i />
                 <b />
-                <em>Preview</em>
+                <em>{game.id === SKETCH_GAME ? "Live" : "Preview"}</em>
               </div>
               <small>{game.category}</small>
               <h3>{game.title}</h3>
@@ -2337,17 +2262,73 @@ export function GamesPage() {
                   {game.duration}
                 </span>
               </footer>
-              <button>
-                View game preview
-                <Icon name="arrow" size={14} />
-              </button>
+              {game.id === SKETCH_GAME ? (
+                <button onClick={() => live.start()} disabled={live.busy || live.rooms === null}>
+                  {live.busy ? "Creating room…" : "Play now"}
+                  <Icon name="arrow" size={14} />
+                </button>
+              ) : (
+                <button>
+                  View game preview
+                  <Icon name="arrow" size={14} />
+                </button>
+              )}
             </article>
           ))}
         </div>
       </section>
       <section>
-        <SectionHeader eyebrow="Scheduled examples" title="Room discovery" />
+        <SectionHeader eyebrow="Open now and scheduled" title="Room discovery" />
+        <form
+          className="room-toolbar"
+          onSubmit={(event) => {
+            event.preventDefault();
+            if (code.trim()) live.join(code.trim().toUpperCase());
+          }}
+        >
+          <label>
+            Playing as
+            <input value={playerName} onChange={(event) => setPlayerName(event.target.value)} />
+          </label>
+          <label>
+            Room code
+            <input value={code} onChange={(event) => setCode(event.target.value)} placeholder="e.g. AB12CD" />
+          </label>
+          <Button type="submit" variant="secondary" disabled={!code.trim() || live.rooms === null}>
+            Join with code
+          </Button>
+        </form>
+        {live.error && <p className="room-note is-error">{live.error}</p>}
+        {live.rooms === null && (
+          <p className="room-note">Live rooms are unavailable right now. The examples below still show.</p>
+        )}
         <div className="room-list">
+          {live.rooms?.map((room) => (
+            <article key={room.meeting_code}>
+              <span>
+                <Icon name="gamepad" size={19} />
+              </span>
+              <div>
+                <small>Sketch & Guess · Live room</small>
+                <h3>{room.meeting_title}</h3>
+                <p>Code {room.meeting_code}</p>
+              </div>
+              <div>
+                <span>
+                  <Icon name="users" size={13} />
+                  {room.player_count} player{room.player_count === 1 ? "" : "s"}
+                </span>
+                <span>
+                  <Icon name="clock" size={13} />
+                  {room.status === "playing" ? "Playing now" : "In lobby"}
+                </span>
+              </div>
+              <Button onClick={() => live.join(room.meeting_code)}>Join room</Button>
+            </article>
+          ))}
+          {live.rooms && live.rooms.length === 0 && (
+            <p className="room-note">No live rooms yet. Start Sketch & Guess to open the first one.</p>
+          )}
           {rooms.map(([name, host, game, people, time]) => (
             <article key={name}>
               <span>
@@ -2375,22 +2356,30 @@ export function GamesPage() {
       </section>
       {create && (
         <Drawer title="Create a Game Room" onClose={() => setCreate(false)}>
-          <form className="module-form">
+          <form className="module-form" onSubmit={(event) => event.preventDefault()}>
             <div className="preview-notice">
               <Icon name="gamepad" size={17} />
               <span>
-                Room creation is a visual preview. No multiplayer session will be launched.
+                {gameId === SKETCH_GAME
+                  ? "Sketch & Guess starts a real room now and takes you into it."
+                  : "This game is a visual preview. No multiplayer session will be launched."}
               </span>
             </div>
             <label>
               Room name
-              <input placeholder="e.g. Friday Team Trivia" />
+              <input
+                value={roomName}
+                onChange={(event) => setRoomName(event.target.value)}
+                placeholder="e.g. Friday Team Trivia"
+              />
             </label>
             <label>
               Game
-              <select>
+              <select value={gameId} onChange={(event) => setGameId(event.target.value)}>
                 {games.map((game) => (
-                  <option key={game.id}>{game.title}</option>
+                  <option key={game.id} value={game.id}>
+                    {game.title}
+                  </option>
                 ))}
               </select>
             </label>
@@ -2410,8 +2399,19 @@ export function GamesPage() {
                 <option>My Community</option>
               </select>
             </label>
-            <Button type="button" onClick={() => setCreate(false)}>
-              Save room preview
+            {live.error && gameId === SKETCH_GAME && <p className="room-note is-error">{live.error}</p>}
+            <Button
+              type="button"
+              disabled={live.busy || (gameId === SKETCH_GAME && live.rooms === null)}
+              onClick={async () => {
+                if (gameId !== SKETCH_GAME) return setCreate(false);
+                if (await live.start(roomName)) {
+                  setRoomName("");
+                  setCreate(false);
+                }
+              }}
+            >
+              {gameId === SKETCH_GAME ? (live.busy ? "Creating room…" : "Create room and play") : "Save room preview"}
             </Button>
           </form>
         </Drawer>
@@ -2544,6 +2544,7 @@ export function ModuleRouter({ path, fallback }: { path: string; fallback: React
   if (pathname === "/communities") return <CommunitiesPage />;
   if (pathname === "/events") return <EventsPage />;
   if (pathname === "/tea") return <TeaPage />;
+  if (isMeetingPath(pathname)) return <MeetingRouter path={path} />;
   if (pathname === "/games") return <GamesPage />;
   if (pathname === "/settings") return <SettingsPage />;
   return <>{fallback}</>;
