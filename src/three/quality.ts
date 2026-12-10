@@ -18,6 +18,8 @@ export type Quality = {
   labels: boolean
   /** Show the accessible list instead of a canvas. */
   useFallback: boolean
+  /** False means 3D cannot run at all, so "Show 3D anyway" is not offered. */
+  webgl: boolean
 }
 
 export function getQuality(d: DeviceInfo): Quality {
@@ -31,7 +33,24 @@ export function getQuality(d: DeviceInfo): Quality {
     maxRooms: isMobile ? 24 : 60,
     labels: !lowEnd,
     useFallback: !d.webgl || d.reducedMotion || lowEnd,
+    webgl: d.webgl,
   }
+}
+
+/** False while the tab is hidden, so canvases can stop rendering and save battery. */
+export function usePageVisible() {
+  const [visible, setVisible] = useState(true)
+  useEffect(() => {
+    const update = () => setVisible(document.visibilityState === 'visible')
+    document.addEventListener('visibilitychange', update)
+    return () => document.removeEventListener('visibilitychange', update)
+  }, [])
+  return visible
+}
+
+/** Reads a colour token from tokens.css so 3D and CSS share one definition. Browser-only. */
+export function cssColour(varName: string) {
+  return getComputedStyle(document.documentElement).getPropertyValue(varName).trim() || '#7C8CFF'
 }
 
 /** Browser-only: gathers DeviceInfo. Call inside effects, never during server render. */

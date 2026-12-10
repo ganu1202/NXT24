@@ -1,34 +1,16 @@
 'use client'
 // Purpose: light decorative 3D on Home: one floating low-poly orb per Guild category. It takes no
 // input (pointer-events: none) so it can never trap page scroll on phones.
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo } from 'react'
 import { Canvas } from '@react-three/fiber'
 import { Float } from '@react-three/drei'
 import { categories } from '@/config'
+import { cssColour, usePageVisible } from './quality'
 
 type HeroSceneProps = { orbCount: number; maxDpr: number }
 
-/** Reads category colours from tokens.css so 3D and CSS share one definition. */
-function useCategoryColours(count: number) {
-  return useMemo(() => {
-    const styles = getComputedStyle(document.documentElement)
-    return categories.slice(0, count).map((c) => styles.getPropertyValue(c.colorVar).trim() || '#7C8CFF')
-  }, [count])
-}
-
-/** Stops rendering while the tab is hidden to save battery. */
-function usePageVisible() {
-  const [visible, setVisible] = useState(true)
-  useEffect(() => {
-    const update = () => setVisible(document.visibilityState === 'visible')
-    document.addEventListener('visibilitychange', update)
-    return () => document.removeEventListener('visibilitychange', update)
-  }, [])
-  return visible
-}
-
 export function HeroScene({ orbCount, maxDpr }: HeroSceneProps) {
-  const colours = useCategoryColours(orbCount)
+  const colours = useMemo(() => categories.slice(0, orbCount).map((c) => cssColour(c.colorVar)), [orbCount])
   const visible = usePageVisible()
 
   return (
