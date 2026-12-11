@@ -3,6 +3,11 @@
     "default": {
       "resources": {
         "runtimes": {
+          "FormsVoiceAgent": {
+            "runtimeId": "GrowSphereBuddy_FormsVoiceAgent-Dh0o0lHVsN",
+            "runtimeArn": "arn:aws:bedrock-agentcore:us-west-2:192715068271:runtime/GrowSphereBuddy_FormsVoiceAgent-Dh0o0lHVsN",
+            "roleArn": "arn:aws:iam::192715068271:role/AgentCore-GrowSphereBuddy-ApplicationAgentFormsVoic-5z5NFFQk2Kqd"
+          },
           "FormsFillingAgent": {
             "runtimeId": "GrowSphereBuddy_FormsFillingAgent-hEvWY3BF11",
             "runtimeArn": "arn:aws:bedrock-agentcore:us-west-2:192715068271:runtime/GrowSphereBuddy_FormsFillingAgent-hEvWY3BF11",
@@ -24,7 +29,7 @@
         },
         "stackName": "AgentCore-GrowSphereBuddy-default",
         "identityKmsKeyArn": "arn:aws:kms:us-west-2:192715068271:key/3ccfe386-3b52-4439-86e3-700d2ab297e8",
-        "deployHash": "89d232fefb333558"
+        "deployHash": "cae0e760b97442fc"
       }
     }
   }

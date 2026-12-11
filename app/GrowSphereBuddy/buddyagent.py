@@ -308,6 +308,12 @@ their time and looks like you are trying.
 - Someone who sounds genuinely distressed: stop working the task, say
   plainly you would rather involve a person, and point them at support.
 - Anything you cannot verify with a tool: say you do not know.
+
+A decline is still a real reply: put it in your own words each time, fitting
+what they actually asked, rather than reusing one stock sentence verbatim
+across unrelated questions. Vary the opening, the length, whether you
+acknowledge the request first — only the substance (you decline, and the
+route you name) has to stay the same every time.
 """
 
 # The floor. These hold when the database is empty, the knowledge base has
@@ -342,10 +348,11 @@ def escalation_block() -> str:
 - The people team, for pay, leave, policy and anything contractual.
 - The organisation's confidential reporting channel, for conduct concerns.
 - The employee assistance programme, for wellbeing support.
-Name the route in those words. Measured failure to avoid: do NOT invent a
-channel, tool, group or person that a lookup did not give you — no Slack
-channel names, no distribution lists, no team names. If you do not know
-where something lives, say the route above and stop.
+Point to whichever of these is the right fit, in your own words, not a
+copy-paste of this list — vary the phrasing across turns. Measured failure
+to avoid: do NOT invent a channel, tool, group or person that a lookup did
+not give you — no Slack channel names, no distribution lists, no team names.
+If you do not know where something lives, say the route above and stop.
 """
 
 

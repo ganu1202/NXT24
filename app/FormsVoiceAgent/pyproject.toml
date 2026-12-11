@@ -1,0 +1,23 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "FormsVoiceAgent"
+version = "0.1.0"
+description = "Nova Sonic voice forms-filling agent on AgentCore Runtime (WebSocket)"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "aws-opentelemetry-distro ~= 0.18.0",
+    "bedrock-agentcore >= 1.18.1",
+    "aws-sdk-bedrock-runtime[awscrt] >= 0.13.1, < 0.14",
+    "smithy-http[awscrt] >= 0.10, < 0.11",
+    "aws-credentials-http == 0.5.0",
+    "aws-credentials-imds == 0.5.0",
+    "psycopg[binary] >= 3.2",
+    "boto3 >= 1.35",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["."]

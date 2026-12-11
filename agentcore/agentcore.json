@@ -27,10 +27,28 @@
       "protocol": "HTTP"
     },
     {
-      "name": "FormsFillingAgent",
+      "name": "FormsVoiceAgent",
       "build": "CodeZip",
       "entrypoint": "main.py",
-      "codeLocation": "app/FormsFillingAgent/",
+      "codeLocation": "app/FormsVoiceAgent/",
+      "runtimeVersion": "PYTHON_3_14",
+      "networkMode": "VPC",
+      "networkConfig": {
+        "subnets": [
+          "subnet-0b9a393ebd2b1bf0c",
+          "subnet-0016c1bcebf5703c1"
+        ],
+        "securityGroups": [
+          "sg-089a3ff3e007614b9"
+        ]
+      },
+      "protocol": "HTTP"
+    },
+    {
+      "name": "NovaVoiceAgent",
+      "build": "CodeZip",
+      "entrypoint": "main.py",
+      "codeLocation": "app/NovaVoiceAgent/",
       "runtimeVersion": "PYTHON_3_14",
       "networkMode": "VPC",
       "networkConfig": {
@@ -55,6 +73,10 @@
     {
       "authorizerType": "ApiKeyCredentialProvider",
       "name": "GrowSphereDB"
+    },
+    {
+      "authorizerType": "ApiKeyCredentialProvider",
+      "name": "GrowSphereNotify"
     }
   ],
   "evaluators": [],
