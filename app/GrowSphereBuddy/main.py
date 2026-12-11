@@ -329,7 +329,27 @@ async def invoke(payload, context):
     routed_agent_id = await _route(requested_agent_id, prompt)
     log.info(f"Buddy invoke: employee_id={employee_id!r} agent_id={requested_agent_id!r} -> {routed_agent_id!r}")
 
-    result = await _ask(routed_agent_id, employee_id, prompt)
+    try:
+        result = await _ask(routed_agent_id, employee_id, prompt)
+    except Exception as exc:
+        # A stale/invalid employee_id (e.g. a browser still caching an old
+        # id from before a persona dataset change) hits Postgres' foreign
+        # key constraint on conversations.employee_id -- that's a caller
+        # data problem, not an agent bug, so it gets a clear, actionable
+        # reply instead of the raw 500 traceback it would otherwise crash
+        # the whole invocation with ("GrowSphereBuddy having a moment").
+        if type(exc).__name__ == "ForeignKeyViolation" and "employee_id" in str(exc):
+            log.warning(f"Unknown employee_id={employee_id!r}: {exc}")
+            return {
+                "reply": (
+                    "I don't recognize this employee id -- it isn't in the directory. "
+                    "This usually means the app is caching an old login; "
+                    "switching persona on the Settings page will fix it."
+                ),
+                "agent_id": routed_agent_id,
+                "error": "unknown_employee_id",
+            }
+        raise
 
     log.info(f"Buddy reply: {result.get('reply', '')[:200]!r}")
     result["agent_id"] = routed_agent_id
