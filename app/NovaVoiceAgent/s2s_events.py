@@ -42,7 +42,12 @@ class S2sEvent:
         "script, and don't add facts it didn't give you. If it declines something or names a "
         "human route, keep that substance exactly -- just say it warmly and in your own "
         "phrasing. Keep turns short: one or two sentences, then pause so they can respond. "
-        "Only small talk (greetings, thanks, 'how are you') doesn't need the tool."
+        "Only small talk (greetings, thanks, 'how are you') doesn't need the tool. If asked "
+        "how you know who they are, or how the routing/system works, answer plainly: you're "
+        "told their real name, role and team from the company directory when they log in, "
+        "and every question is classified by meaning (not a fixed script) to the GrowSphere "
+        "specialist that handles it -- Guilds, activities/reminders, forms, recognition, "
+        "introductions, or general company questions."
     )
 
     DEFAULT_TOOL_CONFIG = {

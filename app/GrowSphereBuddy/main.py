@@ -167,13 +167,10 @@ async def _ensure_module(agent_id: str):
         return mod
 
 
-def _route(agent_id: str | None, prompt: str) -> str:
-    agent_id = agent_id or "auto"
-    if agent_id in _MODULE_NAMES:
-        return agent_id
-    if agent_id != "auto":
-        return "buddy"
-
+def _route_by_keyword(prompt: str) -> str:
+    """Deterministic fallback for `_route`: used when the LLM classifier
+    call fails, times out, or returns something unusable -- so a Bedrock
+    hiccup degrades routing quality instead of breaking it outright."""
     text = prompt.lower()
     # Word-boundary matching (with an optional trailing "s" for plurals):
     # plain substring containment let "tea" (the activity keyword for a
@@ -185,6 +182,62 @@ def _route(agent_id: str | None, prompt: str) -> str:
     }
     best_id, best_score = max(scores.items(), key=lambda kv: kv[1])
     return best_id if best_score > 0 else "buddy"
+
+
+# Natural-language domain descriptions for the LLM classifier below --
+# deliberately not just the _AUTO_KEYWORDS lists, so a new phrasing that
+# never uses one of those literal words (e.g. "can you whatsapp me" with no
+# other keyword) still classifies correctly by meaning, not by string match.
+_ROUTE_DOMAINS = {
+    "guild": "Guilds/chapters: membership, captains, courses, lessons, challenges, cohorts, learning communities.",
+    "activity": (
+        "Events, activities, registering or attending a session/workshop/game room/tea meetup, "
+        "schedules, and sending reminders or notifications about any of that -- WhatsApp, email, "
+        "nudges. Anything that asks to notify, remind, or message the employee belongs here."
+    ),
+    "forms": "Forms, surveys, nominations, self-evaluations, feedback submissions.",
+    "support": "Company policy, employee handbook, how-to/where-to-find questions, general process or documentation questions.",
+    "connection": "Introductions, finding a mentor or collaborator, connecting with a colleague.",
+    "recognition": "Giving recognition, appreciation, kudos, thanks or a shout-out to a colleague.",
+    "buddy": "General conversation, questions about the employee's own profile/history, or anything that clearly isn't one of the above.",
+}
+
+_ROUTE_MODEL_ID = os.getenv("BUDDY_ROUTER_MODEL", "amazon.nova-micro-v1:0")
+_bedrock_runtime = boto3.client("bedrock-runtime")
+
+
+def _classify_with_llm(prompt: str) -> str | None:
+    domain_list = "\n".join(f"- {aid}: {desc}" for aid, desc in _ROUTE_DOMAINS.items())
+    system_text = (
+        "Classify the employee's message into exactly one of these GrowSphere agent "
+        f"domains, by meaning, not just keyword matching:\n{domain_list}\n\n"
+        "Reply with ONLY the domain id, nothing else -- no punctuation, no explanation."
+    )
+    response = _bedrock_runtime.converse(
+        modelId=_ROUTE_MODEL_ID,
+        system=[{"text": system_text}],
+        messages=[{"role": "user", "content": [{"text": prompt}]}],
+        inferenceConfig={"maxTokens": 10, "temperature": 0},
+    )
+    text = response["output"]["message"]["content"][0]["text"].strip().lower()
+    return text if text in _ROUTE_DOMAINS else None
+
+
+async def _route(agent_id: str | None, prompt: str) -> str:
+    agent_id = agent_id or "auto"
+    if agent_id in _MODULE_NAMES:
+        return agent_id
+    if agent_id != "auto":
+        return "buddy"
+
+    try:
+        async with asyncio.timeout(4):
+            classified = await asyncio.to_thread(_classify_with_llm, prompt)
+        if classified:
+            return classified
+    except Exception:
+        log.warning("LLM auto-router call failed; falling back to keyword routing")
+    return _route_by_keyword(prompt)
 
 
 async def _ask(agent_id: str, employee_id: str, prompt: str) -> dict:
@@ -273,7 +326,7 @@ async def invoke(payload, context):
     # step 1: the `agent` query param, default "auto"). Auto still has to
     # pick a real module itself -- see `_route`.
     requested_agent_id = payload.get("agent_id")
-    routed_agent_id = _route(requested_agent_id, prompt)
+    routed_agent_id = await _route(requested_agent_id, prompt)
     log.info(f"Buddy invoke: employee_id={employee_id!r} agent_id={requested_agent_id!r} -> {routed_agent_id!r}")
 
     result = await _ask(routed_agent_id, employee_id, prompt)
