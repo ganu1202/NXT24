@@ -1,0 +1,40 @@
+# dependencies and build output
+node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+.next
+out
+/build
+/coverage
+next-env.d.ts
+*.tsbuildinfo
+
+# secrets and local config
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.vercel
+
+# runtime data (reset with POST /api/dev/reset-db)
+data/
+
+# Figma exports, large and reproducible
+*.make
+
+# python environments and caches
+.venv/
+__pycache__/
+
+# misc and debug logs
+.DS_Store
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*

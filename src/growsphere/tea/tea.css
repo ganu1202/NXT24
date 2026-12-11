@@ -1,0 +1,940 @@
+/* Join for Tea: swipe interests → matches → shared calendar → connect. Light GrowSphere palette. */
+.tea-flow {
+  display: grid;
+  gap: 20px;
+  margin-top: 8px;
+}
+
+/* Step guide */
+.tea-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tea-steps button {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.tea-steps button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.tea-steps button.is-current {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+.tea-steps strong {
+  display: block;
+  font-size: 13px;
+}
+
+.tea-steps small {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.35;
+}
+
+.tea-step-number {
+  display: grid;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.tea-steps .is-current .tea-step-number {
+  background: var(--primary);
+  color: #fff;
+}
+
+.tea-steps .is-done .tea-step-number {
+  background: #e7f8f0;
+  color: #078358;
+}
+
+/* Panels */
+.tea-panel {
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 92% 8%, rgba(99, 91, 255, 0.07), transparent 40%),
+    var(--surface);
+}
+
+.tea-panel small,
+.tea-connect-card > small {
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.tea-panel h2 {
+  margin: 4px 0 6px;
+  color: var(--text);
+  font-family: "Plus Jakarta Sans", Inter, sans-serif;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.tea-panel p {
+  color: var(--text-2);
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+.tea-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.tea-muted {
+  color: var(--muted) !important;
+  font-size: 13px;
+}
+
+.tea-primary,
+.tea-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tea-primary {
+  border: 0;
+  background: var(--primary);
+  color: #fff;
+}
+
+.tea-primary:hover:not(:disabled) {
+  background: var(--primary-hover);
+}
+
+.tea-secondary {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.tea-primary:disabled,
+.tea-secondary:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.tea-link {
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Step 1: interests */
+.tea-interests {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 32px;
+}
+
+.tea-interests-deck {
+  display: grid;
+  gap: 18px;
+}
+
+.tea-interests-side h3 {
+  margin: 18px 0 8px;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.tea-interests-side .tea-primary {
+  margin-top: 16px;
+}
+
+.tea-interest-list {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tea-interest-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--primary-soft);
+  color: var(--text);
+  font-size: 13px;
+}
+
+.tea-interest-list li > svg {
+  flex: none;
+  color: var(--primary);
+}
+
+.tea-interest-list span {
+  flex: 1;
+}
+
+.tea-interest-list button {
+  display: grid;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-2);
+  cursor: pointer;
+}
+
+.tea-interest-list button:hover {
+  background: rgba(24, 34, 48, 0.06);
+}
+
+.tea-deck-empty {
+  display: grid;
+  min-height: 260px;
+  place-content: center;
+  gap: 4px;
+  border: 1px dashed var(--border);
+  border-radius: 20px;
+  text-align: center;
+}
+
+.tea-deck-empty p {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.tea-deck-empty small {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+/* Topic card face (inside the swipe deck) */
+.tea-topic-card {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  background: linear-gradient(180deg, #ebfaf3 0%, #ffffff 58%);
+}
+
+.tea-topic-art {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 22px 0;
+}
+
+.tea-topic-art span {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  place-items: center;
+  border-radius: 16px;
+  background: #ffffff;
+  color: #078358;
+  box-shadow: 0 6px 16px rgba(7, 131, 88, 0.16);
+}
+
+.tea-topic-art small {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--text-2);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.tea-topic-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 0 22px 22px;
+}
+
+.tea-topic-body h3 {
+  color: var(--text);
+  font-family: "Plus Jakarta Sans", Inter, sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.tea-topic-body p {
+  color: var(--text-2);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.tea-topic-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  color: var(--text-2);
+  font-size: 12px;
+}
+
+.tea-topic-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.tea-topic-body strong {
+  align-self: flex-start;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: #e7f8f0;
+  color: #078358;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Step 2: matches */
+.tea-topic-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.tea-topic-tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text-2);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tea-topic-tabs button.active {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.tea-match-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+.tea-match {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.tea-match:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px -14px rgba(24, 34, 48, 0.25);
+}
+
+.tea-match header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tea-match header strong {
+  display: block;
+  color: var(--text);
+  font-size: 15px;
+}
+
+.tea-match header small {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.tea-match-quote {
+  margin: 0;
+  font-style: italic;
+}
+
+.tea-match-why {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  color: var(--text-2);
+  font-size: 12.5px;
+  list-style: none;
+}
+
+.tea-match-why li {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+}
+
+.tea-match-why svg {
+  flex: none;
+  margin-top: 1px;
+  color: var(--primary);
+}
+
+.tea-match .tea-primary,
+.tea-match .tea-secondary {
+  margin-top: auto;
+}
+
+/* Step 3: shared calendar */
+.tea-schedule {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(260px, 1fr);
+  gap: 20px;
+}
+
+.tea-calendar {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.tea-day {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface-2);
+}
+
+.tea-day-head {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 4px;
+}
+
+.tea-day-head strong {
+  color: var(--text);
+  font-size: 13px;
+}
+
+.tea-day-head span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.tea-day button {
+  padding: 8px 4px;
+  border: 1px solid color-mix(in srgb, var(--primary) 25%, var(--border));
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--primary);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tea-day button:hover {
+  background: var(--primary-soft);
+}
+
+.tea-day button.active {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: #fff;
+}
+
+.tea-day-none {
+  padding: 8px 2px;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+.tea-invite {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+}
+
+.tea-invite h3 {
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.tea-invite label {
+  display: grid;
+  gap: 6px;
+  color: var(--text-2);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.tea-invite textarea {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.tea-invite-people {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tea-invite-cup {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff4e5;
+  color: #c2410c;
+}
+
+/* Step 4: connect */
+.tea-connect {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 20px;
+}
+
+.tea-connect-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tea-connect-card h2 {
+  margin: 0;
+}
+
+.tea-connect-topic {
+  margin: -6px 0 0;
+}
+
+.tea-connect-card dl {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--surface-2);
+}
+
+.tea-connect-card dl div {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.tea-connect-card dt {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+}
+
+.tea-connect-card dd {
+  margin: 0;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.tea-timeline {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tea-timeline li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-2);
+  font-size: 13px;
+}
+
+.tea-timeline li > span {
+  display: grid;
+  width: 20px;
+  height: 20px;
+  place-items: center;
+  border: 2px solid var(--border);
+  border-radius: 50%;
+  color: #fff;
+}
+
+.tea-timeline li.is-done {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.tea-timeline li.is-done > span {
+  border-color: #12a26b;
+  background: #12a26b;
+}
+
+.tea-connect-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tea-note {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--primary-soft);
+  color: var(--text-2);
+  font-size: 12.5px;
+}
+
+.tea-connect-card .tea-link {
+  align-self: flex-start;
+}
+
+.tea-chat {
+  display: flex;
+  min-height: 420px;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.tea-chat header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.tea-chat header strong {
+  display: block;
+  color: var(--text);
+  font-size: 14px;
+}
+
+.tea-chat header small {
+  color: #12a26b;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.tea-chat-messages {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 16px;
+  list-style: none;
+  overflow-y: auto;
+  background: var(--surface-2);
+}
+
+.tea-chat-messages li {
+  max-width: 82%;
+}
+
+.tea-chat-messages p {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 14px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.tea-chat-messages time {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 10.5px;
+}
+
+.tea-chat-messages .from-me {
+  align-self: flex-end;
+  text-align: right;
+}
+
+.tea-chat-messages .from-me p {
+  border-bottom-right-radius: 4px;
+  background: var(--primary);
+  color: #fff;
+  text-align: left;
+}
+
+.tea-chat-messages .from-them p {
+  border-bottom-left-radius: 4px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 1px 2px rgba(24, 34, 48, 0.08);
+}
+
+.tea-chat-typing {
+  color: var(--muted);
+  font-size: 12px;
+  font-style: italic;
+}
+
+.tea-starters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 12px 16px 0;
+}
+
+.tea-starters small {
+  flex-basis: 100%;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.tea-starters button {
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text-2);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.tea-starters button:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.tea-chat form {
+  display: flex;
+  gap: 8px;
+  padding: 12px 16px 16px;
+}
+
+.tea-chat input {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+}
+
+.tea-chat form button {
+  display: grid;
+  width: 40px;
+  place-items: center;
+  border: 0;
+  border-radius: 12px;
+  background: var(--primary);
+  color: #fff;
+  cursor: pointer;
+}
+
+.tea-chat form button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Your teas */
+.tea-upcoming {
+  padding: 20px 24px;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: var(--surface);
+}
+
+.tea-upcoming h3 {
+  margin-bottom: 10px;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.tea-upcoming ul {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tea-upcoming li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--surface-2);
+}
+
+.tea-upcoming li.is-current {
+  outline: 2px solid var(--primary-soft);
+}
+
+.tea-upcoming strong {
+  display: block;
+  color: var(--text);
+  font-size: 13px;
+}
+
+.tea-upcoming small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.tea-upcoming-when {
+  color: var(--text-2);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.tea-status {
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.tea-status.accepted {
+  background: #e7f8f0;
+  color: #078358;
+}
+
+.tea-status.invited {
+  background: #fff4e5;
+  color: #b45309;
+}
+
+.tea-upcoming li button {
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (max-width: 1100px) {
+  .tea-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tea-interests,
+  .tea-schedule,
+  .tea-connect {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .tea-calendar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tea-upcoming li {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .tea-upcoming-when,
+  .tea-status {
+    grid-column: 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tea-steps button,
+  .tea-match {
+    transition: none;
+  }
+
+  .tea-match:hover {
+    transform: none;
+  }
+}

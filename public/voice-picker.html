@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Nova voice picker</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  body { font-family: Inter, Arial, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; color: #182230; }
+  h1 { font-size: 1.3rem; }
+  p.hint { color: #667085; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.7rem 0; border-bottom: 1px solid #e5e7ef; }
+  .row span { font-size: 0.95rem; }
+  .row small { display: block; color: #98a2b3; }
+  button { background: #635bff; color: #fff; border: none; border-radius: 8px; padding: 0.5rem 1rem; cursor: pointer; font-weight: 600; }
+  button:hover { background: #5145e5; }
+  textarea { width: 100%; box-sizing: border-box; margin: 1rem 0; padding: 0.6rem; border: 1px solid #e5e7ef; border-radius: 8px; font: inherit; }
+  .current { font-weight: 700; color: #635bff; }
+</style>
+</head>
+<body>
+  <h1>Nova voice picker</h1>
+  <p class="hint">
+    Lists every voice your browser has installed, so you can hear each one and pick a favorite.
+    This is entirely local to your browser — nothing here is sent anywhere. The sample line below
+    is editable; click "Play" next to any voice to hear it say that line. Once you've decided, tell
+    me the voice name shown (e.g. "Microsoft Jenny Online (Natural) - English (United States)") and
+    I'll set it as Nova's preferred voice.
+  </p>
+  <textarea id="sample" rows="2">Hi, I'm Nova. I'm here to help you discover, connect and grow.</textarea>
+  <div id="list"></div>
+
+  <script>
+    const list = document.getElementById("list");
+    const sample = document.getElementById("sample");
+
+    function render() {
+      const voices = window.speechSynthesis
+        .getVoices()
+        .filter((v) => v.lang.toLowerCase().startsWith("en"))
+        .sort((a, b) => a.name.localeCompare(b.name));
+
+      list.innerHTML = "";
+      if (voices.length === 0) {
+        list.innerHTML = "<p>No English voices found yet — if this is empty, wait a second and reload, or check your OS/browser has a text-to-speech voice pack installed.</p>";
+        return;
+      }
+      for (const voice of voices) {
+        const row = document.createElement("div");
+        row.className = "row";
+        const label = document.createElement("span");
+        label.innerHTML = `${voice.name}<small>${voice.lang}${voice.default ? " · browser default" : ""}</small>`;
+        const button = document.createElement("button");
+        button.textContent = "Play";
+        button.onclick = () => {
+          window.speechSynthesis.cancel();
+          const utterance = new SpeechSynthesisUtterance(sample.value || "Hello, this is a voice sample.");
+          utterance.voice = voice;
+          utterance.lang = voice.lang;
+          window.speechSynthesis.speak(utterance);
+        };
+        row.appendChild(label);
+        row.appendChild(button);
+        list.appendChild(row);
+      }
+    }
+
+    render();
+    // Chrome/Edge populate the voice list asynchronously after first load.
+    window.speechSynthesis.onvoiceschanged = render;
+  </script>
+</body>
+</html>

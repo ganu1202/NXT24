@@ -1,0 +1,306 @@
+/* Swipeable Guild cards: Discover (21st Card Stack) and My Guilds (React Bits Stack). Light palette only. */
+.guild-swipe-section,
+.guild-stack-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: 32px;
+  margin: 8px 0 28px;
+  padding: 28px 32px;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background:
+    radial-gradient(
+      circle at 85% 20%,
+      rgba(99, 91, 255, 0.08),
+      transparent 45%
+    ),
+    radial-gradient(
+      circle at 15% 90%,
+      rgba(14, 165, 233, 0.07),
+      transparent 40%
+    ),
+    var(--surface);
+}
+
+.guild-swipe-copy small,
+.guild-stack-copy small {
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.guild-swipe-copy h2,
+.guild-stack-copy h2 {
+  margin: 6px 0 8px;
+  color: var(--text);
+  font-family: "Plus Jakarta Sans", Inter, sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.guild-swipe-copy p,
+.guild-stack-copy p {
+  max-width: 380px;
+  color: var(--text-2);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.guild-stack-copy button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.guild-stack-copy button:hover {
+  background: var(--primary-hover);
+}
+
+/* Discover card face */
+.swipe-guild-card {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  background: linear-gradient(180deg, var(--guild-soft) 0%, #ffffff 58%);
+}
+
+.swipe-guild-art {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 22px 0;
+}
+
+.swipe-guild-art span,
+.stack-guild-icon {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  place-items: center;
+  border-radius: 16px;
+  background: #ffffff;
+  color: var(--guild-accent);
+  box-shadow: 0 6px 16px
+    color-mix(in srgb, var(--guild-accent) 18%, transparent);
+}
+
+.swipe-guild-art small {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--text-2);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.swipe-guild-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 0 22px 22px;
+}
+
+.swipe-guild-body h3 {
+  color: var(--text);
+  font-family: "Plus Jakarta Sans", Inter, sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.swipe-guild-body p {
+  color: var(--text-2);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.swipe-guild-meta {
+  display: flex;
+  gap: 14px;
+  color: var(--text-2);
+  font-size: 12px;
+}
+
+.swipe-guild-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.swipe-guild-highlight {
+  align-self: flex-start;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: var(--guild-soft);
+  color: var(--guild-accent);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.swipe-empty-title {
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.swipe-empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.swipe-empty-actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.swipe-empty-actions button.primary {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: #fff;
+}
+
+/* My Guilds deck */
+.guild-stack-stage {
+  width: min(100%, 280px);
+  height: 330px;
+  justify-self: center;
+}
+
+.stack-guild-card {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  gap: 6px;
+  padding: 22px;
+  border: 1px solid color-mix(in srgb, var(--guild-accent) 16%, var(--border));
+  border-radius: 22px;
+  background: linear-gradient(160deg, var(--guild-soft) 0%, #ffffff 70%);
+  box-shadow: 0 14px 30px -12px rgba(24, 34, 48, 0.18);
+}
+
+.stack-guild-card small {
+  margin-top: auto;
+  color: var(--guild-accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.stack-guild-card h3 {
+  color: var(--text);
+  font-family: "Plus Jakarta Sans", Inter, sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.stack-guild-card p {
+  color: var(--text-2);
+  font-size: 13px;
+}
+
+.stack-guild-progress {
+  display: grid;
+  gap: 6px;
+  margin-top: 10px;
+  color: var(--text-2);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.stack-guild-progress div {
+  display: flex;
+  justify-content: space-between;
+}
+
+.stack-guild-progress i {
+  display: block;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(24, 34, 48, 0.07);
+}
+
+.stack-guild-progress b {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--guild-accent);
+}
+
+@media (max-width: 860px) {
+  .guild-swipe-section,
+  .guild-stack-section {
+    grid-template-columns: 1fr;
+    padding: 22px;
+  }
+}
+
+/* Home: the deck sits under the "My Guilds" header, so it is a little tighter. */
+.guild-stack-section.is-home {
+  margin: 0;
+  padding: 24px 28px;
+}
+
+.guild-stack-section.is-home .guild-stack-copy h2 {
+  font-size: 22px;
+}
+
+.guild-stack-hint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.home-guilds-empty {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 24px;
+  border: 1px dashed var(--border);
+  border-radius: 18px;
+  color: var(--text-2);
+  font-size: 14px;
+}
+
+.home-guilds-empty button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}

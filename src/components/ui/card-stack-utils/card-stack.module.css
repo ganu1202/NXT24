@@ -1,0 +1,279 @@
+/* Card Stack styles (21st.dev @kuratlielia), with its design tokens mapped to GrowSphere's light palette. */
+.root {
+  --cs-surface: var(--surface, #ffffff);
+  --cs-surface-muted: var(--surface-2, #f2f4f8);
+  --cs-foreground: var(--text, #182230);
+  --cs-secondary: var(--text-2, #667085);
+  --cs-border: var(--border, #e5e7ef);
+  --cs-accent: var(--primary, #635bff);
+  --cs-accent-hover: var(--primary-hover, #5145e5);
+  --cs-success: var(--green, #10b981);
+  --cs-shadow:
+    0 20px 48px rgba(24, 34, 48, 0.1), 0 3px 10px rgba(24, 34, 48, 0.05);
+  --cs-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --card-height: 19rem;
+  --stack-peek: 24px;
+  display: grid;
+  width: 100%;
+  justify-items: center;
+  gap: 1.25rem;
+}
+
+.stage {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 20rem);
+  height: calc(var(--card-height) + var(--stack-peek));
+  outline: none;
+}
+
+.slot {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--card-height);
+  pointer-events: none;
+  transform-origin: 50% 100%;
+}
+
+.card {
+  position: absolute;
+  inset: 0;
+  border-radius: 22px;
+  pointer-events: auto;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.card[data-top] {
+  cursor: grab;
+}
+
+.card[data-dragging] {
+  cursor: grabbing;
+}
+
+.card:not([data-top]) {
+  pointer-events: none;
+}
+
+.card::before {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: var(--cs-shadow);
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.16s var(--cs-ease);
+}
+
+.card[data-dragging]::before,
+.card[data-flying]::before {
+  opacity: 1;
+}
+
+.face {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--cs-border);
+  border-radius: inherit;
+  background: var(--cs-surface);
+  color: var(--cs-foreground);
+  box-shadow: 0 1px 2px rgba(24, 34, 48, 0.04);
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+  background: rgba(24, 34, 48, 0.035);
+  pointer-events: none;
+}
+
+.stamp {
+  position: absolute;
+  top: 1rem;
+  display: inline-flex;
+  height: 2rem;
+  align-items: center;
+  gap: 6px;
+  padding: 0 0.75rem 0 10px;
+  border: 1px solid var(--cs-border);
+  border-radius: 9999px;
+  background: var(--cs-surface);
+  color: var(--cs-foreground);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.stamp[data-side="right"] {
+  left: 1rem;
+  border-color: color-mix(in srgb, var(--cs-success) 32%, var(--cs-border));
+  background: color-mix(in srgb, var(--cs-success) 9%, var(--cs-surface));
+}
+
+.stamp[data-side="right"] svg {
+  color: var(--cs-success);
+}
+
+.stamp[data-side="left"] {
+  right: 1rem;
+}
+
+.stamp[data-side="left"] svg {
+  color: var(--cs-secondary);
+}
+
+.card:not([data-top]):not([data-flying]) .stamp {
+  visibility: hidden;
+}
+
+.stage:focus-visible .card[data-top],
+.stage:focus-visible .empty {
+  outline: 2px solid var(--cs-accent);
+  outline-offset: 3px;
+}
+
+.empty {
+  position: absolute;
+  inset: 0 0 auto;
+  display: grid;
+  height: var(--card-height);
+  place-content: center;
+  justify-items: center;
+  gap: 0.75rem;
+  padding: 1.5rem;
+  border: 1px dashed var(--cs-border);
+  border-radius: 22px;
+  background: var(--cs-surface);
+  text-align: center;
+}
+
+.emptyTitle {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.control {
+  display: inline-flex;
+  min-height: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0 1rem;
+  border: 1px solid var(--cs-border);
+  border-radius: 12px;
+  background: var(--cs-surface);
+  color: var(--cs-foreground);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 0.16s var(--cs-ease),
+    border-color 0.16s var(--cs-ease),
+    color 0.16s var(--cs-ease),
+    opacity 0.16s var(--cs-ease);
+}
+
+.control svg {
+  flex: none;
+}
+
+.control[data-tone="primary"] {
+  border-color: var(--cs-accent);
+  background: var(--cs-accent);
+  color: #ffffff;
+}
+
+.control[data-tone="quiet"] {
+  border-color: transparent;
+  background: transparent;
+  color: var(--cs-secondary);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .control:not([aria-disabled]):hover {
+    background: var(--cs-surface-muted);
+  }
+
+  .control[data-tone="primary"]:not([aria-disabled]):hover {
+    border-color: var(--cs-accent-hover);
+    background: var(--cs-accent-hover);
+  }
+
+  .control[data-tone="quiet"]:not([aria-disabled]):hover {
+    color: var(--cs-foreground);
+  }
+}
+
+.control[aria-disabled] {
+  cursor: default;
+  opacity: 0.42;
+}
+
+.control:focus-visible {
+  outline: 2px solid var(--cs-accent);
+  outline-offset: 2px;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 26rem) {
+  .root {
+    --card-height: 17.5rem;
+    gap: 1rem;
+  }
+
+  .controls {
+    flex-wrap: nowrap;
+  }
+
+  .control {
+    padding-inline: 0.75rem;
+  }
+}
+
+@media (max-width: 22.5rem) {
+  .control[data-tone="quiet"] {
+    width: 2.5rem;
+    padding: 0;
+  }
+
+  .control[data-tone="quiet"] .controlLabel {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card::before,
+  .control {
+    transition: none;
+  }
+}
