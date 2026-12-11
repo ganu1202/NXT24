@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { actions } from "./actions";
 import { Icon, navigate } from "./App";
@@ -51,23 +53,32 @@ const NOVA_EVENT = "growsphere-open-nova";
 const storageKey = (employeeId: string) => `growsphere-nova-${employeeId}`;
 
 export function openNova(prompt?: string, context?: NovaContext) {
-  window.dispatchEvent(new CustomEvent(NOVA_EVENT, { detail: { prompt, context } }));
+  window.dispatchEvent(
+    new CustomEvent(NOVA_EVENT, { detail: { prompt, context } }),
+  );
 }
 
 function contextForPath(path: string): NovaContext | null {
   const guildId = path.match(/\/guilds\/([^/]+)/)?.[1];
   const guild = directoryGuilds.find((item) => item.id === guildId);
   if (path.includes("/lesson/"))
-    return { type: "lesson", id: path.split("/lesson/")[1], label: "Why agents use tools" };
+    return {
+      type: "lesson",
+      id: path.split("/lesson/")[1],
+      label: "Why agents use tools",
+    };
   if (path.includes("/learning/")) {
     const courseId = path.match(/\/learning\/([^/?]+)/)?.[1];
     const course = courses.find((item) => item.id === courseId);
     if (course) return { type: "course", id: course.id, label: course.title };
   }
-  if (guild) return { type: "guild", id: guild.id, label: `${guild.name} Guild` };
+  if (guild)
+    return { type: "guild", id: guild.id, label: `${guild.name} Guild` };
   if (path.startsWith("/events")) return { type: "events", label: "Events" };
-  if (path.startsWith("/profile")) return { type: "profile", label: "Your profile" };
-  if (path.startsWith("/achievements")) return { type: "achievements", label: "Achievements" };
+  if (path.startsWith("/profile"))
+    return { type: "profile", label: "Your profile" };
+  if (path.startsWith("/achievements"))
+    return { type: "achievements", label: "Achievements" };
   return null;
 }
 
@@ -109,9 +120,17 @@ export function NovaAvatar({
   );
 }
 
-function Waveform({ active, output = false }: { active: boolean; output?: boolean }) {
+function Waveform({
+  active,
+  output = false,
+}: {
+  active: boolean;
+  output?: boolean;
+}) {
   return (
-    <span className={`nova-waveform ${active ? "active" : ""} ${output ? "output" : ""}`}>
+    <span
+      className={`nova-waveform ${active ? "active" : ""} ${output ? "output" : ""}`}
+    >
       {[0, 1, 2, 3, 4, 5, 6].map((bar) => (
         <i key={bar} style={{ "--wave-index": bar } as React.CSSProperties} />
       ))}
@@ -143,7 +162,13 @@ function IconButton({
   );
 }
 
-function ResultCard({ card, onPrompt }: { card: NovaCard; onPrompt: (value: string) => void }) {
+function ResultCard({
+  card,
+  onPrompt,
+}: {
+  card: NovaCard;
+  onPrompt: (value: string) => void;
+}) {
   const state = usePrototypeState();
   if (card.type === "guild") {
     const guild = directoryGuilds.find((item) => item.id === card.id)!;
@@ -159,8 +184,14 @@ function ResultCard({ card, onPrompt }: { card: NovaCard; onPrompt: (value: stri
           <p>{guild.description}</p>
           <em>Matches your interest in AI and flexible learning.</em>
           <footer>
-            <button onClick={() => navigate(`/guilds/${guild.id}/overview`)}>Explore</button>
-            {!joined && <button onClick={() => onPrompt("Join the AI Guild")}>Join</button>}
+            <button onClick={() => navigate(`/guilds/${guild.id}/overview`)}>
+              Explore
+            </button>
+            {!joined && (
+              <button onClick={() => onPrompt("Join the AI Guild")}>
+                Join
+              </button>
+            )}
             {joined && <span>Member</span>}
           </footer>
         </div>
@@ -169,7 +200,9 @@ function ResultCard({ card, onPrompt }: { card: NovaCard; onPrompt: (value: stri
   }
   if (card.type === "course") {
     const course = courses.find((item) => item.id === card.id)!;
-    const enrolled = state.enrolments.some((item) => item.courseId === course.id);
+    const enrolled = state.enrolments.some(
+      (item) => item.courseId === course.id,
+    );
     return (
       <article className="nova-result-card">
         <span className="nova-card-icon course">
@@ -182,10 +215,18 @@ function ResultCard({ card, onPrompt }: { card: NovaCard; onPrompt: (value: stri
             {course.lessons} lessons · {course.duration} · Self-paced
           </p>
           <footer>
-            <button onClick={() => navigate(`/guilds/${card.guildId}/learning/${course.id}`)}>
+            <button
+              onClick={() =>
+                navigate(`/guilds/${card.guildId}/learning/${course.id}`)
+              }
+            >
               View course
             </button>
-            {!enrolled && <button onClick={() => onPrompt("Enrol me in the course")}>Enrol</button>}
+            {!enrolled && (
+              <button onClick={() => onPrompt("Enrol me in the course")}>
+                Enrol
+              </button>
+            )}
             {enrolled && <span>Enrolled</span>}
           </footer>
         </div>
@@ -211,7 +252,11 @@ function ResultCard({ card, onPrompt }: { card: NovaCard; onPrompt: (value: stri
           <footer>
             <button onClick={() => navigate("/events")}>Details</button>
             {!registered && (
-              <button onClick={() => onPrompt(`Register me for ${event.title}`)}>Register</button>
+              <button
+                onClick={() => onPrompt(`Register me for ${event.title}`)}
+              >
+                Register
+              </button>
             )}
             {registered && <span>Registered</span>}
           </footer>
@@ -227,10 +272,14 @@ function ResultCard({ card, onPrompt }: { card: NovaCard; onPrompt: (value: stri
           <small>OPTED IN TO MATCHING</small>
           <strong>Priya Sharma</strong>
           <p>AI Engineer · Agentic AI, MCP · Virtual mentor</p>
-          <em>Shares your interest in practical AI and works outside your team.</em>
+          <em>
+            Shares your interest in practical AI and works outside your team.
+          </em>
           <footer>
             <button onClick={() => navigate("/profile")}>View profile</button>
-            <button onClick={() => onPrompt("Introduce me to Priya")}>Request introduction</button>
+            <button onClick={() => onPrompt("Introduce me to Priya")}>
+              Request introduction
+            </button>
           </footer>
         </div>
       </article>
@@ -247,7 +296,9 @@ function ResultCard({ card, onPrompt }: { card: NovaCard; onPrompt: (value: stri
           <strong>Annual Employee Interests & Engagement Survey</strong>
           <p>3 questions · About 3 minutes · Mock submission</p>
           <footer>
-            <button onClick={() => onPrompt("Start my pending form")}>Complete with Nova</button>
+            <button onClick={() => onPrompt("Start my pending form")}>
+              Complete with Nova
+            </button>
           </footer>
         </div>
       </article>
@@ -262,8 +313,8 @@ function ResultCard({ card, onPrompt }: { card: NovaCard; onPrompt: (value: stri
         <small>SYNTHETIC KNOWLEDGE BASE</small>
         <strong>Proposing a new Guild</strong>
         <p>
-          Open Discover and choose “Propose a Guild.” This prototype does not verify any
-          minimum-participant policy.
+          Open Discover and choose “Propose a Guild.” This prototype does not
+          verify any minimum-participant policy.
         </p>
         <footer>
           <button onClick={() => navigate("/discover")}>Open Discover</button>
@@ -303,13 +354,20 @@ function ApprovalCard({
 
 function routeRequest(prompt: string): Omit<NovaMessage, "id" | "role"> {
   const value = prompt.toLowerCase();
-  if (value.includes("new") || value.includes("started") || value.includes("onboard")) {
+  if (
+    value.includes("new") ||
+    value.includes("started") ||
+    value.includes("onboard")
+  ) {
     return {
       text: "Welcome to DGS. Here’s a simple way to start: explore a community, begin a flexible learning series, meet an opted-in colleague and try a virtual event.",
       cards: [
         { type: "guild", id: "guild-ai-generative-ai" },
         { type: "person", id: "emp-priya-sharma" },
-        { type: "event", id: eventsCatalog.find((item) => item.mode === "Virtual")!.id },
+        {
+          type: "event",
+          id: eventsCatalog.find((item) => item.mode === "Virtual")!.id,
+        },
       ],
       suggestions: [
         "Join the AI Guild",
@@ -329,7 +387,12 @@ function routeRequest(prompt: string): Omit<NovaMessage, "id" | "role"> {
     if (value.includes("start") || value.includes("complete")) {
       return {
         text: "Let’s do it together. Which professional skills would you most like to develop this year?",
-        suggestions: ["Generative AI", "Cloud Engineering", "Leadership", "Save for later"],
+        suggestions: [
+          "Generative AI",
+          "Cloud Engineering",
+          "Leadership",
+          "Save for later",
+        ],
         pending: {
           type: "form",
           targetId: "annual-engagement-survey",
@@ -346,7 +409,11 @@ function routeRequest(prompt: string): Omit<NovaMessage, "id" | "role"> {
       suggestions: ["Start my pending form", "Not right now"],
     };
   }
-  if (value.includes("thank") || value.includes("appreciat") || value.includes("recogn")) {
+  if (
+    value.includes("thank") ||
+    value.includes("appreciat") ||
+    value.includes("recogn")
+  ) {
     return {
       text: "Of course. I’ve drafted a short appreciation for Priya. Please review it before it’s published.",
       pending: {
@@ -393,7 +460,9 @@ function routeRequest(prompt: string): Omit<NovaMessage, "id" | "role"> {
     const remote = eventsCatalog
       .filter((item) => ["Virtual", "Hybrid"].includes(item.mode))
       .slice(0, 2);
-    const selected = remote.find((item) => value.includes(item.title.toLowerCase()));
+    const selected = remote.find((item) =>
+      value.includes(item.title.toLowerCase()),
+    );
     if (value.includes("register") && selected) {
       return {
         text: "I can register you locally. Attendance will remain unrecorded until it is independently verified.",
@@ -436,7 +505,8 @@ function routeRequest(prompt: string): Omit<NovaMessage, "id" | "role"> {
         type: "join",
         targetId: "guild-ai-generative-ai",
         title: "Join AI & Generative AI Guild?",
-        detail: "Your membership will be added to My Guilds and the Guild workspace.",
+        detail:
+          "Your membership will be added to My Guilds and the Guild workspace.",
       },
     };
   }
@@ -448,23 +518,46 @@ function routeRequest(prompt: string): Omit<NovaMessage, "id" | "role"> {
           type: "enrol",
           targetId: "course-agentic-ai",
           title: "Enrol in Agentic AI Engineering?",
-          detail: "Self-paced · 10 lessons · Progress will sync with your Guild workspace.",
+          detail:
+            "Self-paced · 10 lessons · Progress will sync with your Guild workspace.",
         },
       };
     return {
       text: "Agentic AI Engineering is a strong next step. It starts with foundations and moves into tools, MCP, RAG and a practical POC.",
-      cards: [{ type: "course", id: "course-agentic-ai", guildId: "guild-ai-generative-ai" }],
-      suggestions: ["Enrol me in the course", "Tell me more", "Show another option"],
+      cards: [
+        {
+          type: "course",
+          id: "course-agentic-ai",
+          guildId: "guild-ai-generative-ai",
+        },
+      ],
+      suggestions: [
+        "Enrol me in the course",
+        "Tell me more",
+        "Show another option",
+      ],
     };
   }
-  if (value.includes("guild") || value.includes("learn") || value.includes("ai")) {
+  if (
+    value.includes("guild") ||
+    value.includes("learn") ||
+    value.includes("ai")
+  ) {
     return {
       text: "I think the AI & Generative AI Guild would be a great fit. It has a beginner-friendly learning series you can complete at your own pace.",
       cards: [
         { type: "guild", id: "guild-ai-generative-ai" },
-        { type: "course", id: "course-agentic-ai", guildId: "guild-ai-generative-ai" },
+        {
+          type: "course",
+          id: "course-agentic-ai",
+          guildId: "guild-ai-generative-ai",
+        },
       ],
-      suggestions: ["Join the AI Guild", "Enrol me in the course", "Find a virtual meetup"],
+      suggestions: [
+        "Join the AI Guild",
+        "Enrol me in the course",
+        "Find a virtual meetup",
+      ],
     };
   }
   return {
@@ -508,18 +601,46 @@ function execute(action: PendingAction) {
   );
 }
 
+type SpeechResultEvent = {
+  resultIndex: number;
+  results: ArrayLike<ArrayLike<{ transcript: string }> & { isFinal: boolean }>;
+};
+
+type SpeechRecognizer = {
+  continuous: boolean;
+  interimResults: boolean;
+  lang: string;
+  onstart: (() => void) | null;
+  onresult: ((event: SpeechResultEvent) => void) | null;
+  onerror: (() => void) | null;
+  onend: (() => void) | null;
+  start: () => void;
+  stop: () => void;
+};
+
+type SpeechWindow = {
+  SpeechRecognition?: new () => SpeechRecognizer;
+  webkitSpeechRecognition?: new () => SpeechRecognizer;
+};
+
 export function NovaCompanion({ path }: { path: string }) {
   const prototype = usePrototypeState();
   const employeeId = prototype.activePersonaId;
   const personaName =
-    employeeId === "emp-priya-sharma" ? "Priya" : employeeId === "emp-maya-patel" ? "Maya" : "Alex";
+    employeeId === "emp-priya-sharma"
+      ? "Priya"
+      : employeeId === "emp-maya-patel"
+        ? "Maya"
+        : "Alex";
   const [mode, setMode] = useState<NovaMode>("closed");
   const [voice, setVoice] = useState<VoiceState>("idle");
   const [captions, setCaptions] = useState(true);
   const [speaker, setSpeaker] = useState(true);
   const [transcript, setTranscript] = useState("");
   const [draft, setDraft] = useState("");
-  const [context, setContext] = useState<NovaContext | null>(() => contextForPath(path));
+  const [context, setContext] = useState<NovaContext | null>(() =>
+    contextForPath(path),
+  );
   const [historyOpen, setHistoryOpen] = useState(false);
   const [tooltip, setTooltip] = useState(
     () => localStorage.getItem("nova-tooltip-dismissed") !== "1",
@@ -540,7 +661,10 @@ export function NovaCompanion({ path }: { path: string }) {
 
   useEffect(() => {
     if (historyOwner === employeeId && conversations.length)
-      localStorage.setItem(storageKey(employeeId), JSON.stringify(conversations));
+      localStorage.setItem(
+        storageKey(employeeId),
+        JSON.stringify(conversations),
+      );
   }, [conversations, employeeId, historyOwner]);
 
   useEffect(() => {
@@ -550,7 +674,9 @@ export function NovaCompanion({ path }: { path: string }) {
 
   useEffect(() => {
     const open = (event: Event) => {
-      const detail = (event as CustomEvent<{ prompt?: string; context?: NovaContext }>).detail;
+      const detail = (
+        event as CustomEvent<{ prompt?: string; context?: NovaContext }>
+      ).detail;
       setMode("compact");
       setHistoryOpen(false);
       if (detail?.context) setContext(detail.context);
@@ -565,7 +691,9 @@ export function NovaCompanion({ path }: { path: string }) {
   useEffect(() => {
     if (!path.startsWith("/copilot")) return;
     const params = new URLSearchParams(path.split("?")[1] || "");
-    const prompt = params.get("prompt") || sessionStorage.getItem("growsphere-copilot-prompt");
+    const prompt =
+      params.get("prompt") ||
+      sessionStorage.getItem("growsphere-copilot-prompt");
     const label = params.get("context");
     if (label) setContext({ type: "linked", label });
     setMode("expanded");
@@ -577,10 +705,15 @@ export function NovaCompanion({ path }: { path: string }) {
 
   const current = conversations.find((item) => item.id === currentId);
   const messages = current?.messages || [];
-  const updateConversation = (updater: (conversation: Conversation) => Conversation) => {
+  const updateConversation = (
+    updater: (conversation: Conversation) => Conversation,
+  ) => {
     setConversations((items) => {
       const existing = items.find((item) => item.id === currentId);
-      if (existing) return items.map((item) => (item.id === currentId ? updater(item) : item));
+      if (existing)
+        return items.map((item) =>
+          item.id === currentId ? updater(item) : item,
+        );
       const blank: Conversation = {
         id: `nova-${Date.now()}`,
         title: "New conversation",
@@ -599,13 +732,17 @@ export function NovaCompanion({ path }: { path: string }) {
       ...conversation,
       title:
         conversation.messages.length === 0
-          ? nextMessages.find((item) => item.role === "employee")?.text.slice(0, 46) ||
-            conversation.title
+          ? nextMessages
+              .find((item) => item.role === "employee")
+              ?.text.slice(0, 46) || conversation.title
           : conversation.title,
       updatedAt: new Date().toISOString(),
       messages: [...conversation.messages, ...nextMessages],
     }));
-    window.setTimeout(() => timelineRef.current?.scrollTo({ top: 99999, behavior: "smooth" }), 50);
+    window.setTimeout(
+      () => timelineRef.current?.scrollTo({ top: 99999, behavior: "smooth" }),
+      50,
+    );
   };
 
   const speak = (text: string) => {
@@ -679,13 +816,8 @@ export function NovaCompanion({ path }: { path: string }) {
 
   const startVoice = () => {
     const SpeechRecognition =
-      (
-        window as unknown as {
-          SpeechRecognition?: new () => any;
-          webkitSpeechRecognition?: new () => any;
-        }
-      ).SpeechRecognition ||
-      (window as unknown as { webkitSpeechRecognition?: new () => any }).webkitSpeechRecognition;
+      (window as unknown as SpeechWindow).SpeechRecognition ||
+      (window as unknown as SpeechWindow).webkitSpeechRecognition;
     setMode("voice");
     setVoice("connecting");
     track("NOVA_VOICE_SESSION_STARTED");
@@ -698,7 +830,7 @@ export function NovaCompanion({ path }: { path: string }) {
     recognition.interimResults = true;
     recognition.lang = "en-GB";
     recognition.onstart = () => setVoice("listening");
-    recognition.onresult = (event: any) => {
+    recognition.onresult = (event: SpeechResultEvent) => {
       let words = "";
       for (let index = event.resultIndex; index < event.results.length; index++)
         words += event.results[index][0].transcript;
@@ -709,7 +841,8 @@ export function NovaCompanion({ path }: { path: string }) {
       }
     };
     recognition.onerror = () => setVoice("unavailable");
-    recognition.onend = () => setVoice((value) => (value === "listening" ? "idle" : value));
+    recognition.onend = () =>
+      setVoice((value) => (value === "listening" ? "idle" : value));
     recognitionRef.current = recognition;
     recognition.start();
   };
@@ -738,9 +871,17 @@ export function NovaCompanion({ path }: { path: string }) {
 
   const suggestions = useMemo(() => {
     if (context?.type === "guild")
-      return ["What should I learn next?", "Find a mentor", "Help me contribute"];
+      return [
+        "What should I learn next?",
+        "Find a mentor",
+        "Help me contribute",
+      ];
     if (context?.type === "lesson")
-      return ["Explain this concept", "Give me an example", "What should I learn next?"];
+      return [
+        "Explain this concept",
+        "Give me an example",
+        "What should I learn next?",
+      ];
     return [
       "Find something interesting to learn",
       "Help me meet new people",
@@ -807,9 +948,15 @@ export function NovaCompanion({ path }: { path: string }) {
           <IconButton
             label={mode === "expanded" ? "Return to compact" : "Expand Nova"}
             icon={mode === "expanded" ? "minimize" : "expand"}
-            onClick={() => setMode(mode === "expanded" ? "compact" : "expanded")}
+            onClick={() =>
+              setMode(mode === "expanded" ? "compact" : "expanded")
+            }
           />
-          <IconButton label="Minimise Nova" icon="minus" onClick={() => setMode("minimized")} />
+          <IconButton
+            label="Minimise Nova"
+            icon="minus"
+            onClick={() => setMode("minimized")}
+          />
           <IconButton label="Close Nova" icon="close" onClick={close} />
         </div>
       </header>
@@ -852,7 +999,9 @@ export function NovaCompanion({ path }: { path: string }) {
               </button>
             ))
           ) : (
-            <div className="nova-history-empty">Your Nova conversations will appear here.</div>
+            <div className="nova-history-empty">
+              Your Nova conversations will appear here.
+            </div>
           )}
         </div>
       ) : mode === "voice" ? (
@@ -887,16 +1036,21 @@ export function NovaCompanion({ path }: { path: string }) {
               <p>
                 {voice === "unavailable"
                   ? "Your browser could not start speech recognition. You can continue through text."
-                  : transcript || "Talk to me naturally. Your transcript will appear here."}
+                  : transcript ||
+                    "Talk to me naturally. Your transcript will appear here."}
               </p>
             )}
             {voice === "unavailable" && (
-              <button onClick={() => setMode("compact")}>Continue with text</button>
+              <button onClick={() => setMode("compact")}>
+                Continue with text
+              </button>
             )}
           </div>
           <div className="nova-voice-controls">
             <IconButton
-              label={voice === "muted" ? "Unmute microphone" : "Mute microphone"}
+              label={
+                voice === "muted" ? "Unmute microphone" : "Mute microphone"
+              }
               icon={voice === "muted" ? "micOff" : "mic"}
               active={voice === "muted"}
               onClick={() => {
@@ -907,10 +1061,18 @@ export function NovaCompanion({ path }: { path: string }) {
                 }
               }}
             />
-            <button className="nova-end-voice" onClick={endVoice} aria-label="End voice session">
+            <button
+              className="nova-end-voice"
+              onClick={endVoice}
+              aria-label="End voice session"
+            >
               <Icon name="close" size={20} />
             </button>
-            <IconButton label="Switch to text" icon="keyboard" onClick={endVoice} />
+            <IconButton
+              label="Switch to text"
+              icon="keyboard"
+              onClick={endVoice}
+            />
             <IconButton
               label={speaker ? "Mute Nova voice" : "Enable Nova voice"}
               icon={speaker ? "volume" : "volumeOff"}
@@ -931,7 +1093,10 @@ export function NovaCompanion({ path }: { path: string }) {
             <div className="nova-context-chip">
               <Icon name="compass" size={13} />
               <span>Viewing: {context.label}</span>
-              <button onClick={() => setContext(null)} aria-label="Remove page context">
+              <button
+                onClick={() => setContext(null)}
+                aria-label="Remove page context"
+              >
                 <Icon name="close" size={12} />
               </button>
             </div>
@@ -943,7 +1108,9 @@ export function NovaCompanion({ path }: { path: string }) {
                 <small>YOUR GROWSPHERE COMPANION</small>
                 <h2>Hey {personaName}!</h2>
                 <h3>What would you like to explore today?</h3>
-                <p>You can talk to me naturally, or type whenever you prefer.</p>
+                <p>
+                  You can talk to me naturally, or type whenever you prefer.
+                </p>
                 <button className="nova-talk-button" onClick={startVoice}>
                   <span>
                     <Icon name="mic" size={25} />
@@ -962,8 +1129,13 @@ export function NovaCompanion({ path }: { path: string }) {
               </div>
             ) : (
               messages.map((message) => (
-                <div className={`nova-message nova-message--${message.role}`} key={message.id}>
-                  {message.role === "nova" && <NovaAvatar size="inline" state={voice} />}
+                <div
+                  className={`nova-message nova-message--${message.role}`}
+                  key={message.id}
+                >
+                  {message.role === "nova" && (
+                    <NovaAvatar size="inline" state={voice} />
+                  )}
                   <div>
                     <p>{message.text}</p>
                     {message.cards?.map((card, index) => (
@@ -1009,7 +1181,10 @@ export function NovaCompanion({ path }: { path: string }) {
                     {message.suggestions && (
                       <div className="nova-suggestions">
                         {message.suggestions.map((suggestion) => (
-                          <button key={suggestion} onClick={() => submit(suggestion)}>
+                          <button
+                            key={suggestion}
+                            onClick={() => submit(suggestion)}
+                          >
                             {suggestion}
                           </button>
                         ))}
@@ -1054,7 +1229,9 @@ export function NovaCompanion({ path }: { path: string }) {
             >
               <Icon name="send" size={18} />
             </button>
-            <small>Nova can make mistakes. Review actions before confirming.</small>
+            <small>
+              Nova can make mistakes. Review actions before confirming.
+            </small>
           </footer>
         </>
       )}

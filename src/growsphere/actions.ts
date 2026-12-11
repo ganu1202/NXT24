@@ -1,11 +1,9 @@
 import { directoryGuilds, eventsCatalog } from "./level2Data";
-import { api } from "./apiBridge";
 import { courses, guildQuestions } from "./level3Data";
 import {
   createEvent,
   createNotification,
   prototypeStore,
-  syncApi,
   type AgentAction,
   type ExecutionMode,
   type PrototypeState,
@@ -142,7 +140,6 @@ export const actions = {
         duplicate: true,
         updated: existing,
       };
-    syncApi(() => api.enrol(courseId));
     const enrolment = {
       id: `enrolment-${state.activePersonaId}-${courseId}`,
       employeeId: state.activePersonaId,
@@ -198,7 +195,6 @@ export const actions = {
         duplicate: true,
       };
     const nextCompleted = [...state.completedLessonIds, lessonId];
-    syncApi(() => api.completeLesson(courseId, lessonId));
     const moduleComplete = moduleLessonIds.every((id) => nextCompleted.includes(id));
     let nextState = { ...state, completedLessonIds: nextCompleted };
     let transaction: XpTransaction | undefined;
@@ -277,7 +273,6 @@ export const actions = {
     ).length;
     const score = Math.round((correct / questionIds.length) * 100);
     const passed = score >= passingScore;
-    syncApi(() => api.submitQuiz(quizId, answers));
     const attempt = {
       id: `attempt-${quizId}-${Date.now()}`,
       quizId,
@@ -369,7 +364,6 @@ export const actions = {
       authorId: prototypeStore.get().activePersonaId,
       timestamp: new Date().toISOString(),
     };
-    syncApi(() => api.askQuestion(guildId, title.trim(), description.trim(), tags));
     const event = createEvent("QUESTION_PUBLISHED", "Knowledge Q/A", record.id, {
       guildId,
       outcome: "Published",
@@ -402,7 +396,6 @@ export const actions = {
       accepted: false,
       timestamp: new Date().toISOString(),
     };
-    syncApi(() => api.answerQuestion(questionId, text.trim()));
     const event = createEvent("ANSWER_PUBLISHED", "Knowledge Q/A", record.id, {
       guildId,
       outcome: "Published",
@@ -424,7 +417,6 @@ export const actions = {
     const key = `${prototypeStore.get().activePersonaId}:${entityId}`;
     if (prototypeStore.get().votes.includes(key))
       return { success: true, message: "Your vote was already recorded.", duplicate: true };
-    syncApi(() => api.vote(entityId));
     prototypeStore.update((current) => ({ ...current, votes: [...current.votes, key] }));
     return { success: true, message: "Vote recorded." };
   },
@@ -432,7 +424,6 @@ export const actions = {
     const current = prototypeStore.get().challengeRecords[challengeId];
     if (current)
       return { success: true, message: `Challenge status: ${current.status}.`, duplicate: true };
-    syncApi(() => api.joinChallenge(challengeId));
     prototypeStore.update((state) => ({
       ...state,
       challengeRecords: { ...state.challengeRecords, [challengeId]: { status: "Joined" } },
@@ -454,7 +445,6 @@ export const actions = {
         message: "Submission title and description are required.",
         error: "VALIDATION_REQUIRED",
       };
-    syncApi(() => api.submitChallenge(challengeId, title.trim(), description.trim(), link));
     prototypeStore.update((state) => ({
       ...state,
       challengeRecords: {
@@ -485,7 +475,6 @@ export const actions = {
         message: `Project request status: ${existing.status}.`,
         duplicate: true,
       };
-    syncApi(() => api.requestProject(projectId));
     const record = {
       id: `project-request-${Date.now()}`,
       projectId,
@@ -514,7 +503,6 @@ export const actions = {
     if (!objective.trim())
       return { success: false, message: "Add a learning objective.", error: "VALIDATION_REQUIRED" };
     const state = prototypeStore.get();
-    syncApi(() => api.requestMentorship(mentorId, objective));
     const record = {
       id: `mentorship-${Date.now()}`,
       mentorId,
@@ -541,7 +529,6 @@ export const actions = {
     };
   },
   saveFormDraft(formId: string, responses: Record<string, unknown>): ActionResult {
-    syncApi(() => api.saveForm(formId, responses));
     prototypeStore.update((state) => ({
       ...state,
       formDrafts: { ...state.formDrafts, [formId]: responses },
@@ -574,7 +561,6 @@ export const actions = {
       };
     if (prototypeStore.get().formStatuses[formId] === "Mock Submitted")
       return { success: true, message: "This sample form was already submitted.", duplicate: true };
-    syncApi(() => api.submitForm(formId, responses));
     const receipt = {
       id: `receipt-form-${Date.now()}`,
       formId,
@@ -635,7 +621,6 @@ export const actions = {
         duplicate: true,
         updated: existing,
       };
-    syncApi(() => api.requestIntroduction(recipientId, topic, message));
     const record = {
       id: `introduction-${Date.now()}`,
       requesterId: state.activePersonaId,
@@ -677,7 +662,6 @@ export const actions = {
     const record = state.introductions.find((item) => item.id === id);
     if (!record)
       return { success: false, message: "Introduction request not found.", error: "NOT_FOUND" };
-    syncApi(() => api.respondToIntroduction(id, accept));
     const status = accept ? "Introduction Accepted" : "Declined";
     const event = createEvent(
       accept ? "INTRODUCTION_ACCEPTED" : "INTRODUCTION_DECLINED",
@@ -738,7 +722,6 @@ export const actions = {
       )
     )
       return { success: true, message: "This appreciation was already recorded.", duplicate: true };
-    syncApi(() => api.recognise(input, businessKey));
     const record = {
       id: `recognition-${Date.now()}`,
       senderId: state.activePersonaId,

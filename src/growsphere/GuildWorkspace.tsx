@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Avatar, Icon, navigate, SectionHeader } from "./App";
 import { achievementsCatalog, directoryGuilds, eventsCatalog, games } from "./level2Data";
@@ -48,6 +50,8 @@ const guildNav = [
       ["Events & Meetups", "calendar", "events"],
       ["Challenges", "trophy", "challenges"],
       ["Game Rooms", "gamepad", "games"],
+      // Leaves the Guild for the app-wide Join for Tea page.
+      ["Join for Tea", "coffee", "/tea"],
     ],
   },
   {
@@ -195,6 +199,11 @@ function GuildHeader({
   );
 }
 
+/** Guild routes are relative; a route starting with "/" is an app page. */
+function guildNavPath(guildId: string, route: string) {
+  return route.startsWith("/") ? route : `/guilds/${guildId}/${route}`;
+}
+
 function GuildSidebar({ guild, active }: { guild: GuildRecord; active: string }) {
   return (
     <aside className="guild-sidebar">
@@ -214,7 +223,7 @@ function GuildSidebar({ guild, active }: { guild: GuildRecord; active: string })
               <button
                 key={route}
                 className={active === route ? "active" : ""}
-                onClick={() => navigate(`/guilds/${guild.id}/${route}`)}
+                onClick={() => navigate(guildNavPath(guild.id, route))}
               >
                 <Icon name={icon} size={16} />
                 <span>{label}</span>
@@ -237,7 +246,7 @@ function GuildMobileNav({ guild, active }: { guild: GuildRecord; active: string 
           <button
             className={active === route ? "active" : ""}
             key={route}
-            onClick={() => navigate(`/guilds/${guild.id}/${route}`)}
+            onClick={() => navigate(guildNavPath(guild.id, route))}
           >
             <Icon name={icon} size={15} />
             {label}
@@ -1347,10 +1356,10 @@ function LessonWorkspace({
 }
 
 function QAPage({ guild, questionId }: { guild: GuildRecord; questionId?: string }) {
-  if (questionId) return <QuestionDetail guild={guild} questionId={questionId} />;
   const [filter, setFilter] = useState("All Questions");
   const [compose, setCompose] = useState(false);
   const [draft, setDraft] = useState({ title: "", description: "", tags: "" });
+  if (questionId) return <QuestionDetail guild={guild} questionId={questionId} />;
   return (
     <div>
       <WorkspaceTitle
@@ -1677,6 +1686,7 @@ function QuestionDetail({ guild, questionId }: { guild: GuildRecord; questionId:
 
 function EventsGuildPage({ guild, eventId }: { guild: GuildRecord; eventId?: string }) {
   const state = usePrototypeState();
+  const [create, setCreate] = useState(false);
   if (eventId) {
     const event = eventsCatalog.find((item) => item.id === eventId) || eventsCatalog[0];
     const registered = state.registeredEventIds.includes(event.id);
@@ -1793,7 +1803,6 @@ function EventsGuildPage({ guild, eventId }: { guild: GuildRecord; eventId?: str
       </div>
     );
   }
-  const [create, setCreate] = useState(false);
   return (
     <div>
       <WorkspaceTitle
@@ -1906,177 +1915,183 @@ function EventsGuildPage({ guild, eventId }: { guild: GuildRecord; eventId?: str
 }
 
 function ChallengesPage({ guild, challengeId }: { guild: GuildRecord; challengeId?: string }) {
-  if (challengeId) {
-    const challenge = guildChallenges.find((item) => item.id === challengeId) || guildChallenges[0];
-    const state = usePrototypeState();
-    const [status, setStatus] = useState(
-      state.challengeRecords[challenge.id]?.status || challenge.status,
-    );
-    const [submit, setSubmit] = useState(false);
-    const [entry, setEntry] = useState({ title: "", link: "", description: "" });
-    return (
-      <div className="entity-detail">
-        <button className="back-link" onClick={() => navigate(`/guilds/${guild.id}/challenges`)}>
-          <Icon name="chevron" size={14} />
-          Back to Challenges
-        </button>
-        <section className="challenge-detail-hero">
-          <div className={`challenge-detail-art ${challenge.tone}`}>
-            <Icon name="trophy" size={42} />
-            <i />
-            <b />
+  if (challengeId) return <ChallengeDetail guild={guild} challengeId={challengeId} />;
+  return <ChallengesList guild={guild} />;
+}
+
+function ChallengeDetail({ guild, challengeId }: { guild: GuildRecord; challengeId: string }) {
+  const challenge = guildChallenges.find((item) => item.id === challengeId) || guildChallenges[0];
+  const state = usePrototypeState();
+  const [status, setStatus] = useState(
+    state.challengeRecords[challenge.id]?.status || challenge.status,
+  );
+  const [submit, setSubmit] = useState(false);
+  const [entry, setEntry] = useState({ title: "", link: "", description: "" });
+  return (
+    <div className="entity-detail">
+      <button className="back-link" onClick={() => navigate(`/guilds/${guild.id}/challenges`)}>
+        <Icon name="chevron" size={14} />
+        Back to Challenges
+      </button>
+      <section className="challenge-detail-hero">
+        <div className={`challenge-detail-art ${challenge.tone}`}>
+          <Icon name="trophy" size={42} />
+          <i />
+          <b />
+        </div>
+        <div>
+          <span>
+            {challenge.type} · {challenge.format}
+          </span>
+          <h1>{challenge.title}</h1>
+          <h3>{challenge.subtitle}</h3>
+          <p>
+            Design and demonstrate a grounded research assistant that helps employees explore
+            trusted information with clear source references.
+          </p>
+          <div className="detail-facts">
+            <span>
+              <Icon name="clock" size={14} />
+              Deadline {challenge.deadline}
+            </span>
+            <span>
+              <Icon name="users" size={14} />
+              {challenge.participants} participants
+            </span>
+            <span>
+              <Icon name="award" size={14} />
+              {challenge.xp} XP · {challenge.rp} RP
+            </span>
           </div>
           <div>
-            <span>
-              {challenge.type} · {challenge.format}
-            </span>
-            <h1>{challenge.title}</h1>
-            <h3>{challenge.subtitle}</h3>
-            <p>
-              Design and demonstrate a grounded research assistant that helps employees explore
-              trusted information with clear source references.
-            </p>
-            <div className="detail-facts">
-              <span>
-                <Icon name="clock" size={14} />
-                Deadline {challenge.deadline}
-              </span>
-              <span>
-                <Icon name="users" size={14} />
-                {challenge.participants} participants
-              </span>
-              <span>
-                <Icon name="award" size={14} />
-                {challenge.xp} XP · {challenge.rp} RP
-              </span>
-            </div>
-            <div>
-              <GButton
-                onClick={() => {
-                  const result = actions.joinChallenge(challenge.id);
-                  if (result.success) setStatus("Joined");
-                }}
-              >
-                {status === "Open" ? "Join challenge" : "Challenge joined"}
-              </GButton>
-              <GButton variant="secondary" onClick={() => setSubmit(true)}>
-                Submit entry
-              </GButton>
-            </div>
+            <GButton
+              onClick={() => {
+                const result = actions.joinChallenge(challenge.id);
+                if (result.success) setStatus("Joined");
+              }}
+            >
+              {status === "Open" ? "Join challenge" : "Challenge joined"}
+            </GButton>
+            <GButton variant="secondary" onClick={() => setSubmit(true)}>
+              Submit entry
+            </GButton>
           </div>
-        </section>
-        <div className="challenge-detail-grid">
-          <main>
-            {[
-              [
-                "Challenge objective",
-                "Build an approachable research assistant that retrieves from approved sample sources and explains where its answer came from.",
-              ],
-              [
-                "Rules",
-                "Use synthetic or public data only. Clearly label generated content. Include a human review point before any state-changing action.",
-              ],
-              [
-                "Required submission",
-                "A short problem statement, repository or supporting link, demo summary and reflection on safeguards.",
-              ],
-              [
-                "Evaluation criteria",
-                "Usefulness 30% · Grounding 25% · Experience 20% · Responsible design 15% · Demonstration 10%",
-              ],
-            ].map(([title, text]) => (
-              <section key={title}>
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </section>
-            ))}
-          </main>
-          <aside>
-            <section className="guild-panel-card">
-              <h3>Challenge status</h3>
-              <div className="status-timeline">
-                {["Joined", "Submission pending", "Under evaluation", "Completed"].map(
-                  (item, index) => (
-                    <span className={index === 0 ? "active" : ""} key={item}>
-                      <i />
-                      {item}
-                    </span>
-                  ),
-                )}
-              </div>
-            </section>
-            <section className="guild-panel-card">
-              <h3>Judges</h3>
-              {guildLeadership.slice(0, 2).map((person) => (
-                <div className="leader-mini" key={person.id}>
-                  <Avatar initials={person.initials} tone={person.tone} />
-                  <span>
-                    <strong>{person.name}</strong>
-                    <small>Guild evaluator</small>
-                  </span>
-                </div>
-              ))}
-            </section>
-          </aside>
         </div>
-        {submit && (
-          <SimpleDrawer title="Submit challenge entry" close={() => setSubmit(false)}>
-            <form className="g-form">
-              <label>
-                Submission title
-                <input
-                  value={entry.title}
-                  onChange={(event) => setEntry({ ...entry, title: event.target.value })}
-                />
-              </label>
-              <label>
-                Repository or supporting link
-                <input
-                  value={entry.link}
-                  onChange={(event) => setEntry({ ...entry, link: event.target.value })}
-                />
-              </label>
-              <label>
-                Description
-                <textarea
-                  className="tall"
-                  value={entry.description}
-                  onChange={(event) => setEntry({ ...entry, description: event.target.value })}
-                />
-              </label>
-              <label>
-                Attachment placeholder
-                <input type="file" />
-              </label>
-              <div className="preview-notice">
-                <Icon name="shield" size={16} />
+      </section>
+      <div className="challenge-detail-grid">
+        <main>
+          {[
+            [
+              "Challenge objective",
+              "Build an approachable research assistant that retrieves from approved sample sources and explains where its answer came from.",
+            ],
+            [
+              "Rules",
+              "Use synthetic or public data only. Clearly label generated content. Include a human review point before any state-changing action.",
+            ],
+            [
+              "Required submission",
+              "A short problem statement, repository or supporting link, demo summary and reflection on safeguards.",
+            ],
+            [
+              "Evaluation criteria",
+              "Usefulness 30% · Grounding 25% · Experience 20% · Responsible design 15% · Demonstration 10%",
+            ],
+          ].map(([title, text]) => (
+            <section key={title}>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </section>
+          ))}
+        </main>
+        <aside>
+          <section className="guild-panel-card">
+            <h3>Challenge status</h3>
+            <div className="status-timeline">
+              {["Joined", "Submission pending", "Under evaluation", "Completed"].map(
+                (item, index) => (
+                  <span className={index === 0 ? "active" : ""} key={item}>
+                    <i />
+                    {item}
+                  </span>
+                ),
+              )}
+            </div>
+          </section>
+          <section className="guild-panel-card">
+            <h3>Judges</h3>
+            {guildLeadership.slice(0, 2).map((person) => (
+              <div className="leader-mini" key={person.id}>
+                <Avatar initials={person.initials} tone={person.tone} />
                 <span>
-                  Submission evaluation and scoring are synthetic in Level 3. XP is not awarded from
-                  this preview.
+                  <strong>{person.name}</strong>
+                  <small>Guild evaluator</small>
                 </span>
               </div>
-              <GButton
-                onClick={() => {
-                  const result = actions.submitChallenge(
-                    challenge.id,
-                    entry.title,
-                    entry.description,
-                    entry.link,
-                  );
-                  if (result.success) {
-                    setStatus("Submitted");
-                    setSubmit(false);
-                  }
-                }}
-              >
-                Submit for synthetic evaluation
-              </GButton>
-            </form>
-          </SimpleDrawer>
-        )}
+            ))}
+          </section>
+        </aside>
       </div>
-    );
-  }
+      {submit && (
+        <SimpleDrawer title="Submit challenge entry" close={() => setSubmit(false)}>
+          <form className="g-form">
+            <label>
+              Submission title
+              <input
+                value={entry.title}
+                onChange={(event) => setEntry({ ...entry, title: event.target.value })}
+              />
+            </label>
+            <label>
+              Repository or supporting link
+              <input
+                value={entry.link}
+                onChange={(event) => setEntry({ ...entry, link: event.target.value })}
+              />
+            </label>
+            <label>
+              Description
+              <textarea
+                className="tall"
+                value={entry.description}
+                onChange={(event) => setEntry({ ...entry, description: event.target.value })}
+              />
+            </label>
+            <label>
+              Attachment placeholder
+              <input type="file" />
+            </label>
+            <div className="preview-notice">
+              <Icon name="shield" size={16} />
+              <span>
+                Submission evaluation and scoring are synthetic in Level 3. XP is not awarded from
+                this preview.
+              </span>
+            </div>
+            <GButton
+              onClick={() => {
+                const result = actions.submitChallenge(
+                  challenge.id,
+                  entry.title,
+                  entry.description,
+                  entry.link,
+                );
+                if (result.success) {
+                  setStatus("Submitted");
+                  setSubmit(false);
+                }
+              }}
+            >
+              Submit for synthetic evaluation
+            </GButton>
+          </form>
+        </SimpleDrawer>
+      )}
+    </div>
+  );
+}
+
+function ChallengesList({ guild }: { guild: GuildRecord }) {
   return (
     <div>
       <WorkspaceTitle
@@ -2156,111 +2171,117 @@ function ChallengesPage({ guild, challengeId }: { guild: GuildRecord; challengeI
 }
 
 function ProjectsPage({ guild, projectId }: { guild: GuildRecord; projectId?: string }) {
-  if (projectId) {
-    const project = guildProjects.find((item) => item.id === projectId) || guildProjects[0];
-    const state = usePrototypeState();
-    const request = state.projectRequests.find((item) => item.projectId === project.id);
-    return (
-      <div className="entity-detail">
-        <button className="back-link" onClick={() => navigate(`/guilds/${guild.id}/projects`)}>
-          <Icon name="chevron" size={14} />
-          Back to Projects
-        </button>
-        <section className="project-detail-head">
-          <div>
-            <span>{project.stage} · Guild POC</span>
-            <h1>{project.title}</h1>
-            <p>{project.description}</p>
-            <div className="project-skills">
-              {project.skills.map((skill) => (
-                <span key={skill}>{skill}</span>
-              ))}
-            </div>
-            <div>
-              <GButton onClick={() => actions.requestProject(project.id)}>
-                {request?.status || "Express interest"}
-              </GButton>
-              <GButton variant="secondary" onClick={() => actions.requestProject(project.id)}>
-                {request?.status || "Request to join"}
-              </GButton>
-              <GButton
-                variant="ghost"
-                onClick={() => navigate(`/copilot?agent=connection&context=${project.id}`)}
-              >
-                <Icon name="sparkles" size={15} />
-                Find collaborators
-              </GButton>
-            </div>
-          </div>
-          <div className="project-progress-ring">
-            <strong>{project.progress}%</strong>
-            <span>Milestone progress</span>
-          </div>
-        </section>
-        <div className="project-detail-grid">
-          <main>
-            {[
-              [
-                "Business problem",
-                "Employees can spend significant time locating trusted information across disconnected sources.",
-              ],
-              [
-                "Proposed solution",
-                "A transparent assistant that retrieves from a small approved source set and cites every answer.",
-              ],
-              [
-                "Expected outcome",
-                "A demonstrable POC and reusable guidance for grounded internal assistants.",
-              ],
-            ].map(([title, text]) => (
-              <section key={title}>
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </section>
+  if (projectId) return <ProjectDetail guild={guild} projectId={projectId} />;
+  return <ProjectsList guild={guild} />;
+}
+
+function ProjectDetail({ guild, projectId }: { guild: GuildRecord; projectId: string }) {
+  const project = guildProjects.find((item) => item.id === projectId) || guildProjects[0];
+  const state = usePrototypeState();
+  const request = state.projectRequests.find((item) => item.projectId === project.id);
+  return (
+    <div className="entity-detail">
+      <button className="back-link" onClick={() => navigate(`/guilds/${guild.id}/projects`)}>
+        <Icon name="chevron" size={14} />
+        Back to Projects
+      </button>
+      <section className="project-detail-head">
+        <div>
+          <span>{project.stage} · Guild POC</span>
+          <h1>{project.title}</h1>
+          <p>{project.description}</p>
+          <div className="project-skills">
+            {project.skills.map((skill) => (
+              <span key={skill}>{skill}</span>
             ))}
-            <section>
-              <h3>Milestones</h3>
-              {[
-                ["Problem framing", "Complete"],
-                ["Source and retrieval prototype", "Complete"],
-                ["Experience and safeguards", "In progress"],
-                ["Guild demo", "Upcoming"],
-              ].map(([item, status], index) => (
-                <div className="milestone" key={item}>
-                  <span className={status === "Complete" ? "complete" : ""}>
-                    {status === "Complete" ? <Icon name="award" size={14} /> : index + 1}
-                  </span>
-                  <div>
-                    <strong>{item}</strong>
-                    <small>{status}</small>
-                  </div>
-                </div>
-              ))}
-            </section>
-          </main>
-          <aside>
-            <section className="guild-panel-card">
-              <h3>Project team</h3>
-              {guildMembers.slice(0, project.members).map((person) => (
-                <div className="leader-mini" key={person.id}>
-                  <Avatar initials={person.initials} tone={person.tone} />
-                  <span>
-                    <strong>{person.name}</strong>
-                    <small>{person.job}</small>
-                  </span>
-                </div>
-              ))}
-            </section>
-            <section className="guild-panel-card">
-              <h3>Open opportunities</h3>
-              <strong>{project.openings} contributor roles</strong>
-              <p>Seeking: {project.skills.join(", ")}</p>
-            </section>
-          </aside>
+          </div>
+          <div>
+            <GButton onClick={() => actions.requestProject(project.id)}>
+              {request?.status || "Express interest"}
+            </GButton>
+            <GButton variant="secondary" onClick={() => actions.requestProject(project.id)}>
+              {request?.status || "Request to join"}
+            </GButton>
+            <GButton
+              variant="ghost"
+              onClick={() => navigate(`/copilot?agent=connection&context=${project.id}`)}
+            >
+              <Icon name="sparkles" size={15} />
+              Find collaborators
+            </GButton>
+          </div>
         </div>
+        <div className="project-progress-ring">
+          <strong>{project.progress}%</strong>
+          <span>Milestone progress</span>
+        </div>
+      </section>
+      <div className="project-detail-grid">
+        <main>
+          {[
+            [
+              "Business problem",
+              "Employees can spend significant time locating trusted information across disconnected sources.",
+            ],
+            [
+              "Proposed solution",
+              "A transparent assistant that retrieves from a small approved source set and cites every answer.",
+            ],
+            [
+              "Expected outcome",
+              "A demonstrable POC and reusable guidance for grounded internal assistants.",
+            ],
+          ].map(([title, text]) => (
+            <section key={title}>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </section>
+          ))}
+          <section>
+            <h3>Milestones</h3>
+            {[
+              ["Problem framing", "Complete"],
+              ["Source and retrieval prototype", "Complete"],
+              ["Experience and safeguards", "In progress"],
+              ["Guild demo", "Upcoming"],
+            ].map(([item, status], index) => (
+              <div className="milestone" key={item}>
+                <span className={status === "Complete" ? "complete" : ""}>
+                  {status === "Complete" ? <Icon name="award" size={14} /> : index + 1}
+                </span>
+                <div>
+                  <strong>{item}</strong>
+                  <small>{status}</small>
+                </div>
+              </div>
+            ))}
+          </section>
+        </main>
+        <aside>
+          <section className="guild-panel-card">
+            <h3>Project team</h3>
+            {guildMembers.slice(0, project.members).map((person) => (
+              <div className="leader-mini" key={person.id}>
+                <Avatar initials={person.initials} tone={person.tone} />
+                <span>
+                  <strong>{person.name}</strong>
+                  <small>{person.job}</small>
+                </span>
+              </div>
+            ))}
+          </section>
+          <section className="guild-panel-card">
+            <h3>Open opportunities</h3>
+            <strong>{project.openings} contributor roles</strong>
+            <p>Seeking: {project.skills.join(", ")}</p>
+          </section>
+        </aside>
       </div>
-    );
-  }
+    </div>
+  );
+}
+
+function ProjectsList({ guild }: { guild: GuildRecord }) {
   const [idea, setIdea] = useState(false);
   return (
     <div>

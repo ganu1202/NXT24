@@ -6,6 +6,8 @@ Front-end prototype of the GrowSphere employee engagement app (Next.js 15, React
 npm install
 npm run dev     # http://localhost:3000
 npm run typecheck
+npm test        # Vitest
+npm run lint
 ```
 
 Pages: Home, Discover, My Guilds, AI Copilot, Join for Tea, Game Rooms, Communities, Events, Profile, Achievements, Rewards, Engagement Insights.
@@ -21,4 +23,4 @@ Two sets of endpoints live in `src/app/api/`:
 - Caller: no login yet. The caller is Alex Morgan unless the header `x-employee-id` names another seeded employee (for example `emp-samir-gupta` is a platform admin, `emp-priya-sharma` is the AI guild captain).
 - Code: `src/server/services/` (rules), `src/server/db/schema*.ts` (table rules), `src/server/db/seed*.ts` (sample data).
 
-**Legacy state API (what the pages use today).** `GET/PUT /api/state`, `POST /api/state/reset`, `/api/actions/<name>`, and the catalogue routes, stored in `data/db.json`. The pages will move onto the schema-shaped API.
+**Legacy state API.** `GET/PUT /api/state`, `POST /api/state/reset`, `/api/actions/<name>`, and the catalogue routes, stored in `data/db.json`. The pages do not call either API yet: they keep their state in the browser (`src/growsphere/store.ts`, local storage). Game Rooms shows the preview; the live Sketch & Guess rooms (`meeting-platform/`, `src/growsphere/meeting/`) are not wired in.

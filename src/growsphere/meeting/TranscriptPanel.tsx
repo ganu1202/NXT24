@@ -109,7 +109,6 @@ export function TranscriptPanel({ code, displayName }: { code: string; displayNa
   }
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- starting mic capture is an external-system side effect, not derived state
     startListening();
     return () => {
       recognitionRef.current?.stop();

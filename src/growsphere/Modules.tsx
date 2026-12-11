@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from "react";
 import { achievements, employee, employees, guilds } from "./data";
 import {
@@ -8,12 +10,13 @@ import {
   directoryGuilds,
   eventsCatalog,
   games,
-  topics,
   type DirectoryGuild,
 } from "./level2Data";
 import { Avatar, Icon, navigate, SectionHeader } from "./App";
 import { AgentJourney } from "./AgentJourneys";
 import { GuildWorkspace } from "./GuildWorkspace";
+import { GuildStackDeck, GuildSwipeDeck } from "./GuildSwipe";
+import { TeaFlow } from "./tea/JoinForTea";
 import { actions, getLiveMetrics } from "./actions";
 import { prototypeStore } from "./store";
 import { isMeetingPath, MeetingRouter } from "./meeting/MeetingRouter";
@@ -276,7 +279,7 @@ function ProposalForm({
   );
 }
 
-function DiscoverPage() {
+export function DiscoverPage() {
   const state = usePrototypeState();
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("All Guilds");
@@ -412,6 +415,10 @@ function DiscoverPage() {
       </div>
       {!query && category === "All Guilds" && (
         <>
+          <GuildSwipeDeck
+            candidates={directoryGuilds.filter((guild) => !state.membershipIds.includes(guild.id))}
+            onMessage={setToast}
+          />
           <section>
             <SectionHeader eyebrow="Matched to your interests" title="Recommended for you" />
             <div className="directory-grid featured">
@@ -525,7 +532,7 @@ function EmptyState({
   );
 }
 
-function MyGuildsPage() {
+export function MyGuildsPage() {
   const state = usePrototypeState();
   const joined = directoryGuilds.filter((guild) => state.membershipIds.includes(guild.id));
   const [activityFilter, setActivityFilter] = useState("All activities");
@@ -576,6 +583,7 @@ function MyGuildsPage() {
           </div>
         ))}
       </div>
+      <GuildStackDeck joined={joined} />
       <section>
         <SectionHeader eyebrow="Independent progression" title="Your Guild spaces" />
         <div className="joined-guild-grid">
@@ -694,7 +702,7 @@ function MyGuildsPage() {
   );
 }
 
-function CopilotPage() {
+export function CopilotPage() {
   const queryParams = new URLSearchParams(window.location.search);
   const [selectedAgent, setSelectedAgent] = useState(queryParams.get("agent") || "auto");
   const [context, setContext] = useState(queryParams.get("context") || "");
@@ -775,27 +783,29 @@ function CopilotPage() {
               {history
                 .filter((chat) => chat.group === group)
                 .map((chat) => (
-                  <button
-                    className={activeConversation === chat.id ? "active" : ""}
+                  <div
+                    className={`history-item ${activeConversation === chat.id ? "active" : ""}`}
                     key={chat.id}
-                    onClick={() => {
-                      setActiveConversation(chat.id);
-                      setSelectedAgent(chat.agent);
-                      send(chat.title);
-                    }}
                   >
-                    <Icon name="message" size={14} />
-                    <span>{chat.title}</span>
                     <button
-                      aria-label="Delete conversation"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setHistory(history.filter((item) => item.id !== chat.id));
+                      className="history-open"
+                      onClick={() => {
+                        setActiveConversation(chat.id);
+                        setSelectedAgent(chat.agent);
+                        send(chat.title);
                       }}
+                    >
+                      <Icon name="message" size={14} />
+                      <span>{chat.title}</span>
+                    </button>
+                    <button
+                      className="history-delete"
+                      aria-label="Delete conversation"
+                      onClick={() => setHistory(history.filter((item) => item.id !== chat.id))}
                     >
                       <Icon name="close" size={12} />
                     </button>
-                  </button>
+                  </div>
                 ))}
             </section>
           ))}
@@ -1020,7 +1030,7 @@ function ResultCard({
   );
 }
 
-function ProfilePage() {
+export function ProfilePage() {
   const state = usePrototypeState();
   const [tab, setTab] = useState("Overview");
   const [editing, setEditing] = useState(false);
@@ -1331,7 +1341,7 @@ function ProfileTab({ tab, state }: { tab: string; state: ReturnType<typeof useP
   );
 }
 
-function AchievementsPage() {
+export function AchievementsPage() {
   const [filter, setFilter] = useState("All");
   const [selected, setSelected] = useState<(typeof achievementsCatalog)[number] | null>(null);
   const filtered = achievementsCatalog.filter(
@@ -1443,7 +1453,7 @@ function AchievementsPage() {
   );
 }
 
-function RewardsPage() {
+export function RewardsPage() {
   const wallets = [
     { id: "guild-ai-generative-ai", name: "AI & Generative AI", xp: 850, rp: 180, tone: "indigo" },
     { id: "guild-photography", name: "Photography", xp: 240, rp: 60, tone: "orange" },
@@ -1578,7 +1588,7 @@ function RewardsPage() {
   );
 }
 
-function InsightsPage() {
+export function InsightsPage() {
   const state = usePrototypeState();
   const liveMetrics = getLiveMetrics(state);
   const joinedLive = state.events.filter(
@@ -1824,7 +1834,7 @@ function InsightsPage() {
   );
 }
 
-function CommunitiesPage() {
+export function CommunitiesPage() {
   return (
     <main className="module-page">
       <PageHeader
@@ -1902,7 +1912,7 @@ function CommunitiesPage() {
   );
 }
 
-function EventsPage() {
+export function EventsPage() {
   const state = usePrototypeState();
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("All events");
@@ -2059,9 +2069,7 @@ function EventsPage() {
   );
 }
 
-function TeaPage() {
-  const state = usePrototypeState();
-  const [filter, setFilter] = useState("For You");
+export function TeaPage() {
   const [create, setCreate] = useState(false);
   return (
     <main className="module-page tea-page">
@@ -2079,102 +2087,11 @@ function TeaPage() {
       <div className="preview-ribbon">
         <Icon name="help" size={17} />
         <span>
-          This preview records local interest only. It does not create a match, invitation or
-          calendar meeting.
+          Preview with sample colleagues, kept in this browser. It doesn’t send real invitations
+          or create meetings; “Add to calendar” downloads a file for your own calendar.
         </span>
       </div>
-      <Chips
-        items={[
-          "For You",
-          "Trending",
-          "Technology",
-          "Creative",
-          "Career & Learning",
-          "Casual Conversations",
-          "Problem Solving",
-        ]}
-        selected={filter}
-        onChange={setFilter}
-      />
-      <div className="topic-grid">
-        {topics
-          .filter(
-            (topic) => filter === "For You" || topic.category === filter || filter === "Trending",
-          )
-          .map((topic) => (
-            <article
-              className={state.skippedTopicIds.includes(topic.id) ? "skipped" : ""}
-              key={topic.id}
-            >
-              <div className="topic-art">
-                <span>
-                  <Icon name={topic.icon} size={28} />
-                </span>
-                <i />
-                <b />
-              </div>
-              <div>
-                <small>{topic.category} · AI-curated</small>
-                <h3>{topic.title}</h3>
-                <p>{topic.description}</p>
-                <div className="topic-meta">
-                  <span>
-                    <Icon name="users" size={13} />
-                    {topic.people} interested
-                  </span>
-                  <span>
-                    <Icon name="clock" size={13} />
-                    {topic.duration}
-                  </span>
-                  <span>{topic.mode}</span>
-                </div>
-                <footer>
-                  <button
-                    className={state.interestedTopicIds.includes(topic.id) ? "interested" : ""}
-                    onClick={() => prototypeStore.setTopic(topic.id, "interested")}
-                  >
-                    <Icon name="heart" size={15} />
-                    {state.interestedTopicIds.includes(topic.id) ? "Interested" : "I’m interested"}
-                  </button>
-                  <button onClick={() => prototypeStore.setTopic(topic.id, "skipped")}>Skip</button>
-                  <button
-                    onClick={() => {
-                      sessionStorage.setItem(
-                        "growsphere-copilot-prompt",
-                        `Find someone to discuss: ${topic.title}`,
-                      );
-                      navigate("/copilot");
-                    }}
-                  >
-                    <Icon name="sparkles" size={14} />
-                    Help me connect
-                  </button>
-                </footer>
-              </div>
-            </article>
-          ))}
-      </div>
-      <section>
-        <SectionHeader eyebrow="Synthetic demonstration" title="How matching could work" />
-        <div className="match-grid">
-          <MatchCard
-            initials="PS"
-            name="Priya Sharma"
-            role="AI Engineer"
-            topic="Will AI agents change how we work?"
-            common="Generative AI · Remote"
-            mode="Virtual · Tuesday, 3:30 PM"
-          />
-          <MatchCard
-            initials="AK"
-            name="Aisha + 2 colleagues"
-            role="Small group"
-            topic="Photography beyond smartphones"
-            common="Photography · Creative practice"
-            mode="Hybrid · Friday, 4:00 PM"
-          />
-        </div>
-      </section>
+      <TeaFlow />
       {create && (
         <Drawer title="Create a conversation topic" onClose={() => setCreate(false)}>
           <form className="module-form">
@@ -2209,48 +2126,6 @@ function TeaPage() {
   );
 }
 
-function MatchCard({
-  initials,
-  name,
-  role,
-  topic,
-  common,
-  mode,
-}: {
-  initials: string;
-  name: string;
-  role: string;
-  topic: string;
-  common: string;
-  mode: string;
-}) {
-  return (
-    <article className="match-card">
-      <div>
-        <Avatar initials={initials} tone="violet" size="lg" />
-        <span>
-          <strong>{name}</strong>
-          <small>{role} · Synthetic suggestion</small>
-        </span>
-      </div>
-      <p>{topic}</p>
-      <span>
-        <Icon name="heart" size={14} />
-        {common}
-      </span>
-      <span>
-        <Icon name="calendar" size={14} />
-        {mode}
-      </span>
-      <div className="match-explain">
-        <Icon name="sparkles" size={14} />
-        Suggested from shared topic and participation preferences.
-      </div>
-    </article>
-  );
-}
-
-/* Live Sketch & Guess: the meeting-platform backend, with its pages served from /games/room/{code}. */
 const MEETING_API = (
   process.env.NEXT_PUBLIC_MEETING_API_URL ?? "https://d2l4s3i512978c.cloudfront.net/app/8000"
 ).replace(/\/$/, "");
@@ -2560,7 +2435,7 @@ function GamesPage() {
   );
 }
 
-function SettingsPage() {
+export function SettingsPage() {
   const state = usePrototypeState();
   const [confirmReset, setConfirmReset] = useState(false);
   const personas = [

@@ -1,0 +1,109 @@
+/* Home's card pops and leave animation, page arrival, and scroll reveals. */
+.app-main > main {
+  position: relative;
+  z-index: 1;
+}
+
+/* The page opened from a Home card fades in over its room. */
+[data-office-arrival] .app-main > main:not(.home-page) {
+  animation: office-arrive 0.5s cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@keyframes office-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+/* Cards pop on hover */
+.has-office .explore-card {
+  transition:
+    transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.3s ease,
+    border-color 0.3s ease,
+    opacity 0.45s ease;
+}
+
+.has-office .explore-card:hover,
+.has-office .explore-card:focus-visible {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 18px 40px rgba(23, 32, 68, 0.12);
+}
+
+/* Leaving Home: everything slides away so the room can take over */
+.home-page.is-traveling {
+  pointer-events: none;
+}
+
+.home-page.is-traveling .welcome-row,
+.home-page.is-traveling .copilot-hero,
+.home-page.is-traveling > section,
+.home-page.is-traveling .main-column > *,
+.home-page.is-traveling .right-column > * {
+  opacity: 0;
+  transform: translateY(28px) scale(0.97);
+  transition:
+    opacity 0.42s ease,
+    transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.home-page.is-traveling .right-column > * {
+  transform: translateX(40px) scale(0.97);
+}
+
+.home-page.is-traveling .copilot-hero {
+  transition-delay: 0.04s;
+}
+.home-page.is-traveling > section {
+  transition-delay: 0.08s;
+}
+.home-page.is-traveling .main-column > :nth-child(1),
+.home-page.is-traveling .right-column > :nth-child(1) {
+  transition-delay: 0.1s;
+}
+.home-page.is-traveling .main-column > :nth-child(2),
+.home-page.is-traveling .right-column > :nth-child(2) {
+  transition-delay: 0.14s;
+}
+.home-page.is-traveling .main-column > :nth-child(3),
+.home-page.is-traveling .right-column > :nth-child(3) {
+  transition-delay: 0.18s;
+}
+.home-page.is-traveling .main-column > :nth-child(n + 4),
+.home-page.is-traveling .right-column > :nth-child(n + 4) {
+  transition-delay: 0.22s;
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px) scale(0.985);
+  transition:
+    opacity 0.6s ease,
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.reveal.is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .has-office .explore-card {
+    transition: none;
+  }
+
+  [data-office-arrival] .app-main > main:not(.home-page) {
+    animation: none;
+  }
+
+  .has-office .explore-card:hover {
+    transform: none;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

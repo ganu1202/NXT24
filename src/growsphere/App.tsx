@@ -1,4 +1,7 @@
+"use client";
+
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import {
   achievements,
   activities,
@@ -8,12 +11,15 @@ import {
   recommendations,
   routeDetails,
   searchItems,
-  type Guild,
 } from "./data";
 import { ModuleRouter } from "./Modules";
+import { GuildStackDeck } from "./GuildSwipe";
+import { directoryGuilds } from "./level2Data";
 import { prototypeStore } from "./store";
 import { usePrototypeState } from "./usePrototypeState";
 import { NovaAvatar, NovaCompanion, openNova } from "./Nova";
+import { travelTo, useTraveling } from "./office3d/World";
+import { useScrollReveal } from "./office3d/scrollReveal";
 
 type IconName = string;
 
@@ -50,6 +56,14 @@ const iconPaths: Record<string, ReactNode> = {
       <path d="M4 8h13v7a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8Z" />
       <path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17" />
       <path d="M7 4v1M11 3v2M15 4v1" />
+    </>
+  ),
+  check: <path d="m5 12.5 4.5 4.5L19 7.5" />,
+  download: <path d="M12 4v11M7 10.5l5 5 5-5M5 20h14" />,
+  video: (
+    <>
+      <rect x="3" y="6" width="13" height="12" rx="2" />
+      <path d="m16 10.5 5-3v9l-5-3" />
     </>
   ),
   gamepad: (
@@ -349,10 +363,38 @@ function Brand({ compact = false }: { compact?: boolean }) {
   );
 }
 
+type Navigator = { push: (href: string, options?: { scroll?: boolean }) => void };
+let appRouter: Navigator | null = null;
+
+/** Called by the shell so `navigate` can use the Next.js router. */
+export function setNavigator(next: Navigator | null) {
+  appRouter = next;
+}
+
+type NavigationHook = (path: string, go: () => void) => void;
+let navigationHook: NavigationHook | null = null;
+
+/** Lets the 3D world play its page-to-page transition before the route changes. */
+export function setNavigationHook(hook: NavigationHook | null) {
+  navigationHook = hook;
+}
+
+/** Sent when a link to the page you're already on is clicked, so the page can go back to its start. */
+export const SAME_ROUTE_EVENT = "growsphere:same-route";
+
 export function navigate(path: string) {
-  window.history.pushState({}, "", path);
-  window.dispatchEvent(new PopStateEvent("popstate"));
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  if (typeof window !== "undefined" && window.location.pathname === path) {
+    window.dispatchEvent(new CustomEvent(SAME_ROUTE_EVENT, { detail: path }));
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    return;
+  }
+  const go = () => {
+    if (appRouter) appRouter.push(path, { scroll: false });
+    else window.location.assign(path);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+  if (navigationHook) navigationHook(path, go);
+  else go();
 }
 
 function Sidebar({
@@ -828,7 +870,7 @@ function Explore() {
           <button
             className={`explore-card ${card.tone}`}
             key={card.title}
-            onClick={() => navigate(card.path)}
+            onClick={() => travelTo(card.path)}
           >
             <span className="explore-icon">
               <Icon name={card.icon} size={23} />
@@ -845,45 +887,6 @@ function Explore() {
         ))}
       </div>
     </section>
-  );
-}
-
-function GuildCard({ guild }: { guild: Guild }) {
-  return (
-    <article className="guild-card" onClick={() => navigate(`/guilds/${guild.id}`)}>
-      <div
-        className="guild-cover"
-        style={{ "--accent": guild.accent, "--soft": guild.soft } as React.CSSProperties}
-      >
-        <div className="guild-art">
-          <span />
-          <i />
-          <b />
-        </div>
-        <span className="guild-icon">
-          <Icon name={guild.icon} size={22} />
-        </span>
-        <em>{guild.category}</em>
-      </div>
-      <div className="guild-body">
-        <h3>{guild.shortName}</h3>
-        <div className="level-row">
-          <span>{guild.level}</span>
-          <strong>{guild.xp} XP</strong>
-        </div>
-        <div className="progress" aria-label={`${guild.progress}% progress`}>
-          <i style={{ width: `${guild.progress}%`, background: guild.accent }} />
-        </div>
-        <div className="next-row">
-          <Icon name="calendar" size={15} />
-          <span>{guild.next}</span>
-        </div>
-        <button>
-          View Guild
-          <Icon name="arrow" size={15} />
-        </button>
-      </div>
-    </article>
   );
 }
 
@@ -1179,11 +1182,12 @@ function QuickAI() {
   );
 }
 
-function Home() {
+export function Home() {
   const prototype = usePrototypeState();
-  const homeGuilds = guilds.filter((guild) => prototype.membershipIds.includes(guild.id));
+  const homeGuilds = directoryGuilds.filter((guild) => prototype.membershipIds.includes(guild.id));
+  const traveling = useTraveling();
   return (
-    <main className="home-page">
+    <main className={`home-page has-office ${traveling ? "is-traveling" : ""}`}>
       <div className="welcome-row">
         <div>
           <span className="eyebrow">THURSDAY, 12 DECEMBER</span>
@@ -1207,11 +1211,16 @@ function Home() {
               action="View all my Guilds"
               onAction={() => navigate("/guilds")}
             />
-            <div className="guild-grid">
-              {homeGuilds.map((guild) => (
-                <GuildCard guild={guild} key={guild.id} />
-              ))}
-            </div>
+            {homeGuilds.length ? (
+              <GuildStackDeck joined={homeGuilds} variant="home" />
+            ) : (
+              <div className="home-guilds-empty">
+                <p>You haven’t joined a Guild yet.</p>
+                <button type="button" onClick={() => navigate("/discover")}>
+                  Discover Guilds <Icon name="arrow" size={15} />
+                </button>
+              </div>
+            )}
           </section>
           <LearningCard />
           <Recommendations />
@@ -1229,7 +1238,7 @@ function Home() {
   );
 }
 
-function Placeholder({ path }: { path: string }) {
+export function Placeholder({ path }: { path: string }) {
   const basePath = path.startsWith("/guilds/") ? "/guilds" : path.split("?")[0];
   const detail = routeDetails[basePath] || routeDetails["/guilds"];
   const prompt =
@@ -1313,16 +1322,19 @@ function MobileNav({ path }: { path: string }) {
 }
 
 export default function App() {
-  const [path, setPath] = useState(window.location.pathname + window.location.search);
+  const pathname = usePathname();
+  const search = useSearchParams().toString();
+  const path = search ? `${pathname}?${search}` : pathname;
+  const router = useRouter();
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  // Home (and /copilot, which shows Home) has the 3D office instead of the plane and reveals.
+  const isHome = pathname === "/home" || pathname.startsWith("/copilot");
+  useScrollReveal(pathname, !isHome);
   useEffect(() => {
-    if (window.location.pathname === "/") navigate("/home");
-    const update = () => setPath(window.location.pathname + window.location.search);
-    window.addEventListener("popstate", update);
-    return () => window.removeEventListener("popstate", update);
-  }, []);
-  const pathname = path.split("?")[0];
+    setNavigator(router);
+    return () => setNavigator(null);
+  }, [router]);
   return (
     <div className={`app-shell ${collapsed ? "shell-collapsed" : ""}`}>
       <Sidebar

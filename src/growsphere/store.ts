@@ -1,4 +1,3 @@
-import { categoryCode, fetchBridged, request } from "./apiBridge";
 
 export type ExecutionMode ="Local" | "Mock" | "Mock Adapter" | "Preview";
 
@@ -181,25 +180,6 @@ export type PrototypeState = {
 
 export const CHANGE_EVENT = "growsphere-state-change";
 
-// Sends a change to the schema-shaped API, then reloads the API-backed parts of the state
-// so the page shows what the server really stored (and undoes a change the server refused).
-let refreshTimer: ReturnType<typeof setTimeout> | undefined;
-export function syncApi(send: () => Promise<unknown>) {
-  if (typeof window === "undefined") return;
-  void send()
-    .catch(() => undefined)
-    .finally(() => {
-      clearTimeout(refreshTimer);
-      refreshTimer = setTimeout(() => {
-        fetchBridged()
-          .then((bridged) => {
-            state = { ...state, ...bridged };
-            window.dispatchEvent(new CustomEvent(CHANGE_EVENT));
-          })
-          .catch(() => undefined);
-      }, 250);
-    });
-}
 const initialMemberships = ["guild-ai-generative-ai", "guild-photography", "guild-badminton"];
 
 const seedXp: XpTransaction[] = [
@@ -427,25 +407,33 @@ export function hydrateState(saved: Partial<PrototypeState>): PrototypeState {
   };
 }
 
-let state: PrototypeState = initialState;
+// The prototype keeps its state in this browser only: nothing is sent to a server.
+// (The API under src/app/api reads and writes the same shape on the server, through setPersist.)
+const STORAGE_KEY = "growsphere-level4-state";
+const LEGACY_KEY = "growsphere-level2-state";
 
-// Where saved changes go. In the browser this is the /api/state endpoint; on the
-// server (see src/server/db.ts) it is the JSON file.
-let persist: ((next: PrototypeState) => void) | null = null;
-let pushTimer: ReturnType<typeof setTimeout> | undefined;
-
-function pushToApi(next: PrototypeState) {
-  clearTimeout(pushTimer);
-  pushTimer = setTimeout(() => {
-    void fetch("/api/state", {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(next),
-    }).catch(() => undefined);
-  }, 150);
+function loadLocal(): PrototypeState {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY) ?? localStorage.getItem(LEGACY_KEY);
+    return saved ? hydrateState(JSON.parse(saved)) : initialState;
+  } catch {
+    return initialState;
+  }
 }
 
-if (typeof window !== "undefined") persist = pushToApi;
+function saveLocal(next: PrototypeState) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+  } catch {
+    // Storage full or blocked: keep the change for this visit only.
+  }
+}
+
+let state: PrototypeState = typeof window === "undefined" ? initialState : loadLocal();
+
+let persist: ((next: PrototypeState) => void) | null = null;
+
+if (typeof window !== "undefined") persist = saveLocal;
 
 function save(next: PrototypeState) {
   state = next;
@@ -498,20 +486,11 @@ export const prototypeStore = {
     save(updater(state));
   },
   reset() {
-    syncApi(() => request("POST", "/dev/reset-db"));
     save(structuredClone(initialState));
   },
-  /** Load the saved state from the API (browser). */
+  /** Load the state saved in this browser. */
   async load() {
-    const response = await fetch("/api/state", { cache: "no-store" });
-    if (!response.ok) throw new Error("Could not load state");
-    state = hydrateState(await response.json());
-    // Memberships, registrations, profile, notifications, XP and events come from the schema-shaped API.
-    try {
-      state = { ...state, ...(await fetchBridged()) };
-    } catch {
-      // API tables unreachable: keep the saved state
-    }
+    state = loadLocal();
     window.dispatchEvent(new CustomEvent(CHANGE_EVENT));
   },
   /** Server only: use this state without saving it. */
@@ -527,7 +506,6 @@ export const prototypeStore = {
   },
   joinGuild(guildId: string) {
     if (state.membershipIds.includes(guildId)) return false;
-    syncApi(() => request("POST", `/guilds/${guildId}/memberships`));
     save({
       ...state,
       membershipIds: [...state.membershipIds, guildId],
@@ -549,7 +527,6 @@ export const prototypeStore = {
   },
   leaveGuild(guildId: string) {
     if (!state.membershipIds.includes(guildId)) return false;
-    syncApi(() => request("DELETE", `/guilds/${guildId}/memberships/me`));
     save({
       ...state,
       membershipIds: state.membershipIds.filter((id) => id !== guildId),
@@ -562,7 +539,6 @@ export const prototypeStore = {
   },
   registerEvent(eventId: string, guildId?: string) {
     if (state.eventRegistrations[eventId] === "Registered") return false;
-    syncApi(() => request("POST", `/activities/${eventId}/registrations`));
     save({
       ...state,
       registeredEventIds: [...new Set([...state.registeredEventIds, eventId])],
@@ -589,7 +565,6 @@ export const prototypeStore = {
   },
   cancelEvent(eventId: string) {
     if (state.eventRegistrations[eventId] !== "Registered") return false;
-    syncApi(() => request("DELETE", `/activities/${eventId}/registrations/me`));
     save({
       ...state,
       registeredEventIds: state.registeredEventIds.filter((id) => id !== eventId),
@@ -603,15 +578,12 @@ export const prototypeStore = {
   },
   addProposal(name: string, category: string) {
     const proposal = { id: `proposal-${Date.now()}`, name, category, status: "Pending Approval" };
-    syncApi(() => request("POST", "/guild-proposals", { name, category_code: categoryCode(category) }));
     save({ ...state, proposals: [proposal, ...state.proposals] });
   },
   setInterests(interests: string[]) {
-    syncApi(() => request("PATCH", "/me/profile", { interests }));
     save({ ...state, interests });
   },
   setTopic(topicId: string, status: "interested" | "skipped") {
-    syncApi(() => request("PUT", `/topics/${topicId}/interest`, { status: status === "interested" ? "INTERESTED" : "SKIPPED" }));
     save({
       ...state,
       interestedTopicIds:
@@ -639,7 +611,6 @@ export const prototypeStore = {
     });
   },
   markNotification(id: string) {
-    syncApi(() => request("POST", `/me/notifications/${id}/read`));
     save({
       ...state,
       notifications: state.notifications.map((item) =>
@@ -648,7 +619,6 @@ export const prototypeStore = {
     });
   },
   markAllNotifications() {
-    syncApi(() => request("POST", "/me/notifications/read-all"));
     save({ ...state, notifications: state.notifications.map((item) => ({ ...item, read: true })) });
   },
 };

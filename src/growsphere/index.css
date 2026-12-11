@@ -3387,7 +3387,7 @@
   padding-top: 2px;
   border-top: 1px solid var(--border);
 }
-.history-list section > button {
+.history-list section > .history-item {
   width: 100%;
   min-height: 31px;
   padding: 0 7px;
@@ -3401,18 +3401,31 @@
   font-size: 8px;
   text-align: left;
 }
-.history-list section > button.active,
-.history-list section > button:hover {
+.history-list section > .history-item.active,
+.history-list section > .history-item:hover {
   background: #f0f1f5;
   color: var(--text);
 }
-.history-list section > button > span {
+.history-list .history-open {
+  flex: 1;
+  min-width: 0;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  text-align: left;
+}
+.history-list .history-open > span {
   flex: 1;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
 }
-.history-list section > button > button {
+.history-list .history-delete {
   width: 22px;
   height: 22px;
   display: grid;

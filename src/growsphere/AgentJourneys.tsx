@@ -1,3 +1,5 @@
+"use client";
+
 import { useState, type ReactNode } from "react";
 import { Avatar, Icon, navigate } from "./App";
 import { directoryGuilds, eventsCatalog } from "./level2Data";

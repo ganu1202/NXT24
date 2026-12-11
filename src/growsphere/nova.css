@@ -147,7 +147,12 @@
   border-radius: 48% 52% 50% 46%;
   background:
     radial-gradient(circle at 30% 22%, rgb(255 255 255 / 72%), transparent 17%),
-    linear-gradient(145deg, #8b84ff 3%, var(--nova-indigo) 45%, var(--nova-violet));
+    linear-gradient(
+      145deg,
+      #8b84ff 3%,
+      var(--nova-indigo) 45%,
+      var(--nova-violet)
+    );
   box-shadow:
     inset -8px -10px 20px rgb(67 56 202 / 25%),
     inset 5px 6px 14px rgb(255 255 255 / 18%);
