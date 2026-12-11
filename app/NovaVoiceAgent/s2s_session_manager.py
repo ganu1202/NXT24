@@ -222,7 +222,7 @@ class S2sSessionManager:
                     logger.error(f"Bedrock validation error: {error_str}")
                     await self.output_queue.put({"event": {"error": {"message": f"Validation error: {error_str}"}}})
                     continue
-                logger.error("Bedrock receive failed (%s)", type(e).__name__)
+                logger.error("Bedrock receive failed (%s): %r", type(e).__name__, e)
                 break
 
         logger.info("Bedrock response processing loop ended, closing stream")
